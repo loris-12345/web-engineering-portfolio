@@ -259,8 +259,25 @@
                     </p>
                 </div>
                 <div class="projects__grid">
-                    <article class="project-card">
-                        <div class="project-card__media" aria-hidden="true"></div>
+                    <article class="project-card project-card--route">
+                        <!-- Abstraktes Routenmotiv: Wohnort → Schule. Gestrichelt die direkte
+                             Route entlang der Hauptstrasse, durchgezogen der sicherere Umweg
+                             durch ruhigere Strassen (SafeSteps bewertet mehrere Routen). -->
+                        <div class="project-card__media" aria-hidden="true">
+                            <svg class="route-motif" viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice" focusable="false">
+                                <g class="route-motif__grid">
+                                    <path d="M0 50H400M0 85H400M0 120H400"/>
+                                    <path d="M100 0V160M170 0V160M250 0V160M340 0V160"/>
+                                </g>
+                                <path class="route-motif__alt" d="M50 120H330Q340 120 340 110V85"/>
+                                <path class="route-motif__main" pathLength="1" d="M50 120H160Q170 120 170 110V60Q170 50 180 50H240Q250 50 250 60V75Q250 85 260 85H340"/>
+                                <circle class="route-motif__start" cx="50" cy="120" r="7"/>
+                                <g class="route-motif__goal">
+                                    <circle cx="340" cy="85" r="11"/>
+                                    <circle class="route-motif__goal-core" cx="340" cy="85" r="4"/>
+                                </g>
+                            </svg>
+                        </div>
                         <div class="project-card__body">
                             <p class="project-card__type">Teamprojekt &middot; Konzept &amp; Prototyp</p>
                             <h3 class="project-card__title">SafeSteps</h3>
@@ -269,16 +286,6 @@
                                 Schulwege für Kinder in Bern vorschlägt. Der im Team umgesetzte
                                 Prototyp kombiniert Kartendaten mit Umwelt- und
                                 Verkehrsinformationen, um bewertete Routen zu ermitteln.
-                                Konzipiert wurden zudem eine Monitoring-Funktion für Eltern
-                                sowie Benachrichtigungen bei Ankunft in oder Verlassen von
-                                definierten Schulzonen.
-                            </p>
-                            <p class="project-card__role">
-                                <strong>Meine Rolle:</strong> Konzeption, Requirements
-                                Engineering und Definition der Funktionalitäten; Mitarbeit an
-                                Lösungsarchitektur, technischer Abstimmung, Programmierung und
-                                Projektdokumentation sowie Vorbereitung und Präsentation des
-                                finalen Pitches.
                             </p>
                             <p class="project-card__note">
                                 Als eines der stärksten Studierendenprojekte für den finalen
@@ -290,7 +297,18 @@
                                 <li>Web-App-Konzept</li>
                                 <li>Pitch-Präsentation</li>
                             </ul>
-                            <a href="https://github.com/loris-12345/safe-steps" class="project-card__link" target="_blank" rel="noopener noreferrer">Code auf GitHub ansehen &rarr;</a>
+                            <div class="project-card__actions">
+                                <button
+                                    type="button"
+                                    class="btn btn--primary project-card__button"
+                                    data-dialog-open="safesteps-dialog"
+                                    aria-haspopup="dialog"
+                                    aria-controls="safesteps-dialog"
+                                >
+                                    Projekt entdecken<span class="visually-hidden">: SafeSteps</span>
+                                </button>
+                                <a href="https://github.com/loris-12345/safe-steps" class="project-card__link" target="_blank" rel="noopener noreferrer">Code auf GitHub ansehen &rarr;</a>
+                            </div>
                         </div>
                     </article>
 
@@ -356,6 +374,107 @@
                         </div>
                     </article>
                 </div>
+
+                <!-- Projektfenster: natives <dialog>, geöffnet per showModal() in js/main.js.
+                     Die Tabs folgen dem WAI-ARIA-Tabs-Pattern (role="tablist" / "tab" / "tabpanel"). -->
+                <dialog id="safesteps-dialog" class="project-dialog" aria-labelledby="safesteps-dialog-title">
+                    <div class="project-dialog__header">
+                        <div>
+                            <p class="project-card__type">Teamprojekt &middot; Konzept &amp; Prototyp</p>
+                            <h3 class="project-dialog__title" id="safesteps-dialog-title">SafeSteps</h3>
+                        </div>
+                        <button type="button" class="project-dialog__close" data-dialog-close aria-label="Projektfenster schliessen">
+                            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+                                <path d="M6 6l12 12M18 6L6 18"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div class="project-dialog__tabs" role="tablist" aria-label="SafeSteps Projektdetails">
+                        <button type="button" role="tab" class="project-dialog__tab" id="safesteps-tab-overview" aria-selected="true" aria-controls="safesteps-panel-overview">Übersicht</button>
+                        <button type="button" role="tab" class="project-dialog__tab" id="safesteps-tab-role" aria-selected="false" aria-controls="safesteps-panel-role" tabindex="-1">Mein Beitrag</button>
+                        <button type="button" role="tab" class="project-dialog__tab" id="safesteps-tab-tech" aria-selected="false" aria-controls="safesteps-panel-tech" tabindex="-1">Technologien</button>
+                    </div>
+
+                    <div class="project-dialog__panels">
+                        <div class="project-dialog__panel" role="tabpanel" id="safesteps-panel-overview" aria-labelledby="safesteps-tab-overview" tabindex="0">
+                            <p>
+                                Hochschul-Teamprojekt für eine Webanwendung, die sichere
+                                Schulwege für Kinder in Bern vorschlägt. Der im Team umgesetzte
+                                Prototyp kombiniert Kartendaten mit Umwelt- und
+                                Verkehrsinformationen, um bewertete Routen zu ermitteln.
+                                Konzipiert wurden zudem eine Monitoring-Funktion für Eltern
+                                sowie Benachrichtigungen bei Ankunft in oder Verlassen von
+                                definierten Schulzonen.
+                            </p>
+                            <p class="project-dialog__highlight">
+                                Als eines der stärksten Studierendenprojekte für den finalen
+                                Pitch in der Aula der BFH ausgewählt und vor Vertretungen von
+                                Unternehmen und Organisationen präsentiert.
+                            </p>
+                            <!-- Platz für spätere Screenshots oder eine Bildschirmaufnahme, z. B.:
+                                 <figure class="project-dialog__media"><img src="assets/images/…" alt="…" width="…" height="…" loading="lazy"></figure> -->
+                            <a href="https://github.com/loris-12345/safe-steps" class="project-card__link" target="_blank" rel="noopener noreferrer">Code auf GitHub ansehen &rarr;</a>
+                        </div>
+
+                        <div class="project-dialog__panel" role="tabpanel" id="safesteps-panel-role" aria-labelledby="safesteps-tab-role" tabindex="0" hidden>
+                            <ul class="project-dialog__list">
+                                <li>Konzeption, Requirements Engineering und Definition der Funktionalitäten</li>
+                                <li>Mitarbeit an Lösungsarchitektur, technischer Abstimmung, Programmierung und Projektdokumentation</li>
+                                <li>Vorbereitung und Präsentation des finalen Pitches</li>
+                            </ul>
+                        </div>
+
+                        <div class="project-dialog__panel" role="tabpanel" id="safesteps-panel-tech" aria-labelledby="safesteps-tab-tech" tabindex="0" hidden>
+                            <p class="project-dialog__hint">Tech-Stack gemäss Projekt-Repository</p>
+                            <dl class="project-dialog__stack">
+                                <div>
+                                    <dt>Frontend</dt>
+                                    <dd>
+                                        <ul class="project-card__tech">
+                                            <li>React</li>
+                                            <li>Leaflet</li>
+                                            <li>Tailwind CSS</li>
+                                            <li>shadcn/ui</li>
+                                        </ul>
+                                    </dd>
+                                </div>
+                                <div>
+                                    <dt>Backend</dt>
+                                    <dd>
+                                        <ul class="project-card__tech">
+                                            <li>Python</li>
+                                            <li>FastAPI</li>
+                                            <li>MongoDB</li>
+                                            <li>JWT-Authentifizierung</li>
+                                        </ul>
+                                    </dd>
+                                </div>
+                                <div>
+                                    <dt>Daten &amp; Schnittstellen</dt>
+                                    <dd>
+                                        <ul class="project-card__tech">
+                                            <li>OpenRouteService</li>
+                                            <li>OpenStreetMap / Overpass API</li>
+                                            <li>OpenWeatherMap</li>
+                                            <li>Open Transport Data Swiss</li>
+                                            <li>Aareguru</li>
+                                        </ul>
+                                    </dd>
+                                </div>
+                                <div>
+                                    <dt>Infrastruktur</dt>
+                                    <dd>
+                                        <ul class="project-card__tech">
+                                            <li>Docker Compose</li>
+                                            <li>nginx</li>
+                                        </ul>
+                                    </dd>
+                                </div>
+                            </dl>
+                        </div>
+                    </div>
+                </dialog>
             </div>
         </section>
 

@@ -68,7 +68,97 @@ function initActiveNavHighlighting() {
     sections.forEach((section) => observer.observe(section));
 }
 
+/**
+ * Project dialogs: buttons with data-dialog-open="<id>" open the matching
+ * native <dialog> as a modal. The browser then handles the focus trap,
+ * the Escape key and making the page behind it inert.
+ */
+function initProjectDialogs() {
+    document.querySelectorAll("[data-dialog-open]").forEach((trigger) => {
+        const dialog = document.getElementById(trigger.dataset.dialogOpen);
+
+        if (!dialog || typeof dialog.showModal !== "function") {
+            return;
+        }
+
+        trigger.addEventListener("click", () => dialog.showModal());
+
+        // Return keyboard focus to the button that opened the dialog.
+        dialog.addEventListener("close", () => trigger.focus());
+    });
+
+    document.querySelectorAll("dialog").forEach((dialog) => {
+        dialog.querySelectorAll("[data-dialog-close]").forEach((button) => {
+            button.addEventListener("click", () => dialog.close());
+        });
+
+        // Close when clicking the dimmed backdrop (outside the dialog box).
+        dialog.addEventListener("click", (event) => {
+            const box = dialog.getBoundingClientRect();
+            const isOutside =
+                event.clientX < box.left ||
+                event.clientX > box.right ||
+                event.clientY < box.top ||
+                event.clientY > box.bottom;
+
+            if (isOutside) {
+                dialog.close();
+            }
+        });
+    });
+}
+
+/**
+ * Accessible tabs following the WAI-ARIA Authoring Practices:
+ * only the selected tab is in the tab order (roving tabindex);
+ * arrow keys, Home and End move between tabs and select them.
+ */
+function initTabs() {
+    document.querySelectorAll('[role="tablist"]').forEach((tablist) => {
+        const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+
+        const selectTab = (selectedTab, moveFocus) => {
+            tabs.forEach((tab) => {
+                const isSelected = tab === selectedTab;
+                const panel = document.getElementById(tab.getAttribute("aria-controls"));
+
+                tab.setAttribute("aria-selected", String(isSelected));
+                tab.tabIndex = isSelected ? 0 : -1;
+
+                if (panel) {
+                    panel.hidden = !isSelected;
+                }
+            });
+
+            if (moveFocus) {
+                selectedTab.focus();
+            }
+        };
+
+        tabs.forEach((tab, index) => {
+            tab.addEventListener("click", () => selectTab(tab, false));
+
+            tab.addEventListener("keydown", (event) => {
+                const keyTargets = {
+                    ArrowRight: tabs[(index + 1) % tabs.length],
+                    ArrowLeft: tabs[(index - 1 + tabs.length) % tabs.length],
+                    Home: tabs[0],
+                    End: tabs[tabs.length - 1],
+                };
+                const target = keyTargets[event.key];
+
+                if (target) {
+                    event.preventDefault();
+                    selectTab(target, true);
+                }
+            });
+        });
+    });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
     initMobileNav();
     initActiveNavHighlighting();
+    initProjectDialogs();
+    initTabs();
 });
