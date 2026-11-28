@@ -259,12 +259,12 @@
                     </p>
                 </div>
                 <div class="projects__grid">
-                    <article class="project-card project-card--route">
+                    <article class="project-card">
                         <!-- Abstraktes Routenmotiv: Wohnort → Schule. Gestrichelt die direkte
                              Route entlang der Hauptstrasse, durchgezogen der sicherere Umweg
                              durch ruhigere Strassen (SafeSteps bewertet mehrere Routen). -->
                         <div class="project-card__media" aria-hidden="true">
-                            <svg class="route-motif" viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice" focusable="false">
+                            <svg class="card-motif route-motif" viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice" focusable="false">
                                 <g class="route-motif__grid">
                                     <path d="M0 50H400M0 85H400M0 120H400"/>
                                     <path d="M100 0V160M170 0V160M250 0V160M340 0V160"/>
@@ -313,7 +313,19 @@
                     </article>
 
                     <article class="project-card">
-                        <div class="project-card__media" aria-hidden="true"></div>
+                        <!-- Abstraktes Motiv: die Aare mit einem Treffpunkt in ihrer Flussschlaufe.
+                             Bei Hover/Fokus fliesst das Wasser und die Buddies kommen zusammen. -->
+                        <div class="project-card__media" aria-hidden="true">
+                            <svg class="card-motif river-motif" viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice" focusable="false">
+                                <path class="river-motif__water" d="M-20 118C60 118 90 52 160 52S250 112 320 100S390 62 420 62"/>
+                                <path class="river-motif__flow" d="M-20 112C60 112 90 46 160 46S250 106 320 94S390 56 420 56"/>
+                                <path class="river-motif__flow river-motif__flow--slow" d="M-20 124C60 124 90 58 160 58S250 118 320 106S390 68 420 68"/>
+                                <circle class="river-motif__meetup" cx="160" cy="100" r="24"/>
+                                <circle class="river-motif__buddy" cx="150" cy="104" r="5" style="--dx: -38px; --dy: 14px"/>
+                                <circle class="river-motif__buddy" cx="168" cy="96" r="5" style="--dx: 34px; --dy: -10px"/>
+                                <circle class="river-motif__buddy" cx="164" cy="112" r="5" style="--dx: 22px; --dy: 18px"/>
+                            </svg>
+                        </div>
                         <div class="project-card__body">
                             <p class="project-card__type">Studienprojekt &middot; Konzept &amp; Prototyp</p>
                             <h3 class="project-card__title">AareBuddies</h3>
@@ -329,11 +341,55 @@
                                 <li>Prototyping</li>
                                 <li>User Needs Analysis</li>
                             </ul>
+                            <div class="project-card__actions">
+                                <button
+                                    type="button"
+                                    class="btn btn--primary project-card__button"
+                                    data-dialog-open="aarebuddies-dialog"
+                                    aria-haspopup="dialog"
+                                    aria-controls="aarebuddies-dialog"
+                                >
+                                    Projekt entdecken<span class="visually-hidden">: AareBuddies</span>
+                                </button>
+                            </div>
                         </div>
                     </article>
 
                     <article class="project-card">
-                        <div class="project-card__media" aria-hidden="true"></div>
+                        <!-- Abstraktes Motiv: Menschen, die über einen gemeinsamen Topf verbunden
+                             sind. Bei Hover/Fokus wandern Rezepte zum Topf, dann steigt Dampf auf. -->
+                        <div class="project-card__media" aria-hidden="true">
+                            <svg class="card-motif cooking-motif" viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice" focusable="false">
+                                <path class="cooking-motif__link" pathLength="1" d="M83 61L166 90"/>
+                                <path class="cooking-motif__link" pathLength="1" d="M106 110L170 107"/>
+                                <path class="cooking-motif__link" pathLength="1" d="M317 59L234 90"/>
+                                <path class="cooking-motif__link" pathLength="1" d="M298 109L230 106"/>
+                                <g class="cooking-motif__avatar">
+                                    <circle class="cooking-motif__person" cx="72" cy="56" r="13"/>
+                                    <circle class="cooking-motif__person-head" cx="72" cy="52.5" r="3.5"/>
+                                    <path class="cooking-motif__person-body" d="M66 63a6 6 0 0 1 12 0"/>
+                                </g>
+                                <g class="cooking-motif__avatar">
+                                    <circle class="cooking-motif__person" cx="94" cy="110" r="13"/>
+                                    <circle class="cooking-motif__person-head" cx="94" cy="106.5" r="3.5"/>
+                                    <path class="cooking-motif__person-body" d="M88 117a6 6 0 0 1 12 0"/>
+                                </g>
+                                <g class="cooking-motif__avatar">
+                                    <circle class="cooking-motif__person" cx="328" cy="54" r="13"/>
+                                    <circle class="cooking-motif__person-head" cx="328" cy="50.5" r="3.5"/>
+                                    <path class="cooking-motif__person-body" d="M322 61a6 6 0 0 1 12 0"/>
+                                </g>
+                                <g class="cooking-motif__avatar">
+                                    <circle class="cooking-motif__person" cx="310" cy="110" r="13"/>
+                                    <circle class="cooking-motif__person-head" cx="310" cy="106.5" r="3.5"/>
+                                    <path class="cooking-motif__person-body" d="M304 117a6 6 0 0 1 12 0"/>
+                                </g>
+                                <path class="cooking-motif__pot" d="M164 86H236M172 86V104Q172 122 190 122H210Q228 122 228 104V86M164 94H158M236 94H242"/>
+                                <path class="cooking-motif__steam" style="--i: 0" d="M190 74c-6-7 6-12 0-20"/>
+                                <path class="cooking-motif__steam" style="--i: 1" d="M200 74c-6-7 6-12 0-20"/>
+                                <path class="cooking-motif__steam" style="--i: 2" d="M210 74c-6-7 6-12 0-20"/>
+                            </svg>
+                        </div>
                         <div class="project-card__body">
                             <p class="project-card__type">Studienprojekt &middot; Figma-Prototyp</p>
                             <h3 class="project-card__title">Social Cooking App</h3>
@@ -350,11 +406,51 @@
                                 <li>Interaktives Prototyping</li>
                                 <li>User-Centred Design</li>
                             </ul>
+                            <div class="project-card__actions">
+                                <button
+                                    type="button"
+                                    class="btn btn--primary project-card__button"
+                                    data-dialog-open="cooking-dialog"
+                                    aria-haspopup="dialog"
+                                    aria-controls="cooking-dialog"
+                                >
+                                    Projekt entdecken<span class="visually-hidden">: Social Cooking App</span>
+                                </button>
+                            </div>
                         </div>
                     </article>
 
                     <article class="project-card">
-                        <div class="project-card__media" aria-hidden="true"></div>
+                        <!-- Abstraktes Motiv: diese Website als Browserfenster (Navigation, Hero,
+                             2×2-Projektraster). Bei Hover/Fokus baut sie sich Element für Element auf. -->
+                        <div class="project-card__media" aria-hidden="true">
+                            <svg class="card-motif site-motif" viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice" focusable="false">
+                                <rect class="site-motif__frame" x="96" y="34" width="208" height="88" rx="8"/>
+                                <path class="site-motif__bar" d="M96 48H304"/>
+                                <circle class="site-motif__dot" cx="108" cy="41" r="2.5"/>
+                                <circle class="site-motif__dot" cx="117" cy="41" r="2.5"/>
+                                <circle class="site-motif__dot" cx="126" cy="41" r="2.5"/>
+                                <g class="site-motif__part" style="--i: 0">
+                                    <rect x="108" y="55" width="30" height="5" rx="2.5"/>
+                                    <rect class="site-motif__part--muted" x="222" y="55.5" width="10" height="4" rx="2"/>
+                                    <rect class="site-motif__part--muted" x="236" y="55.5" width="10" height="4" rx="2"/>
+                                    <rect class="site-motif__part--muted" x="250" y="55.5" width="10" height="4" rx="2"/>
+                                    <rect class="site-motif__part--muted" x="264" y="55.5" width="10" height="4" rx="2"/>
+                                    <rect class="site-motif__part--muted" x="278" y="55.5" width="10" height="4" rx="2"/>
+                                </g>
+                                <rect class="site-motif__part site-motif__part--muted" style="--i: 1" x="114" y="70" width="36" height="3" rx="1.5"/>
+                                <rect class="site-motif__part" style="--i: 2" x="114" y="77" width="90" height="8" rx="3"/>
+                                <g class="site-motif__part" style="--i: 3">
+                                    <rect class="site-motif__part--muted" x="114" y="90" width="112" height="3.5" rx="1.75"/>
+                                    <rect class="site-motif__part--muted" x="114" y="97" width="92" height="3.5" rx="1.75"/>
+                                </g>
+                                <rect class="site-motif__part" style="--i: 4" x="114" y="106" width="30" height="9" rx="2.5"/>
+                                <rect class="site-motif__part site-motif__part--card" style="--i: 5" x="242" y="70" width="22" height="20" rx="3"/>
+                                <rect class="site-motif__part site-motif__part--card" style="--i: 6" x="268" y="70" width="22" height="20" rx="3"/>
+                                <rect class="site-motif__part site-motif__part--card" style="--i: 7" x="242" y="94" width="22" height="20" rx="3"/>
+                                <rect class="site-motif__part site-motif__part--card" style="--i: 8" x="268" y="94" width="22" height="20" rx="3"/>
+                            </svg>
+                        </div>
                         <div class="project-card__body">
                             <p class="project-card__type">Studienprojekt &middot; Umgesetzte Website</p>
                             <h3 class="project-card__title">Portfolio Website</h3>
@@ -370,24 +466,35 @@
                                 <li>Git &amp; GitHub</li>
                                 <li>Responsive Web Design</li>
                             </ul>
-                            <a href="https://loris-12345.github.io/web-engineering-portfolio/" class="project-card__link">Website ansehen &rarr;</a>
+                            <div class="project-card__actions">
+                                <button
+                                    type="button"
+                                    class="btn btn--primary project-card__button"
+                                    data-dialog-open="portfolio-dialog"
+                                    aria-haspopup="dialog"
+                                    aria-controls="portfolio-dialog"
+                                >
+                                    Projekt entdecken<span class="visually-hidden">: Portfolio Website</span>
+                                </button>
+                                <a href="https://loris-12345.github.io/web-engineering-portfolio/" class="project-card__link">Website ansehen &rarr;</a>
+                            </div>
                         </div>
                     </article>
                 </div>
 
-                <!-- Projektfenster: natives <dialog>, geöffnet per showModal() in js/main.js.
-                     Die Tabs folgen dem WAI-ARIA-Tabs-Pattern (role="tablist" / "tab" / "tabpanel"). -->
+                <!-- Projektfenster: native <dialog>-Elemente, geöffnet per showModal() in js/main.js.
+                     Die Tabs folgen dem WAI-ARIA-Tabs-Pattern (role="tablist" / "tab" / "tabpanel").
+                     Der Banner [data-dialog-media] erhält beim Laden eine Kopie des Kartenmotivs. -->
                 <dialog id="safesteps-dialog" class="project-dialog" aria-labelledby="safesteps-dialog-title">
+                    <div class="project-dialog__media" data-dialog-media aria-hidden="true"></div>
+                    <button type="button" class="project-dialog__close" data-dialog-close aria-label="Projektfenster schliessen">
+                        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+                            <path d="M6 6l12 12M18 6L6 18"/>
+                        </svg>
+                    </button>
                     <div class="project-dialog__header">
-                        <div>
-                            <p class="project-card__type">Teamprojekt &middot; Konzept &amp; Prototyp</p>
-                            <h3 class="project-dialog__title" id="safesteps-dialog-title">SafeSteps</h3>
-                        </div>
-                        <button type="button" class="project-dialog__close" data-dialog-close aria-label="Projektfenster schliessen">
-                            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
-                                <path d="M6 6l12 12M18 6L6 18"/>
-                            </svg>
-                        </button>
+                        <p class="project-card__type">Teamprojekt &middot; Konzept &amp; Prototyp</p>
+                        <h3 class="project-dialog__title" id="safesteps-dialog-title">SafeSteps</h3>
                     </div>
 
                     <div class="project-dialog__tabs" role="tablist" aria-label="SafeSteps Projektdetails">
@@ -472,6 +579,136 @@
                                     </dd>
                                 </div>
                             </dl>
+                        </div>
+                    </div>
+                </dialog>
+
+                <dialog id="aarebuddies-dialog" class="project-dialog" aria-labelledby="aarebuddies-dialog-title">
+                    <div class="project-dialog__media" data-dialog-media aria-hidden="true"></div>
+                    <button type="button" class="project-dialog__close" data-dialog-close aria-label="Projektfenster schliessen">
+                        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+                            <path d="M6 6l12 12M18 6L6 18"/>
+                        </svg>
+                    </button>
+                    <div class="project-dialog__header">
+                        <p class="project-card__type">Studienprojekt &middot; Konzept &amp; Prototyp</p>
+                        <h3 class="project-dialog__title" id="aarebuddies-dialog-title">AareBuddies</h3>
+                    </div>
+
+                    <div class="project-dialog__tabs" role="tablist" aria-label="AareBuddies Projektdetails">
+                        <button type="button" role="tab" class="project-dialog__tab" id="aarebuddies-tab-overview" aria-selected="true" aria-controls="aarebuddies-panel-overview">Übersicht</button>
+                        <button type="button" role="tab" class="project-dialog__tab" id="aarebuddies-tab-focus" aria-selected="false" aria-controls="aarebuddies-panel-focus" tabindex="-1">Schwerpunkte</button>
+                    </div>
+
+                    <div class="project-dialog__panels">
+                        <div class="project-dialog__panel" role="tabpanel" id="aarebuddies-panel-overview" aria-labelledby="aarebuddies-tab-overview" tabindex="0">
+                            <p>
+                                Konzept einer Webanwendung, die Menschen mit gemeinsamen
+                                Freizeitinteressen rund um die Aare in Bern zusammenbringt
+                                &ndash; etwa zum Schwimmen, Grillieren, Bootfahren oder für
+                                gesellige Treffen.
+                            </p>
+                        </div>
+
+                        <div class="project-dialog__panel" role="tabpanel" id="aarebuddies-panel-focus" aria-labelledby="aarebuddies-tab-focus" tabindex="0" hidden>
+                            <ul class="project-dialog__list">
+                                <li>Web-App-Konzept</li>
+                                <li>UX/UI</li>
+                                <li>Prototyping</li>
+                                <li>User Needs Analysis</li>
+                            </ul>
+                        </div>
+                    </div>
+                </dialog>
+
+                <dialog id="cooking-dialog" class="project-dialog" aria-labelledby="cooking-dialog-title">
+                    <div class="project-dialog__media" data-dialog-media aria-hidden="true"></div>
+                    <button type="button" class="project-dialog__close" data-dialog-close aria-label="Projektfenster schliessen">
+                        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+                            <path d="M6 6l12 12M18 6L6 18"/>
+                        </svg>
+                    </button>
+                    <div class="project-dialog__header">
+                        <p class="project-card__type">Studienprojekt &middot; Figma-Prototyp</p>
+                        <h3 class="project-dialog__title" id="cooking-dialog-title">Social Cooking App</h3>
+                    </div>
+
+                    <div class="project-dialog__tabs" role="tablist" aria-label="Social Cooking App Projektdetails">
+                        <button type="button" role="tab" class="project-dialog__tab" id="cooking-tab-overview" aria-selected="true" aria-controls="cooking-panel-overview">Übersicht</button>
+                        <button type="button" role="tab" class="project-dialog__tab" id="cooking-tab-design" aria-selected="false" aria-controls="cooking-panel-design" tabindex="-1">Design &amp; Prototyping</button>
+                    </div>
+
+                    <div class="project-dialog__panels">
+                        <div class="project-dialog__panel" role="tabpanel" id="cooking-panel-overview" aria-labelledby="cooking-tab-overview" tabindex="0">
+                            <p>
+                                UI/UX- und Prototyping-Projekt für eine Plattform, die
+                                Rezepte mit sozialer Interaktion verbindet: In einer an Social
+                                Media angelehnten Oberfläche teilen Nutzerinnen und Nutzer
+                                Rezepte, entdecken Inhalte und tauschen sich mit anderen
+                                Kochbegeisterten aus.
+                            </p>
+                        </div>
+
+                        <div class="project-dialog__panel" role="tabpanel" id="cooking-panel-design" aria-labelledby="cooking-tab-design" tabindex="0" hidden>
+                            <ul class="project-dialog__list">
+                                <li>Figma</li>
+                                <li>Interface Design</li>
+                                <li>Interaktives Prototyping</li>
+                                <li>User-Centred Design</li>
+                            </ul>
+                        </div>
+                    </div>
+                </dialog>
+
+                <dialog id="portfolio-dialog" class="project-dialog" aria-labelledby="portfolio-dialog-title">
+                    <div class="project-dialog__media" data-dialog-media aria-hidden="true"></div>
+                    <button type="button" class="project-dialog__close" data-dialog-close aria-label="Projektfenster schliessen">
+                        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+                            <path d="M6 6l12 12M18 6L6 18"/>
+                        </svg>
+                    </button>
+                    <div class="project-dialog__header">
+                        <p class="project-card__type">Studienprojekt &middot; Umgesetzte Website</p>
+                        <h3 class="project-dialog__title" id="portfolio-dialog-title">Portfolio Website</h3>
+                    </div>
+
+                    <div class="project-dialog__tabs" role="tablist" aria-label="Portfolio Website Projektdetails">
+                        <button type="button" role="tab" class="project-dialog__tab" id="portfolio-tab-overview" aria-selected="true" aria-controls="portfolio-panel-overview">Übersicht</button>
+                        <button type="button" role="tab" class="project-dialog__tab" id="portfolio-tab-build" aria-selected="false" aria-controls="portfolio-panel-build" tabindex="-1">Umsetzung</button>
+                        <button type="button" role="tab" class="project-dialog__tab" id="portfolio-tab-tech" aria-selected="false" aria-controls="portfolio-panel-tech" tabindex="-1">Technologien</button>
+                    </div>
+
+                    <div class="project-dialog__panels">
+                        <div class="project-dialog__panel" role="tabpanel" id="portfolio-panel-overview" aria-labelledby="portfolio-tab-overview" tabindex="0">
+                            <p>
+                                Diese Website: persönliches Portfolio, entwickelt im Modul
+                                Web Engineering an der BFH und über GitHub Pages
+                                veröffentlicht.
+                            </p>
+                            <a href="https://github.com/loris-12345/web-engineering-portfolio" class="project-card__link" target="_blank" rel="noopener noreferrer">Code auf GitHub ansehen &rarr;</a>
+                        </div>
+
+                        <div class="project-dialog__panel" role="tabpanel" id="portfolio-panel-build" aria-labelledby="portfolio-tab-build" tabindex="0" hidden>
+                            <ul class="project-dialog__list">
+                                <li>Semantisches HTML mit Skip-Link und sichtbaren Fokuszuständen</li>
+                                <li>Responsives Layout mit CSS Grid, Flexbox und Custom Properties</li>
+                                <li>Navigation mit Hervorhebung des aktiven Abschnitts (Intersection Observer)</li>
+                                <li>Projektfenster mit nativem &lt;dialog&gt; und Tabs nach WAI-ARIA</li>
+                                <li>SVG-Motive mit CSS-Animationen, die &laquo;Bewegung reduzieren&raquo; respektieren</li>
+                                <li>Versionierung mit Git und Veröffentlichung über GitHub Pages</li>
+                            </ul>
+                        </div>
+
+                        <div class="project-dialog__panel" role="tabpanel" id="portfolio-panel-tech" aria-labelledby="portfolio-tab-tech" tabindex="0" hidden>
+                            <p class="project-dialog__hint">Ohne Frameworks und externe Abhängigkeiten</p>
+                            <ul class="project-card__tech">
+                                <li>HTML</li>
+                                <li>CSS</li>
+                                <li>JavaScript</li>
+                                <li>SVG</li>
+                                <li>Git &amp; GitHub</li>
+                                <li>GitHub Pages</li>
+                            </ul>
                         </div>
                     </div>
                 </dialog>

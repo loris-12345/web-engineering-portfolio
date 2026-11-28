@@ -81,6 +81,15 @@ function initProjectDialogs() {
             return;
         }
 
+        // Reuse the card's SVG motif as the dialog banner, so every motif
+        // exists only once in the HTML. CSS replays its animation on open.
+        const banner = dialog.querySelector("[data-dialog-media]");
+        const motif = trigger.closest(".project-card")?.querySelector(".card-motif");
+
+        if (banner && motif && !banner.hasChildNodes()) {
+            banner.append(motif.cloneNode(true));
+        }
+
         trigger.addEventListener("click", () => dialog.showModal());
 
         // Return keyboard focus to the button that opened the dialog.
