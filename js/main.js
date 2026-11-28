@@ -33,6 +33,14 @@ function initMobileNav() {
     menu.querySelectorAll(".navbar__link").forEach((link) => {
         link.addEventListener("click", closeMenu);
     });
+
+    // Escape closes the open menu and returns focus to the toggle button.
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && menu.classList.contains("is-open")) {
+            closeMenu();
+            toggle.focus();
+        }
+    });
 }
 
 /**
@@ -91,6 +99,9 @@ function initProjectDialogs() {
         }
 
         trigger.addEventListener("click", () => dialog.showModal());
+
+        // The button is hidden in the HTML until the dialog is ready to use.
+        trigger.hidden = false;
 
         // Return keyboard focus to the button that opened the dialog.
         dialog.addEventListener("close", () => trigger.focus());

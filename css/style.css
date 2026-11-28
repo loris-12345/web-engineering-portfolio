@@ -247,11 +247,17 @@ button:focus-visible {
     border-bottom: 1px solid var(--color-border);
     max-height: 0;
     overflow: hidden;
-    transition: max-height var(--transition-base);
+    /* visibility: hidden removes the collapsed links from the tab order and
+       from screen readers; it switches only after the collapse has finished. */
+    visibility: hidden;
+    transition: max-height var(--transition-base),
+        visibility 0s linear var(--transition-base);
 }
 
 .navbar__menu.is-open {
     max-height: 320px;
+    visibility: visible;
+    transition: max-height var(--transition-base), visibility 0s;
 }
 
 .navbar__menu li {
@@ -271,6 +277,12 @@ button:focus-visible {
     color: var(--color-primary);
 }
 
+/* Inside the collapsible mobile menu (overflow: hidden) an outer focus ring
+   would be clipped, so it is drawn inside the link instead. */
+.navbar__link:focus-visible {
+    outline-offset: -2px;
+}
+
 @media (min-width: 768px) {
     .navbar__toggle {
         display: none;
@@ -282,6 +294,7 @@ button:focus-visible {
         gap: var(--space-6);
         max-height: none;
         overflow: visible;
+        visibility: visible;
         background: none;
         border-bottom: none;
     }
@@ -292,6 +305,10 @@ button:focus-visible {
 
     .navbar__link {
         padding: var(--space-2) 0;
+    }
+
+    .navbar__link:focus-visible {
+        outline-offset: 2px;
     }
 }
 
@@ -354,6 +371,9 @@ button:focus-visible {
 .section {
     padding-block: var(--space-16);
     border-top: 1px solid var(--color-border);
+    /* Anchor jumps stop a little earlier, so the sticky header (~74px) does
+       not cover the section eyebrow (section padding is only 64px). */
+    scroll-margin-top: 2.5rem;
 }
 
 .section__header {
@@ -420,10 +440,6 @@ button:focus-visible {
 }
 
 .experience__area {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-2);
     margin: 0;
     font-size: var(--fs-base);
     font-weight: 600;
@@ -867,6 +883,13 @@ button:focus-visible {
     cursor: pointer;
 }
 
+/* The buttons start hidden and are shown by js/main.js once the dialog works,
+   so visitors without JavaScript never see a button that does nothing.
+   Needed because .btn's display value would otherwise override [hidden]. */
+.project-card__button[hidden] {
+    display: none;
+}
+
 /* --- Project dialog --- */
 
 /* Lock page scrolling behind the open dialog */
@@ -1195,4 +1218,26 @@ html:has(.project-dialog[open]) {
     text-align: center;
     color: var(--color-text-muted);
     font-size: var(--fs-sm);
+}
+
+/* ==========================================================================
+   Reduced motion (site-wide)
+   ========================================================================== */
+
+/* Visitors who ask their system for reduced motion get instant scrolling and
+   no movement on hover; colour changes and fades stay. */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .btn--primary:hover,
+    .project-card:hover {
+        transform: none;
+    }
+
+    .navbar__menu,
+    .navbar__menu.is-open {
+        transition: none;
+    }
 }
