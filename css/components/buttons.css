@@ -1,0 +1,57 @@
+/* ==========================================================================
+   Buttons
+   Shared .btn base and its primary and secondary variants.
+   ========================================================================== */
+
+/* Shared feedback for every button: lift on hover, press on click,
+   smooth return; the focus ring comes from the global :focus-visible rule. */
+.btn {
+    display: inline-block;
+    padding: var(--space-3) var(--space-6);
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    font-size: var(--fs-base);
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast),
+        background-color var(--transition-fast), border-color var(--transition-fast),
+        color var(--transition-fast);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn:active {
+    transform: translateY(0) scale(0.98);
+    box-shadow: none;
+}
+
+.btn--primary {
+    background-color: var(--color-primary);
+    color: var(--color-primary-contrast);
+}
+
+.btn--primary:hover {
+    background-color: var(--color-primary-dark);
+    box-shadow: var(--shadow-primary);
+}
+
+.btn--secondary {
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+}
+
+.btn--secondary:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+    box-shadow: var(--shadow-sm);
+}
+
+/* --- Reduced motion --- */
+
+@media (prefers-reduced-motion: reduce) {
+    .btn:hover,
+    .btn:active {
+        transform: none;
+    }
+}

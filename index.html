@@ -12,9 +12,30 @@
     <meta property="og:title" content="Loris Yaw | Portfolio">
     <meta property="og:description" content="Angehender Wirtschaftsinformatiker (BFH) mit mehrjähriger kaufmännischer Berufserfahrung im internationalen MedTech-Umfeld und Fokus auf die Schnittstelle zwischen Business und IT.">
     <meta property="og:locale" content="de_CH">
-    <!-- ?v= is a content-based version: change it whenever the file changes, so
-         browsers never combine new HTML with an old cached CSS/JS file. -->
-    <link rel="stylesheet" href="css/style.css?v=bd52bf36">
+    <!-- Stylesheets, loaded in cascade order: later files may build on and
+         override earlier ones, so keep this order when adding a file.
+         ?v= is the first 8 characters of the file's SHA-256 hash: update it
+         whenever the file changes, so browsers never combine new HTML with
+         an old cached stylesheet. js/main.js uses the same scheme. -->
+    <!-- Base: tokens first, then reset and element defaults -->
+    <link rel="stylesheet" href="css/base/tokens.css?v=17e48134">
+    <link rel="stylesheet" href="css/base/base.css?v=fdecc46d">
+    <!-- Layout: page regions -->
+    <link rel="stylesheet" href="css/layout/header.css?v=d9746a5d">
+    <link rel="stylesheet" href="css/layout/sections.css?v=f762a7fe">
+    <link rel="stylesheet" href="css/layout/footer.css?v=4ce45594">
+    <!-- Components: reusable across sections -->
+    <link rel="stylesheet" href="css/components/buttons.css?v=8724a5c5">
+    <link rel="stylesheet" href="css/components/links.css?v=da846a6d">
+    <link rel="stylesheet" href="css/components/marker-list.css?v=17e031f2">
+    <link rel="stylesheet" href="css/components/project-motifs.css?v=3e9c0289">
+    <link rel="stylesheet" href="css/components/project-dialog.css?v=aa45d76e">
+    <!-- Sections: in page order -->
+    <link rel="stylesheet" href="css/sections/hero.css?v=d8c3db81">
+    <link rel="stylesheet" href="css/sections/about.css?v=cbaf9b79">
+    <link rel="stylesheet" href="css/sections/skills.css?v=f69f2b93">
+    <link rel="stylesheet" href="css/sections/projects.css?v=7996a295">
+    <link rel="stylesheet" href="css/sections/contact.css?v=c99f959c">
 </head>
 <body>
     <a class="skip-link" href="#main-content">Zum Hauptinhalt springen</a>

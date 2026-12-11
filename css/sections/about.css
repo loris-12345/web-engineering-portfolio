@@ -1,0 +1,74 @@
+/* ==========================================================================
+   About
+   Introduction, professional experience and education.
+   ========================================================================== */
+
+.about__content {
+    display: grid;
+    gap: var(--space-4);
+    max-width: 70ch;
+    color: var(--color-text-muted);
+}
+
+.about__block {
+    display: grid;
+    gap: var(--space-6);
+    margin-top: var(--space-4);
+}
+
+.about__subtitle {
+    font-size: var(--fs-md);
+    font-weight: 700;
+    color: var(--color-text);
+}
+
+.job {
+    display: grid;
+    gap: var(--space-2);
+}
+
+.job__title {
+    font-size: var(--fs-base);
+    font-weight: 700;
+    color: var(--color-text);
+}
+
+.job__meta {
+    font-size: var(--fs-sm);
+}
+
+.job .experience__list,
+.job__list {
+    margin-top: var(--space-2);
+}
+
+/* Unilabs list: same size as the text in the Medtronic cards */
+.job__list {
+    font-size: var(--fs-sm);
+}
+
+/* Interests close the section; extra space separates them from Ausbildung */
+.about__outlook {
+    margin-top: var(--space-4);
+}
+
+.experience__list {
+    display: grid;
+    gap: var(--space-3);
+}
+
+.experience__item {
+    display: grid;
+    gap: var(--space-2);
+    padding: var(--space-4) var(--space-6);
+    background-color: var(--color-bg-alt);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    font-size: var(--fs-sm);
+}
+
+.experience__area {
+    font-size: var(--fs-base);
+    font-weight: 600;
+    color: var(--color-text);
+}

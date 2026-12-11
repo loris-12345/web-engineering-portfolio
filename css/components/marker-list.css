@@ -1,0 +1,31 @@
+/* ==========================================================================
+   Marker List
+   List with route-stop markers, shared by the job list (About)
+   and the lists inside the project dialogs.
+   ========================================================================== */
+
+.project-dialog__list,
+.job__list {
+    display: grid;
+    gap: var(--space-3);
+}
+
+.project-dialog__list li,
+.job__list li {
+    position: relative;
+    padding-left: var(--space-6);
+    color: var(--color-text);
+}
+
+/* Small route-stop marker as list bullet, echoing the card motif */
+.project-dialog__list li::before,
+.job__list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.45em;
+    width: 10px;
+    height: 10px;
+    border: 2px solid var(--color-primary);
+    border-radius: 50%;
+}

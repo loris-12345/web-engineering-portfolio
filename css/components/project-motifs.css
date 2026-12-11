@@ -1,0 +1,249 @@
+/* ==========================================================================
+   Project Motifs
+   Animated inline SVG motifs on the project cards and dialog banners.
+   ========================================================================== */
+
+/* --- Shared base for all project motifs (inline SVG on the card gradient) ---
+   Every motif plays its animation once when the card is hovered, when
+   anything in the card has keyboard focus, or when its project dialog opens
+   (the dialog shows a copy of the card motif, see js/main.js). */
+
+.card-motif {
+    display: block;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Reusable keyframes */
+@keyframes motif-draw {
+    from {
+        stroke-dashoffset: 1;
+    }
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes motif-pop {
+    from {
+        transform: scale(0.4);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes motif-rise {
+    from {
+        transform: translateY(6px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* --- SafeSteps: route from home to school --- */
+
+.route-motif__grid {
+    stroke: rgba(255, 255, 255, 0.12);
+    stroke-width: 1;
+}
+
+.route-motif__alt {
+    stroke: rgba(255, 255, 255, 0.35);
+    stroke-width: 2;
+    stroke-dasharray: 2 8;
+}
+
+/* pathLength="1" in the HTML lets the dash values work in fractions of the path */
+.route-motif__main {
+    stroke: #ffffff;
+    stroke-width: 4;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+}
+
+.route-motif__start {
+    stroke: #ffffff;
+    stroke-width: 3;
+    fill: var(--color-primary);
+}
+
+.route-motif__goal circle {
+    fill: #ffffff;
+}
+
+.route-motif__goal .route-motif__goal-core {
+    fill: var(--color-primary);
+}
+
+.route-motif__goal {
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+:is(.project-card:hover, .project-card:focus-within, .project-dialog[open]) .route-motif__main {
+    animation: motif-draw 1.1s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+:is(.project-card:hover, .project-card:focus-within, .project-dialog[open]) .route-motif__goal {
+    animation: motif-pop 0.35s ease-out 0.95s backwards;
+}
+
+/* --- AareBuddies: the Aare and a meeting point on its bank --- */
+
+.river-motif__water {
+    stroke: rgba(255, 255, 255, 0.16);
+    stroke-width: 30;
+}
+
+.river-motif__flow {
+    stroke: rgba(255, 255, 255, 0.7);
+    stroke-width: 2;
+    stroke-dasharray: 14 22;
+}
+
+.river-motif__flow--slow {
+    stroke: rgba(255, 255, 255, 0.4);
+    stroke-dasharray: 8 28;
+}
+
+.river-motif__meetup {
+    stroke: rgba(255, 255, 255, 0.45);
+    stroke-width: 1.5;
+    stroke-dasharray: 3 5;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.river-motif__buddy {
+    fill: #ffffff;
+}
+
+/* The water flows on and calms down; the buddies gather at the meeting point */
+:is(.project-card:hover, .project-card:focus-within, .project-dialog[open]) .river-motif__flow {
+    animation: river-flow 2.4s cubic-bezier(0.2, 0.6, 0.35, 1);
+}
+
+:is(.project-card:hover, .project-card:focus-within, .project-dialog[open]) .river-motif__buddy {
+    animation: river-gather 0.9s cubic-bezier(0.2, 0.7, 0.3, 1) backwards;
+}
+
+:is(.project-card:hover, .project-card:focus-within, .project-dialog[open]) .river-motif__meetup {
+    animation: motif-pop 0.4s ease-out 0.75s backwards;
+}
+
+@keyframes river-flow {
+    from {
+        stroke-dashoffset: 0;
+    }
+    to {
+        stroke-dashoffset: -144;
+    }
+}
+
+/* --dx/--dy are set per buddy in the HTML: where it starts before gathering */
+@keyframes river-gather {
+    from {
+        transform: translate(var(--dx), var(--dy));
+        opacity: 0;
+    }
+    to {
+        transform: translate(0, 0);
+        opacity: 1;
+    }
+}
+
+/* --- Social Cooking App: people connected around a shared pot --- */
+
+.cooking-motif__link {
+    stroke: rgba(255, 255, 255, 0.45);
+    stroke-width: 2;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+}
+
+.cooking-motif__person {
+    stroke: #ffffff;
+    stroke-width: 2.5;
+    fill: var(--color-primary);
+}
+
+.cooking-motif__person-head {
+    fill: #ffffff;
+}
+
+.cooking-motif__person-body {
+    stroke: #ffffff;
+    stroke-width: 2.2;
+}
+
+.cooking-motif__pot {
+    stroke: #ffffff;
+    stroke-width: 3;
+}
+
+.cooking-motif__steam {
+    stroke: rgba(255, 255, 255, 0.6);
+    stroke-width: 2.5;
+}
+
+/* Recipes travel from the people to the pot, then the steam rises */
+:is(.project-card:hover, .project-card:focus-within, .project-dialog[open]) .cooking-motif__link {
+    animation: motif-draw 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+:is(.project-card:hover, .project-card:focus-within, .project-dialog[open]) .cooking-motif__steam {
+    animation: motif-rise 0.7s ease-out backwards;
+    animation-delay: calc(0.7s + var(--i, 0) * 0.15s);
+}
+
+/* --- Portfolio Website: this website building itself up --- */
+
+.site-motif__frame {
+    stroke: #ffffff;
+    stroke-width: 2.5;
+    fill: rgba(255, 255, 255, 0.06);
+}
+
+.site-motif__bar {
+    stroke: rgba(255, 255, 255, 0.35);
+    stroke-width: 1.5;
+}
+
+.site-motif__dot,
+.site-motif__part {
+    fill: rgba(255, 255, 255, 0.85);
+}
+
+.site-motif__part--muted {
+    fill: rgba(255, 255, 255, 0.4);
+}
+
+.site-motif__part--card {
+    fill: rgba(255, 255, 255, 0.18);
+    stroke: rgba(255, 255, 255, 0.6);
+    stroke-width: 1;
+}
+
+/* Navigation, hero and project grid appear one after another (--i in the HTML) */
+:is(.project-card:hover, .project-card:focus-within, .project-dialog[open]) .site-motif__part {
+    animation: motif-rise 0.45s ease-out backwards;
+    animation-delay: calc(var(--i, 0) * 0.08s);
+}
+
+/* --- Reduced motion --- */
+
+@media (prefers-reduced-motion: reduce) {
+    /* No motif animations at all; the motifs stay in their final state */
+    .card-motif * {
+        animation: none !important;
+    }
+}

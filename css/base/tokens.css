@@ -1,0 +1,68 @@
+/* ==========================================================================
+   Design Tokens
+   Custom properties shared by every module. Loaded first.
+
+   Breakpoints (mobile first; custom properties cannot be used in media
+   queries, so they are documented here):
+     600px   centred dialog instead of bottom sheet, two-column tech stack,
+             contact links in a row
+     700px   two-column project grid
+     768px   desktop navigation, larger hero spacing
+     900px   multi-column competency groups
+     1024px  hero text and network side by side
+   ========================================================================== */
+
+:root {
+    /* Colors */
+    --color-bg: #ffffff;
+    --color-bg-alt: #f6f7f9;
+    --color-surface: #ffffff;
+    --color-text: #16181d;
+    --color-text-muted: #5b616e;
+    --color-border: #e5e7eb;
+    --color-primary: #1f4fd6;
+    --color-primary-dark: #16389e;
+    --color-primary-contrast: #ffffff;
+    --color-bg-tint: #eef2fb;
+    --color-network: #c9d6f6;
+    /* Banner background of project cards and project dialogs */
+    --gradient-primary: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+
+    /* Typography */
+    --font-base: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        Helvetica, Arial, sans-serif;
+    --fs-sm: 0.875rem;
+    --fs-base: 1rem;
+    --fs-md: 1.125rem;
+    --fs-lg: 1.375rem;
+    --fs-xl: 2rem;
+    --fs-xxl: 2.75rem;
+    --lh-tight: 1.2;
+    --lh-base: 1.6;
+
+    /* Spacing scale */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-6: 1.5rem;
+    --space-8: 2rem;
+    --space-12: 3rem;
+    --space-16: 4rem;
+    --space-24: 6rem;
+
+    /* Layout */
+    --container-max-width: 1100px;
+    --container-padding: var(--space-4);
+
+    /* Effects */
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --shadow-sm: 0 1px 2px rgba(16, 18, 22, 0.06);
+    --shadow-md: 0 8px 24px rgba(16, 18, 22, 0.08);
+    --shadow-primary: 0 6px 16px rgba(31, 79, 214, 0.28);
+    /* One easing curve for every transition keeps all feedback consistent */
+    --ease-out: cubic-bezier(0.2, 0.7, 0.3, 1);
+    --transition-fast: 150ms var(--ease-out);
+    --transition-base: 250ms var(--ease-out);
+}
