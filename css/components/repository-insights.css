@@ -1,0 +1,182 @@
+/* ==========================================================================
+   Repository Insights
+   Live GitHub data in the project dialogs (built by
+   js/modules/repository-insights.js): language bar, language list,
+   last code update, data source and status messages.
+   ========================================================================== */
+
+.repo-insights {
+    /* Language colours: shades of the primary colour, grey for "Weitere".
+       Names and percentages are always shown as text as well. */
+    --lang-1: var(--color-primary);
+    --lang-2: var(--color-primary-dark);
+    --lang-3: #6f8fe8;
+    --lang-4: #a9bdf2;
+    --lang-5: #c3c7cf;
+
+    display: grid;
+    gap: var(--space-3);
+    width: 100%;
+    padding: var(--space-4);
+    background-color: var(--color-bg-alt);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+}
+
+.repo-insights__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-1) var(--space-4);
+}
+
+.repo-insights__title {
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.repo-insights__title:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+}
+
+.repo-insights__repo {
+    overflow-wrap: anywhere;
+}
+
+.repo-insights__content {
+    display: grid;
+    gap: var(--space-3);
+}
+
+.repo-insights__content:empty {
+    display: none;
+}
+
+/* --- Language bar and list --- */
+
+/* Segments share the width in proportion to their flex-grow value (the
+   language's share, set inline by JavaScript); the gaps keep neighbouring
+   segments apart even where the colours are similar. */
+.repo-insights__bar {
+    display: flex;
+    gap: 2px;
+    height: 10px;
+    overflow: hidden;
+    border-radius: 999px;
+    background-color: var(--color-border);
+}
+
+.repo-insights__segment {
+    flex: 0 1 0;
+    min-width: 3px;
+}
+
+.repo-insights__languages {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-4);
+}
+
+.repo-insights__language {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.repo-insights__swatch {
+    flex-shrink: 0;
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+}
+
+.repo-insights__name {
+    color: var(--color-text);
+}
+
+.repo-insights__colour--1 { background-color: var(--lang-1); }
+.repo-insights__colour--2 { background-color: var(--lang-2); }
+.repo-insights__colour--3 { background-color: var(--lang-3); }
+.repo-insights__colour--4 { background-color: var(--lang-4); }
+.repo-insights__colour--5 { background-color: var(--lang-5); }
+
+/* --- Meta, status, source --- */
+
+.repo-insights__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-2);
+    margin: 0;
+}
+
+.repo-insights__meta dt::after {
+    content: ":";
+}
+
+.repo-insights__meta dd {
+    margin: 0;
+    color: var(--color-text);
+}
+
+.repo-insights__status:empty {
+    display: none;
+}
+
+.repo-insights__status {
+    color: var(--color-text);
+}
+
+.repo-insights__retry {
+    justify-self: start;
+    padding: var(--space-2) var(--space-4);
+    font-family: inherit;
+    font-size: var(--fs-sm);
+    cursor: pointer;
+}
+
+/* .btn sets display, which would otherwise override [hidden] */
+.repo-insights__retry[hidden] {
+    display: none;
+}
+
+.repo-insights__source {
+    font-size: 0.8125rem;
+}
+
+/* Stale data: marked in text ("veraltet") and by a dashed border */
+.repo-insights--stale {
+    border-style: dashed;
+}
+
+/* --- Loading placeholder --- */
+
+.repo-insights__placeholder {
+    height: 1.4em;
+    width: 70%;
+    border-radius: var(--radius-sm);
+    background-color: var(--color-border);
+}
+
+.repo-insights__bar--loading,
+.repo-insights__placeholder {
+    animation: repo-insights-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes repo-insights-pulse {
+    50% {
+        opacity: 0.5;
+    }
+}
+
+/* --- Reduced motion --- */
+
+@media (prefers-reduced-motion: reduce) {
+    .repo-insights__bar--loading,
+    .repo-insights__placeholder {
+        animation: none;
+    }
+}
