@@ -14,9 +14,9 @@
     <meta property="og:locale" content="de_CH">
     <!-- Stylesheets, loaded in cascade order: later files may build on and
          override earlier ones, so keep this order when adding a file.
-         ?v= is the first 8 characters of the file's SHA-256 hash: update it
-         whenever the file changes, so browsers never combine new HTML with
-         an old cached stylesheet. js/main.js uses the same scheme. -->
+         ?v= is the first 8 characters of the file's SHA-256 hash, so browsers
+         never combine new HTML with an old cached stylesheet. js/main.js uses
+         the same scheme. Update with: node scripts/update-asset-hashes.mjs -->
     <!-- Base: tokens first, then reset and element defaults -->
     <link rel="stylesheet" href="css/base/tokens.css?v=17e48134">
     <link rel="stylesheet" href="css/base/base.css?v=fdecc46d">
@@ -959,6 +959,6 @@
     </footer>
 
     <!-- ES module entry point: deferred automatically, imports js/modules/*. -->
-    <script type="module" src="js/main.js?v=907f862d"></script>
+    <script type="module" src="js/main.js?v=69a48623"></script>
 </body>
 </html>

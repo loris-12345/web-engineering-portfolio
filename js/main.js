@@ -5,10 +5,11 @@
  * file executes once the HTML is parsed, so every element already exists.
  *
  * ?v= in the import paths is the first 8 characters of the module's
- * SHA-256 hash (the same scheme as the stylesheets): update it whenever a
- * module changes, so browsers never combine this file with an old cached
- * module. Each feature lives in its own module under js/modules/; data
- * sources live in js/services/ and are imported by the modules that use them.
+ * SHA-256 hash (the same scheme as the stylesheets), so browsers never
+ * combine this file with an old cached module. The hashes are updated by
+ * node scripts/update-asset-hashes.mjs (see README). Each feature lives in
+ * its own module under js/modules/; data sources live in js/services/ and
+ * are imported by the modules that use them.
  */
 import { initMobileNav, initActiveNavHighlighting } from "./modules/navigation.js?v=7828489b";
 import { initProjectDialogs } from "./modules/project-dialogs.js?v=f95ac3c5";
