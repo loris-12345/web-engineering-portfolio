@@ -88,7 +88,7 @@
 
                 <!-- Vernetzte Struktur aus dem GitHub-Profil-Header: Business, Data,
                      Technology und Innovation als verbundene Hauptknoten. Rein dekorativ;
-                     die Animation pausiert ausserhalb des sichtbaren Bereichs (js/main.js). -->
+                     die Animation pausiert ausserhalb des sichtbaren Bereichs (js/modules/hero-network.js). -->
                 <div class="hero__network" aria-hidden="true">
                     <svg class="network" viewBox="0 0 480 360" preserveAspectRatio="xMidYMid slice" focusable="false">
                         <g class="network__lines">
@@ -697,7 +697,7 @@
                     </article>
                 </div>
 
-                <!-- Projektfenster: native <dialog>-Elemente, geöffnet per showModal() in js/main.js.
+                <!-- Projektfenster: native <dialog>-Elemente, geöffnet per showModal() in js/modules/project-dialogs.js.
                      Die Tabs folgen dem WAI-ARIA-Tabs-Pattern (role="tablist" / "tab" / "tabpanel").
                      Der Banner [data-dialog-media] erhält beim Laden eine Kopie des Kartenmotivs. -->
                 <dialog id="safesteps-dialog" class="project-dialog" aria-labelledby="safesteps-dialog-title">
@@ -957,6 +957,7 @@
         </div>
     </footer>
 
-    <script src="js/main.js?v=30ba6f7c" defer></script>
+    <!-- ES module entry point: deferred automatically, imports js/modules/*. -->
+    <script type="module" src="js/main.js?v=1eddb99c"></script>
 </body>
 </html>
