@@ -14,13 +14,13 @@
     --lang-4: #a9bdf2;
     --lang-5: #c3c7cf;
 
+    /* A flat section separated by a rule, like the tab bar above it;
+       no card inside the dialog card */
     display: grid;
     gap: var(--space-3);
     width: 100%;
-    padding: var(--space-4);
-    background-color: var(--color-bg-alt);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-border);
 }
 
 .repo-insights__header {
@@ -147,9 +147,9 @@
     font-size: 0.8125rem;
 }
 
-/* Stale data: marked in text ("veraltet") and by a dashed border */
+/* Stale data: marked in text ("veraltet") and by a dashed rule */
 .repo-insights--stale {
-    border-style: dashed;
+    border-top-style: dashed;
 }
 
 /* --- Loading placeholder --- */

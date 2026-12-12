@@ -59,7 +59,8 @@ html:has(.project-dialog[open]) {
     }
 }
 
-/* Banner with a copy of the project's card motif (filled in by js/main.js) */
+/* Banner with a copy of the project's card motif
+   (filled in by js/modules/project-dialogs.js) */
 .project-dialog__media {
     flex-shrink: 0;
     height: 160px;
@@ -67,7 +68,11 @@ html:has(.project-dialog[open]) {
     background: var(--gradient-primary);
 }
 
+/* Header and tab bar keep their size; only the panels give way when the
+   dialog reaches its maximum height. Without flex-shrink: 0 the tab bar
+   (overflow-x: auto gives it a minimum height of 0) gets squeezed. */
 .project-dialog__header {
+    flex-shrink: 0;
     padding: var(--space-6) var(--space-6) var(--space-4);
 }
 
@@ -123,6 +128,7 @@ html:has(.project-dialog[open]) {
 }
 
 .project-dialog__tabs {
+    flex-shrink: 0;
     display: flex;
     gap: var(--space-6);
     padding-inline: var(--space-6);
@@ -164,16 +170,22 @@ html:has(.project-dialog[open]) {
 /* All panels share one grid cell, so the dialog keeps the height of the
    tallest panel and does not jump when switching tabs. Inactive panels stay
    hidden for everyone (visibility: hidden also removes them from screen
-   readers and the tab order). */
+   readers and the tab order).
+   Each panel scrolls on its own (the row is limited to the available
+   height), so a short tab never scrolls into the empty space that the
+   tallest panel reserves. Panels have tabindex="0" for keyboard scrolling. */
 .project-dialog__panels {
     display: grid;
+    grid-template-rows: minmax(0, 1fr);
     flex: 1;
     min-height: 0;
-    overflow-y: auto;
+    overflow: hidden;
 }
 
 .project-dialog__panel {
     grid-area: 1 / 1;
+    min-height: 0;
+    overflow-y: auto;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -240,8 +252,10 @@ html:has(.project-dialog[open]) {
         }
     }
 
+    /* Side padding keeps the motif clear of the close button */
     .project-dialog__media {
         height: 112px;
+        padding-inline: var(--space-12);
     }
 
     .project-dialog__header,
@@ -252,6 +266,22 @@ html:has(.project-dialog[open]) {
     .project-dialog__tabs {
         gap: var(--space-4);
         padding-inline: var(--space-4);
+    }
+}
+
+/* Low screens (e.g. phones in landscape): a smaller banner and tighter
+   spacing leave room for the tabs and the content */
+@media (max-height: 560px) {
+    .project-dialog {
+        max-height: calc(100vh - 2rem);
+    }
+
+    .project-dialog__media {
+        height: 72px;
+    }
+
+    .project-dialog__header {
+        padding-block: var(--space-4) var(--space-2);
     }
 }
 
