@@ -41,7 +41,14 @@ export function initProjectDialogs() {
         // Close when clicking the dimmed backdrop. A click on the backdrop
         // reports the dialog itself as target, so the click position is
         // compared with the dialog box to tell outside from inside.
+        // Clicks on content (target is a child) never count: buttons
+        // activated with Enter or Space fire a click at position 0/0, which
+        // would otherwise look like a click outside and close the dialog.
         dialog.addEventListener("click", (event) => {
+            if (event.target !== dialog) {
+                return;
+            }
+
             const box = dialog.getBoundingClientRect();
             const isOutside =
                 event.clientX < box.left ||

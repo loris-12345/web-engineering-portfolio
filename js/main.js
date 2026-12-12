@@ -12,7 +12,7 @@
  * and is imported here the same way.
  */
 import { initMobileNav, initActiveNavHighlighting } from "./modules/navigation.js?v=7828489b";
-import { initProjectDialogs } from "./modules/project-dialogs.js?v=ae036943";
+import { initProjectDialogs } from "./modules/project-dialogs.js?v=f95ac3c5";
 import { initTabs } from "./modules/tabs.js?v=0842e990";
 import { initHeroNetwork } from "./modules/hero-network.js?v=b0d0d203";
 
