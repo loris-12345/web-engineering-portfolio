@@ -1,55 +1,59 @@
-# web-engineering-portfolio
-Personal portfolio developed as part of the  Web Engineering module at BFH.
+# Loris Yaw – Portfolio
 
-## Cache busting (asset hashes)
+Personal portfolio website for the Web Engineering module at the Bern
+University of Applied Sciences (BFH): background, competencies and selected
+projects on one responsive page.
 
-Browsers keep stylesheets and scripts in their cache for a while (GitHub Pages
-allows 10 minutes). Without a precaution, a visitor could get the new
-`index.html` together with an old cached `project-dialog.css` or module.
-Every local CSS and JavaScript reference therefore carries a version: the
-first 8 hex characters of the file's SHA-256 hash.
+**Live website: https://loris-12345.github.io/web-engineering-portfolio/**
 
-```html
-<link rel="stylesheet" href="css/base/tokens.css?v=17e48134">
-```
+## Features
 
-When a file changes, its hash and therefore its URL change, and the browser
-loads the new file. Unchanged files keep their URL and stay cached.
+- Responsive layout from small phones to large screens, collapsible mobile
+  navigation, highlighting of the current section
+- Project dialogs with tabs (native `<dialog>`, keyboard accessible)
+- Live repository insights from the GitHub REST API (languages, last update)
+- Animated SVG motifs that respect `prefers-reduced-motion`
+- All content stays readable without JavaScript
 
-The hashes are maintained by a script (Node.js, no dependencies; only a
-development tool, the published site has no build step):
+## Technologies
 
-```sh
-node scripts/update-asset-hashes.mjs           # update all hashes
-node scripts/update-asset-hashes.mjs --check   # only check, change nothing
-node --test                                    # run the script's tests
-```
+HTML, CSS (custom properties, Grid, Flexbox) and JavaScript (ES modules, no
+framework), hosted on GitHub Pages. Node.js and Playwright are used for
+development and testing only.
 
-`--check` exits with code 1 if a hash is outdated and 2 on an error (missing
-file, circular import), so it can later run in a CI workflow. The script can
-be run from any folder.
-
-### Dependencies between JavaScript modules
-
-The import paths are part of a module's content, so a changed file also
-changes the hash of every file that imports it:
+## Project Structure
 
 ```text
-index.html
-├── css/**/*.css (16 stylesheets)
-└── js/main.js
-    ├── js/modules/navigation.js
-    ├── js/modules/project-dialogs.js
-    ├── js/modules/tabs.js
-    ├── js/modules/hero-network.js
-    └── js/modules/repository-insights.js
-        ├── js/config/repositories.js
-        └── js/services/github-api.js
+index.html     page content and project dialogs
+css/           base (tokens), layout, components, sections
+js/            main.js starts one module per feature; github-api.js handles
+               requests, validation and caching
+scripts/       cache-busting hash script
+tests/         hash script unit tests, Playwright browser tests (tests/e2e/)
 ```
 
-A change in `github-api.js` updates `repository-insights.js`, then `main.js`,
-then `index.html`. The script reads the references from `index.html` (HTML
-comments are skipped) and from relative `import`/`export … from` statements,
-follows them depth-first and hashes each file only after the files it
-references. External URLs and references with other query parameters are
-left unchanged.
+## GitHub API
+
+Opening a dialog with a public repository requests `/repos/{owner}/{repo}`
+and its `/languages`, without a token (60 requests per hour and IP). Answers
+are validated, shown with `textContent` only and cached in `localStorage`
+for 15 minutes. Requests time out after 8 seconds; on errors the page shows
+older cached data or explains the problem and offers a retry where it helps.
+
+## Development
+
+The site has no build step; any static web server works.
+
+```sh
+npm ci && npx playwright install   # dependencies and test browsers
+npm test                           # unit tests and browser tests
+npm run hashes                     # update the ?v= hashes after a change
+```
+
+Every CSS and JavaScript reference carries `?v=` plus the first 8 characters
+of the file's SHA-256 hash, so browsers load a changed file immediately.
+`npm run hashes:check` verifies them without changing files. The browser
+tests mock the GitHub API; Chromium runs all of them, Firefox, WebKit and an
+emulated iPhone run the page and accessibility tests.
+
+Author: Loris Yaw · [GitHub](https://github.com/loris-12345)
