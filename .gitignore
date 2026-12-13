@@ -1,0 +1,8 @@
+# Development dependencies, test output and local editor settings
+# (never part of the published site)
+node_modules/
+test-results/
+playwright-report/
+.vscode/
+.kilo/
+.DS_Store

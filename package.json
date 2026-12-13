@@ -1,0 +1,17 @@
+{
+  "name": "web-engineering-portfolio",
+  "private": true,
+  "description": "Development tooling for the static portfolio site (hash management and tests). The published site needs no Node.js.",
+  "type": "module",
+  "scripts": {
+    "hashes": "node scripts/update-asset-hashes.mjs",
+    "hashes:check": "node scripts/update-asset-hashes.mjs --check",
+    "test": "npm run test:unit && npm run test:e2e",
+    "test:unit": "node --test tests/update-asset-hashes.test.mjs",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.0"
+  }
+}
