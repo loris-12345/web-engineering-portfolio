@@ -1,4 +1,10 @@
 /* ==========================================================================
+   base.css
+   Base: design tokens (colours, spacing, type), reset, element defaults,
+   focus styles and accessibility helpers.
+   ========================================================================== */
+
+/* ==========================================================================
    Design Tokens
    Custom properties shared by every module. Loaded first.
 
@@ -65,4 +71,99 @@
     --ease-out: cubic-bezier(0.2, 0.7, 0.3, 1);
     --transition-fast: 150ms var(--ease-out);
     --transition-base: 250ms var(--ease-out);
+}
+
+/* ==========================================================================
+   Base
+   Reset, element defaults, focus styles and accessibility utilities.
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-base);
+    font-size: var(--fs-base);
+    line-height: var(--lh-base);
+    color: var(--color-text);
+    background-color: var(--color-bg);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+p,
+ul {
+    margin: 0;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Visible, accessible focus state for keyboard users */
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+}
+
+/* Skip link: hidden until focused, helps keyboard/screen-reader users */
+.skip-link {
+    position: absolute;
+    top: -100%;
+    left: var(--space-4);
+    background: var(--color-primary);
+    color: var(--color-primary-contrast);
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-sm);
+    z-index: 1000;
+    transition: top var(--transition-fast);
+}
+
+.skip-link:focus {
+    top: var(--space-4);
+}
+
+/* Text only for screen readers (e.g. to give a button a more precise name) */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* --- Reduced motion --- */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
 }

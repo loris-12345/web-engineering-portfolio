@@ -1,0 +1,873 @@
+/* ==========================================================================
+   components.css
+   Components used in several places: buttons, links, lists, project
+   motifs, project dialog, repository insights.
+   ========================================================================== */
+
+/* ==========================================================================
+   Buttons
+   Shared .btn base and its primary and secondary variants.
+   ========================================================================== */
+
+/* Shared feedback for every button: lift on hover, press on click,
+   smooth return; the focus ring comes from the global :focus-visible rule. */
+.btn {
+    display: inline-block;
+    padding: var(--space-3) var(--space-6);
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    font-size: var(--fs-base);
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast),
+        background-color var(--transition-fast), border-color var(--transition-fast),
+        color var(--transition-fast);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn:active {
+    transform: translateY(0) scale(0.98);
+    box-shadow: none;
+}
+
+.btn--primary {
+    background-color: var(--color-primary);
+    color: var(--color-primary-contrast);
+}
+
+.btn--primary:hover {
+    background-color: var(--color-primary-dark);
+    box-shadow: var(--shadow-primary);
+}
+
+.btn--secondary {
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+}
+
+.btn--secondary:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+    box-shadow: var(--shadow-sm);
+}
+
+/* --- Reduced motion --- */
+
+@media (prefers-reduced-motion: reduce) {
+    .btn:hover,
+    .btn:active {
+        transform: none;
+    }
+}
+
+/* ==========================================================================
+   Text Links
+   Underline that grows from the left; used in project cards,
+   project dialogs and the contact section.
+   ========================================================================== */
+
+.project-card__link,
+.contact__link {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    background-size: 0% 1px;
+    transition: background-size var(--transition-base);
+}
+
+.project-card__link:hover,
+.project-card__link:focus-visible,
+.contact__link:hover,
+.contact__link:focus-visible {
+    background-size: 100% 1px;
+}
+
+/* --- Reduced motion --- */
+
+@media (prefers-reduced-motion: reduce) {
+    .project-card__link,
+    .contact__link {
+        transition: none;
+    }
+}
+
+/* ==========================================================================
+   Marker List
+   List with route-stop markers, shared by the job list (About)
+   and the lists inside the project dialogs.
+   ========================================================================== */
+
+.project-dialog__list,
+.job__list {
+    display: grid;
+    gap: var(--space-3);
+}
+
+.project-dialog__list li,
+.job__list li {
+    position: relative;
+    padding-left: var(--space-6);
+    color: var(--color-text);
+}
+
+/* Small route-stop marker as list bullet, echoing the card motif */
+.project-dialog__list li::before,
+.job__list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.45em;
+    width: 10px;
+    height: 10px;
+    border: 2px solid var(--color-primary);
+    border-radius: 50%;
+}
+
+/* ==========================================================================
+   Project Motifs
+   Animated inline SVG motifs on the project cards and dialog banners.
+   ========================================================================== */
+
+/* --- Shared base for all project motifs (inline SVG on the card gradient) ---
+   Every motif plays its animation once when the card is hovered, when
+   anything in the card has keyboard focus, or when its project dialog opens
+   (the dialog shows a copy of the card motif, see js/main.js). */
+
+.card-motif {
+    display: block;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Reusable keyframes */
+@keyframes motif-draw {
+    from {
+        stroke-dashoffset: 1;
+    }
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes motif-pop {
+    from {
+        transform: scale(0.4);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes motif-rise {
+    from {
+        transform: translateY(6px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* --- SafeSteps: route from home to school --- */
+
+.route-motif__grid {
+    stroke: rgba(255, 255, 255, 0.12);
+    stroke-width: 1;
+}
+
+.route-motif__alt {
+    stroke: rgba(255, 255, 255, 0.35);
+    stroke-width: 2;
+    stroke-dasharray: 2 8;
+}
+
+/* pathLength="1" in the HTML lets the dash values work in fractions of the path */
+.route-motif__main {
+    stroke: #ffffff;
+    stroke-width: 4;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+}
+
+.route-motif__start {
+    stroke: #ffffff;
+    stroke-width: 3;
+    fill: var(--color-primary);
+}
+
+.route-motif__goal circle {
+    fill: #ffffff;
+}
+
+.route-motif__goal .route-motif__goal-core {
+    fill: var(--color-primary);
+}
+
+.route-motif__goal {
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+:is(.project-card:hover, .project-card:focus-within, .project-dialog[open]) .route-motif__main {
+    animation: motif-draw 1.1s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+:is(.project-card:hover, .project-card:focus-within, .project-dialog[open]) .route-motif__goal {
+    animation: motif-pop 0.35s ease-out 0.95s backwards;
+}
+
+/* --- AareBuddies: the Aare and a meeting point on its bank --- */
+
+.river-motif__water {
+    stroke: rgba(255, 255, 255, 0.16);
+    stroke-width: 30;
+}
+
+.river-motif__flow {
+    stroke: rgba(255, 255, 255, 0.7);
+    stroke-width: 2;
+    stroke-dasharray: 14 22;
+}
+
+.river-motif__flow--slow {
+    stroke: rgba(255, 255, 255, 0.4);
+    stroke-dasharray: 8 28;
+}
+
+.river-motif__meetup {
+    stroke: rgba(255, 255, 255, 0.45);
+    stroke-width: 1.5;
+    stroke-dasharray: 3 5;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.river-motif__buddy {
+    fill: #ffffff;
+}
+
+/* The water flows on and calms down; the buddies gather at the meeting point */
+:is(.project-card:hover, .project-card:focus-within, .project-dialog[open]) .river-motif__flow {
+    animation: river-flow 2.4s cubic-bezier(0.2, 0.6, 0.35, 1);
+}
+
+:is(.project-card:hover, .project-card:focus-within, .project-dialog[open]) .river-motif__buddy {
+    animation: river-gather 0.9s cubic-bezier(0.2, 0.7, 0.3, 1) backwards;
+}
+
+:is(.project-card:hover, .project-card:focus-within, .project-dialog[open]) .river-motif__meetup {
+    animation: motif-pop 0.4s ease-out 0.75s backwards;
+}
+
+@keyframes river-flow {
+    from {
+        stroke-dashoffset: 0;
+    }
+    to {
+        stroke-dashoffset: -144;
+    }
+}
+
+/* --dx/--dy are set per buddy in the HTML: where it starts before gathering */
+@keyframes river-gather {
+    from {
+        transform: translate(var(--dx), var(--dy));
+        opacity: 0;
+    }
+    to {
+        transform: translate(0, 0);
+        opacity: 1;
+    }
+}
+
+/* --- Social Cooking App: people connected around a shared pot --- */
+
+.cooking-motif__link {
+    stroke: rgba(255, 255, 255, 0.45);
+    stroke-width: 2;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+}
+
+.cooking-motif__person {
+    stroke: #ffffff;
+    stroke-width: 2.5;
+    fill: var(--color-primary);
+}
+
+.cooking-motif__person-head {
+    fill: #ffffff;
+}
+
+.cooking-motif__person-body {
+    stroke: #ffffff;
+    stroke-width: 2.2;
+}
+
+.cooking-motif__pot {
+    stroke: #ffffff;
+    stroke-width: 3;
+}
+
+.cooking-motif__steam {
+    stroke: rgba(255, 255, 255, 0.6);
+    stroke-width: 2.5;
+}
+
+/* Recipes travel from the people to the pot, then the steam rises */
+:is(.project-card:hover, .project-card:focus-within, .project-dialog[open]) .cooking-motif__link {
+    animation: motif-draw 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+:is(.project-card:hover, .project-card:focus-within, .project-dialog[open]) .cooking-motif__steam {
+    animation: motif-rise 0.7s ease-out backwards;
+    animation-delay: calc(0.7s + var(--i, 0) * 0.15s);
+}
+
+/* --- Portfolio Website: this website building itself up --- */
+
+.site-motif__frame {
+    stroke: #ffffff;
+    stroke-width: 2.5;
+    fill: rgba(255, 255, 255, 0.06);
+}
+
+.site-motif__bar {
+    stroke: rgba(255, 255, 255, 0.35);
+    stroke-width: 1.5;
+}
+
+.site-motif__dot,
+.site-motif__part {
+    fill: rgba(255, 255, 255, 0.85);
+}
+
+.site-motif__part--muted {
+    fill: rgba(255, 255, 255, 0.4);
+}
+
+.site-motif__part--card {
+    fill: rgba(255, 255, 255, 0.18);
+    stroke: rgba(255, 255, 255, 0.6);
+    stroke-width: 1;
+}
+
+/* Navigation, hero and project grid appear one after another (--i in the HTML) */
+:is(.project-card:hover, .project-card:focus-within, .project-dialog[open]) .site-motif__part {
+    animation: motif-rise 0.45s ease-out backwards;
+    animation-delay: calc(var(--i, 0) * 0.08s);
+}
+
+/* --- Reduced motion --- */
+
+@media (prefers-reduced-motion: reduce) {
+    /* No motif animations at all; the motifs stay in their final state */
+    .card-motif * {
+        animation: none !important;
+    }
+}
+
+/* ==========================================================================
+   Project Dialog
+   Native <dialog> with banner, tabs and panels; bottom sheet below 600px.
+   ========================================================================== */
+
+/* Lock page scrolling behind the open dialog */
+html:has(.project-dialog[open]) {
+    overflow: hidden;
+}
+
+.project-dialog {
+    width: min(100% - 2rem, 640px);
+    max-width: none;
+    max-height: min(85vh, 720px);
+    padding: 0;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    box-shadow: 0 24px 64px rgba(16, 18, 22, 0.18);
+    /* Closed state; transitions to [open]. allow-discrete lets display/overlay
+       animate too, so closing fades out instead of disappearing instantly. */
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+    transition: opacity var(--transition-base), transform var(--transition-base),
+        overlay var(--transition-base) allow-discrete,
+        display var(--transition-base) allow-discrete;
+}
+
+.project-dialog[open] {
+    display: flex;
+    flex-direction: column;
+    opacity: 1;
+    transform: none;
+}
+
+/* Starting point of the opening transition */
+@starting-style {
+    .project-dialog[open] {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+    }
+}
+
+.project-dialog::backdrop {
+    background-color: rgba(16, 18, 22, 0);
+    transition: background-color var(--transition-base),
+        overlay var(--transition-base) allow-discrete,
+        display var(--transition-base) allow-discrete;
+}
+
+.project-dialog[open]::backdrop {
+    background-color: rgba(16, 18, 22, 0.45);
+}
+
+@starting-style {
+    .project-dialog[open]::backdrop {
+        background-color: rgba(16, 18, 22, 0);
+    }
+}
+
+/* Banner with a copy of the project's card motif
+   (filled in by js/modules/project-dialogs.js) */
+.project-dialog__media {
+    flex-shrink: 0;
+    height: 160px;
+    overflow: hidden;
+    background: var(--gradient-primary);
+}
+
+/* Header and tab bar keep their size; only the panels give way when the
+   dialog reaches its maximum height. Without flex-shrink: 0 the tab bar
+   (overflow-x: auto gives it a minimum height of 0) gets squeezed. */
+.project-dialog__header {
+    flex-shrink: 0;
+    padding: var(--space-6) var(--space-6) var(--space-4);
+}
+
+.project-dialog__title {
+    margin-top: var(--space-1);
+    font-size: var(--fs-lg);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+/* Sits on top of the banner, in the usual top-right corner */
+.project-dialog__close {
+    position: absolute;
+    top: var(--space-3);
+    right: var(--space-3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.92);
+    color: var(--color-text);
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    transition: background-color var(--transition-fast), transform var(--transition-fast),
+        box-shadow var(--transition-fast);
+}
+
+.project-dialog__close:hover {
+    background-color: #ffffff;
+    transform: scale(1.06);
+    box-shadow: var(--shadow-md);
+}
+
+.project-dialog__close:active {
+    transform: scale(0.94);
+}
+
+/* The default blue focus ring would disappear on the blue banner */
+.project-dialog__close:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 2px;
+    border-radius: 50%;
+}
+
+.project-dialog__close svg {
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+.project-dialog__tabs {
+    flex-shrink: 0;
+    display: flex;
+    gap: var(--space-6);
+    padding-inline: var(--space-6);
+    border-bottom: 1px solid var(--color-border);
+    overflow-x: auto;
+}
+
+.project-dialog__tab {
+    padding: var(--space-3) 0;
+    border: none;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    background: none;
+    font-family: inherit;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    transition: color var(--transition-fast), border-color var(--transition-fast),
+        transform var(--transition-fast);
+}
+
+/* Hover previews the selection line in a neutral colour */
+.project-dialog__tab:hover {
+    color: var(--color-text);
+    border-bottom-color: var(--color-border);
+}
+
+.project-dialog__tab:active {
+    transform: translateY(1px);
+}
+
+.project-dialog__tab[aria-selected="true"] {
+    color: var(--color-primary);
+    border-bottom-color: var(--color-primary);
+}
+
+/* All panels share one grid cell, so the dialog keeps the height of the
+   tallest panel and does not jump when switching tabs. Inactive panels stay
+   hidden for everyone (visibility: hidden also removes them from screen
+   readers and the tab order).
+   Each panel scrolls on its own (the row is limited to the available
+   height), so a short tab never scrolls into the empty space that the
+   tallest panel reserves. Panels have tabindex="0" for keyboard scrolling. */
+.project-dialog__panels {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr);
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.project-dialog__panel {
+    grid-area: 1 / 1;
+    min-height: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+    padding: var(--space-6);
+    font-size: var(--fs-sm);
+    color: var(--color-text-muted);
+}
+
+.project-dialog__panel[hidden] {
+    display: flex;
+    visibility: hidden;
+}
+
+.project-dialog__panel:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: -2px;
+}
+
+.project-dialog__highlight {
+    padding-left: var(--space-4);
+    border-left: 3px solid var(--color-primary);
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.project-dialog__hint {
+    font-size: var(--fs-sm);
+    color: var(--color-text-muted);
+}
+
+.project-dialog__stack {
+    display: grid;
+    gap: var(--space-4);
+    width: 100%;
+    margin: 0;
+}
+
+.project-dialog__stack dt {
+    margin-bottom: var(--space-2);
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.project-dialog__stack dd {
+    margin: 0;
+}
+
+/* Mobile: the dialog becomes a bottom sheet */
+@media (max-width: 599px) {
+    .project-dialog {
+        width: 100%;
+        max-height: 90vh;
+        margin: auto 0 0;
+        border-radius: var(--radius-md) var(--radius-md) 0 0;
+        border-bottom: none;
+        transform: translateY(24px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    @starting-style {
+        .project-dialog[open] {
+            transform: translateY(24px);
+        }
+    }
+
+    /* Side padding keeps the motif clear of the close button */
+    .project-dialog__media {
+        height: 112px;
+        padding-inline: var(--space-12);
+    }
+
+    .project-dialog__header,
+    .project-dialog__panel {
+        padding-inline: var(--space-4);
+    }
+
+    .project-dialog__tabs {
+        gap: var(--space-4);
+        padding-inline: var(--space-4);
+    }
+}
+
+/* Low screens (e.g. phones in landscape): a smaller banner and tighter
+   spacing leave room for the tabs and the content */
+@media (max-height: 560px) {
+    .project-dialog {
+        max-height: calc(100vh - 2rem);
+    }
+
+    .project-dialog__media {
+        height: 72px;
+    }
+
+    .project-dialog__header {
+        padding-block: var(--space-4) var(--space-2);
+    }
+}
+
+@media (min-width: 600px) {
+    .project-dialog__stack {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* --- Reduced motion --- */
+
+@media (prefers-reduced-motion: reduce) {
+    .project-dialog,
+    .project-dialog[open] {
+        transform: none;
+    }
+
+    @starting-style {
+        .project-dialog[open] {
+            transform: none;
+        }
+    }
+
+    .project-dialog__close:hover,
+    .project-dialog__close:active,
+    .project-dialog__tab:active {
+        transform: none;
+    }
+}
+
+/* ==========================================================================
+   Repository Insights
+   Live GitHub data in the project dialogs (built by
+   js/modules/repository-insights.js): language bar, language list,
+   last code update, data source and status messages.
+   ========================================================================== */
+
+.repo-insights {
+    /* Language colours: shades of the primary colour, grey for "Weitere".
+       Names and percentages are always shown as text as well. */
+    --lang-1: var(--color-primary);
+    --lang-2: var(--color-primary-dark);
+    --lang-3: #6f8fe8;
+    --lang-4: #a9bdf2;
+    --lang-5: #c3c7cf;
+
+    /* A flat section separated by a rule, like the tab bar above it;
+       no card inside the dialog card */
+    display: grid;
+    gap: var(--space-3);
+    width: 100%;
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-border);
+}
+
+.repo-insights__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-1) var(--space-4);
+}
+
+.repo-insights__title {
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.repo-insights__title:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+}
+
+.repo-insights__repo {
+    overflow-wrap: anywhere;
+}
+
+.repo-insights__content {
+    display: grid;
+    gap: var(--space-3);
+}
+
+.repo-insights__content:empty {
+    display: none;
+}
+
+/* --- Language bar and list --- */
+
+/* Segments share the width in proportion to their flex-grow value (the
+   language's share, set inline by JavaScript); the gaps keep neighbouring
+   segments apart even where the colours are similar. */
+.repo-insights__bar {
+    display: flex;
+    gap: 2px;
+    height: 10px;
+    overflow: hidden;
+    border-radius: 999px;
+    background-color: var(--color-border);
+}
+
+.repo-insights__segment {
+    flex: 0 1 0;
+    min-width: 3px;
+}
+
+.repo-insights__languages {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-4);
+}
+
+.repo-insights__language {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.repo-insights__swatch {
+    flex-shrink: 0;
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+}
+
+.repo-insights__name {
+    color: var(--color-text);
+}
+
+.repo-insights__colour--1 { background-color: var(--lang-1); }
+.repo-insights__colour--2 { background-color: var(--lang-2); }
+.repo-insights__colour--3 { background-color: var(--lang-3); }
+.repo-insights__colour--4 { background-color: var(--lang-4); }
+.repo-insights__colour--5 { background-color: var(--lang-5); }
+
+/* --- Meta, status, source --- */
+
+.repo-insights__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-2);
+    margin: 0;
+}
+
+.repo-insights__meta dt::after {
+    content: ":";
+}
+
+.repo-insights__meta dd {
+    margin: 0;
+    color: var(--color-text);
+}
+
+.repo-insights__status:empty {
+    display: none;
+}
+
+.repo-insights__status {
+    color: var(--color-text);
+}
+
+.repo-insights__retry {
+    justify-self: start;
+    padding: var(--space-2) var(--space-4);
+    font-family: inherit;
+    font-size: var(--fs-sm);
+    cursor: pointer;
+}
+
+/* .btn sets display, which would otherwise override [hidden] */
+.repo-insights__retry[hidden] {
+    display: none;
+}
+
+.repo-insights__source {
+    font-size: 0.8125rem;
+}
+
+/* Stale data: marked in text ("veraltet") and by a dashed rule */
+.repo-insights--stale {
+    border-top-style: dashed;
+}
+
+/* --- Loading placeholder --- */
+
+.repo-insights__placeholder {
+    height: 1.4em;
+    width: 70%;
+    border-radius: var(--radius-sm);
+    background-color: var(--color-border);
+}
+
+.repo-insights__bar--loading,
+.repo-insights__placeholder {
+    animation: repo-insights-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes repo-insights-pulse {
+    50% {
+        opacity: 0.5;
+    }
+}
+
+/* --- Reduced motion --- */
+
+@media (prefers-reduced-motion: reduce) {
+    .repo-insights__bar--loading,
+    .repo-insights__placeholder {
+        animation: none;
+    }
+}

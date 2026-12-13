@@ -7,7 +7,7 @@
  *   node scripts/update-asset-hashes.mjs --check   only check, write nothing
  *
  * A version is the first 8 hex characters of the referenced file's SHA-256
- * hash, e.g. css/base/tokens.css?v=17e48134.
+ * hash, e.g. css/base.css?v=1a2b3c4d.
  *
  * References are found in
  * - index.html: href/src attributes that point to a local .css or .js file

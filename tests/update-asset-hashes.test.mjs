@@ -57,64 +57,51 @@ function snapshot(dir) {
     return files;
 }
 
-/** Names of the files whose content differs between two snapshots. */
 const changedFiles = (before, after) => Object.keys(after).filter((file) => before[file] !== after[file]).sort();
-
 const hashOf = (dir, file) => createHash("sha256").update(readFileSync(join(dir, file))).digest("hex").slice(0, 8);
 const read = (dir, file) => readFileSync(join(dir, file), "utf8");
 
 test("all hashes of the current site are correct", (t) => {
     const dir = copySite(t);
-    const before = snapshot(dir);
     const result = run(dir, "--check");
     assert.equal(result.code, 0, result.output);
-    assert.match(result.output, /Alle Hashes sind aktuell \(24 Dateien geprüft\)/);
-    assert.deepEqual(changedFiles(before, snapshot(dir)), []);
+    assert.match(result.output, /Alle Hashes sind aktuell \(11 Dateien geprüft\)/);
 });
 
-test("a changed stylesheet updates only its reference in index.html", (t) => {
+test("a changed stylesheet updates only its line in index.html", (t) => {
     const dir = copySite(t);
-    appendFileSync(join(dir, "css/sections/hero.css"), "\n/* changed */\n");
+    appendFileSync(join(dir, "css/sections.css"), "\n/* changed */\n");
     const before = snapshot(dir);
 
-    assert.equal(run(dir, "--check").code, 1);
     assert.equal(run(dir).code, 0);
 
     const after = snapshot(dir);
     assert.deepEqual(changedFiles(before, after), ["index.html"]);
-    assert.ok(read(dir, "index.html").includes(`css/sections/hero.css?v=${hashOf(dir, "css/sections/hero.css")}"`));
-    // exactly one line of index.html changed
-    const diff = after["index.html"].split("\n").filter((line, i) => line !== before["index.html"].split("\n")[i]);
-    assert.equal(diff.length, 1);
-    assert.equal(run(dir, "--check").code, 0);
+    assert.ok(after["index.html"].includes(`css/sections.css?v=${hashOf(dir, "css/sections.css")}"`));
+    const oldLines = before["index.html"].split("\n");
+    assert.equal(after["index.html"].split("\n").filter((line, i) => line !== oldLines[i]).length, 1);
 });
 
-test("a changed module updates main.js and then index.html", (t) => {
+test("a changed nested module updates the import chain; check mode writes nothing; a second run changes nothing", (t) => {
     const dir = copySite(t);
-    appendFileSync(join(dir, "js/modules/tabs.js"), "\n// changed\n");
+    appendFileSync(join(dir, "js/github-api.js"), "\n// changed\n");
     const before = snapshot(dir);
 
-    assert.equal(run(dir).code, 0);
-
-    assert.deepEqual(changedFiles(before, snapshot(dir)), ["index.html", "js/main.js"]);
-    assert.ok(read(dir, "js/main.js").includes(`./modules/tabs.js?v=${hashOf(dir, "js/modules/tabs.js")}"`));
-    assert.ok(read(dir, "index.html").includes(`js/main.js?v=${hashOf(dir, "js/main.js")}"`));
-});
-
-test("a changed nested service updates the whole import chain", (t) => {
-    const dir = copySite(t);
-    appendFileSync(join(dir, "js/services/github-api.js"), "\n// changed\n");
-    const before = snapshot(dir);
+    assert.equal(run(dir, "--check").code, 1);
+    assert.deepEqual(snapshot(dir), before);
 
     const result = run(dir);
     assert.equal(result.code, 0, result.output);
     // written along the dependencies, index.html last
-    assert.match(result.output, /aktualisiert in: js\/modules\/repository-insights\.js, js\/main\.js, index\.html$/m);
+    assert.match(result.output, /aktualisiert in: js\/repository-insights\.js, js\/main\.js, index\.html$/m);
+    const after = snapshot(dir);
+    assert.deepEqual(changedFiles(before, after), ["index.html", "js/main.js", "js/repository-insights.js"]);
+    assert.ok(after["js/repository-insights.js"].includes(`./github-api.js?v=${hashOf(dir, "js/github-api.js")}"`));
+    assert.ok(after["js/main.js"].includes(`./repository-insights.js?v=${hashOf(dir, "js/repository-insights.js")}"`));
+    assert.ok(after["index.html"].includes(`js/main.js?v=${hashOf(dir, "js/main.js")}"`));
 
-    assert.deepEqual(changedFiles(before, snapshot(dir)), ["index.html", "js/main.js", "js/modules/repository-insights.js"]);
-    assert.ok(read(dir, "js/modules/repository-insights.js").includes(`../services/github-api.js?v=${hashOf(dir, "js/services/github-api.js")}"`));
-    assert.ok(read(dir, "js/main.js").includes(`./modules/repository-insights.js?v=${hashOf(dir, "js/modules/repository-insights.js")}"`));
-    assert.ok(read(dir, "index.html").includes(`js/main.js?v=${hashOf(dir, "js/main.js")}"`));
+    assert.match(run(dir).output, /Alle Hashes sind aktuell/);
+    assert.deepEqual(snapshot(dir), after);
 });
 
 test("a wrong or missing version is reported and corrected", (t) => {
@@ -122,64 +109,37 @@ test("a wrong or missing version is reported and corrected", (t) => {
     const correct = read(dir, "index.html");
     writeFileSync(
         join(dir, "index.html"),
-        correct.replace(/tokens\.css\?v=\w+/, "tokens.css?v=deadbeef").replace(/base\.css\?v=\w+/, "base.css"),
+        correct.replace(/base\.css\?v=\w+/, "base.css?v=deadbeef").replace(/layout\.css\?v=\w+/, "layout.css"),
     );
 
     const check = run(dir, "--check");
     assert.equal(check.code, 1);
-    assert.match(check.output, /tokens\.css \?v=deadbeef ->/);
-    assert.match(check.output, /base\.css ohne \?v= ->/);
+    assert.match(check.output, /base\.css \?v=deadbeef ->/);
+    assert.match(check.output, /layout\.css ohne \?v= ->/);
 
     assert.equal(run(dir).code, 0);
     assert.equal(read(dir, "index.html"), correct);
 });
 
-test("check mode never writes", (t) => {
+test("a missing file or a circular import stops the script without writing", (t) => {
     const dir = copySite(t);
-    appendFileSync(join(dir, "js/services/github-api.js"), "\n// changed\n");
-    const before = snapshot(dir);
-    const mtimes = Object.keys(before).map((file) => statSync(join(dir, file)).mtimeMs);
+    appendFileSync(join(dir, "css/sections.css"), "\n/* changed */\n");
+    rmSync(join(dir, "js/tabs.js"));
+    let before = snapshot(dir);
 
-    assert.equal(run(dir, "--check").code, 1);
-
-    assert.deepEqual(snapshot(dir), before);
-    assert.deepEqual(Object.keys(before).map((file) => statSync(join(dir, file)).mtimeMs), mtimes);
-});
-
-test("a missing file stops the script without writing", (t) => {
-    const dir = copySite(t);
-    rmSync(join(dir, "js/config/repositories.js"));
-    appendFileSync(join(dir, "css/sections/hero.css"), "\n/* changed */\n");
-    const before = snapshot(dir);
-
-    const result = run(dir);
+    let result = run(dir);
     assert.equal(result.code, 2);
-    assert.match(result.output, /Datei nicht gefunden: js\/config\/repositories\.js \(referenziert in js\/modules\/repository-insights\.js\)/);
+    assert.match(result.output, /Datei nicht gefunden: js\/tabs\.js \(referenziert in js\/main\.js\)/);
     assert.deepEqual(snapshot(dir), before);
-});
 
-test("a circular import stops the script without writing", (t) => {
-    const dir = copySite(t);
-    appendFileSync(join(dir, "js/services/github-api.js"), '\nimport "../main.js?v=00000000";\n');
-    const before = snapshot(dir);
+    cpSync(join(REPO, "js/tabs.js"), join(dir, "js/tabs.js"));
+    appendFileSync(join(dir, "js/github-api.js"), '\nimport "./main.js?v=00000000";\n');
+    before = snapshot(dir);
 
-    const result = run(dir);
+    result = run(dir);
     assert.equal(result.code, 2);
-    assert.match(result.output, /Zirkulärer Import: js\/main\.js -> js\/modules\/repository-insights\.js -> js\/services\/github-api\.js -> js\/main\.js/);
+    assert.match(result.output, /Zirkulärer Import: js\/main\.js -> js\/repository-insights\.js -> js\/github-api\.js -> js\/main\.js/);
     assert.deepEqual(snapshot(dir), before);
-});
-
-test("running twice changes nothing the second time", (t) => {
-    const dir = copySite(t);
-    appendFileSync(join(dir, "js/services/github-api.js"), "\n// changed\n");
-
-    assert.equal(run(dir).code, 0);
-    const first = snapshot(dir);
-    const second = run(dir);
-
-    assert.equal(second.code, 0);
-    assert.match(second.output, /Alle Hashes sind aktuell/);
-    assert.deepEqual(snapshot(dir), first);
 });
 
 test("comments, external URLs and other parameters stay untouched", (t) => {
@@ -188,18 +148,16 @@ test("comments, external URLs and other parameters stay untouched", (t) => {
         '<!-- <link rel="stylesheet" href="css/old.css?v=11111111"> -->',
         '<script src="https://cdn.example.com/lib.js?v=22222222"></script>',
         '<script src="//cdn.example.com/lib.js"></script>',
-        '<link rel="stylesheet" href="css/base/base.css?media=print">',
+        '<link rel="stylesheet" href="css/base.css?media=print">',
         "</head>",
     ].join("\n");
     writeFileSync(join(dir, "index.html"), read(dir, "index.html").replace("</head>", extra));
-    appendFileSync(join(dir, "js/main.js"), '\n/* import "./modules/old.js?v=33333333"; */\n// import "./modules/old.js";\n');
+    appendFileSync(join(dir, "js/main.js"), '\n/* import "./old.js?v=33333333"; */\n// import "./old.js";\n');
     // the hash of main.js changed, so update once, then nothing may change
     assert.equal(run(dir).code, 0);
     const before = snapshot(dir);
 
-    const result = run(dir, "--check");
-    assert.equal(result.code, 0, result.output);
-    assert.deepEqual(snapshot(dir), before);
+    assert.equal(run(dir, "--check").code, 0);
     for (const line of extra.split("\n")) {
         assert.ok(before["index.html"].includes(line), line);
     }

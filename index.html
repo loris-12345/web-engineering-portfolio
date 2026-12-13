@@ -12,31 +12,13 @@
     <meta property="og:title" content="Loris Yaw | Portfolio">
     <meta property="og:description" content="Angehender Wirtschaftsinformatiker (BFH) mit mehrjähriger kaufmännischer Berufserfahrung im internationalen MedTech-Umfeld und Fokus auf die Schnittstelle zwischen Business und IT.">
     <meta property="og:locale" content="de_CH">
-    <!-- Stylesheets, loaded in cascade order: later files may build on and
-         override earlier ones, so keep this order when adding a file.
-         ?v= is the first 8 characters of the file's SHA-256 hash, so browsers
-         never combine new HTML with an old cached stylesheet. js/main.js uses
-         the same scheme. Update with: node scripts/update-asset-hashes.mjs -->
-    <!-- Base: tokens first, then reset and element defaults -->
-    <link rel="stylesheet" href="css/base/tokens.css?v=17e48134">
-    <link rel="stylesheet" href="css/base/base.css?v=fdecc46d">
-    <!-- Layout: page regions -->
-    <link rel="stylesheet" href="css/layout/header.css?v=d9746a5d">
-    <link rel="stylesheet" href="css/layout/sections.css?v=f762a7fe">
-    <link rel="stylesheet" href="css/layout/footer.css?v=4ce45594">
-    <!-- Components: reusable across sections -->
-    <link rel="stylesheet" href="css/components/buttons.css?v=8724a5c5">
-    <link rel="stylesheet" href="css/components/links.css?v=da846a6d">
-    <link rel="stylesheet" href="css/components/marker-list.css?v=17e031f2">
-    <link rel="stylesheet" href="css/components/project-motifs.css?v=3e9c0289">
-    <link rel="stylesheet" href="css/components/project-dialog.css?v=9b0dc581">
-    <link rel="stylesheet" href="css/components/repository-insights.css?v=bdefe82f">
-    <!-- Sections: in page order -->
-    <link rel="stylesheet" href="css/sections/hero.css?v=d8c3db81">
-    <link rel="stylesheet" href="css/sections/about.css?v=cbaf9b79">
-    <link rel="stylesheet" href="css/sections/skills.css?v=f69f2b93">
-    <link rel="stylesheet" href="css/sections/projects.css?v=7996a295">
-    <link rel="stylesheet" href="css/sections/contact.css?v=c99f959c">
+    <!-- Stylesheets in cascade order: later files build on earlier ones.
+         ?v= is the start of the file's SHA-256 hash, so browsers load a
+         changed file at once (update with: npm run hashes). -->
+    <link rel="stylesheet" href="css/base.css?v=bf9d42fc">
+    <link rel="stylesheet" href="css/layout.css?v=9fd64949">
+    <link rel="stylesheet" href="css/components.css?v=d8d93804">
+    <link rel="stylesheet" href="css/sections.css?v=6b9d3e9a">
 </head>
 <body>
     <a class="skip-link" href="#main-content">Zum Hauptinhalt springen</a>
@@ -89,7 +71,7 @@
 
                 <!-- Vernetzte Struktur aus dem GitHub-Profil-Header: Business, Data,
                      Technology und Innovation als verbundene Hauptknoten. Rein dekorativ;
-                     die Animation pausiert ausserhalb des sichtbaren Bereichs (js/modules/hero-network.js). -->
+                     die Animation pausiert ausserhalb des sichtbaren Bereichs (js/hero-network.js). -->
                 <div class="hero__network" aria-hidden="true">
                     <svg class="network" viewBox="0 0 480 360" preserveAspectRatio="xMidYMid slice" focusable="false">
                         <g class="network__lines">
@@ -698,7 +680,7 @@
                     </article>
                 </div>
 
-                <!-- Projektfenster: native <dialog>-Elemente, geöffnet per showModal() in js/modules/project-dialogs.js.
+                <!-- Projektfenster: native <dialog>-Elemente, geöffnet per showModal() in js/project-dialogs.js.
                      Die Tabs folgen dem WAI-ARIA-Tabs-Pattern (role="tablist" / "tab" / "tabpanel").
                      Der Banner [data-dialog-media] erhält beim Laden eine Kopie des Kartenmotivs. -->
                 <dialog id="safesteps-dialog" class="project-dialog" aria-labelledby="safesteps-dialog-title">
@@ -734,8 +716,6 @@
                                 Pitch in der Aula der BFH ausgewählt und vor Vertretungen von
                                 Unternehmen und Organisationen präsentiert.
                             </p>
-                            <!-- Platz für spätere Screenshots oder eine Bildschirmaufnahme, z. B.:
-                                 <figure class="project-dialog__media"><img src="assets/images/…" alt="…" width="…" height="…" loading="lazy"></figure> -->
                             <a href="https://github.com/loris-12345/safe-steps" class="project-card__link" target="_blank" rel="noopener noreferrer">Code auf GitHub ansehen &rarr;</a>
                         </div>
 
@@ -958,7 +938,7 @@
         </div>
     </footer>
 
-    <!-- ES module entry point: deferred automatically, imports js/modules/*. -->
-    <script type="module" src="js/main.js?v=69a48623"></script>
+    <!-- ES module entry point: deferred automatically, imports the feature modules in js/. -->
+    <script type="module" src="js/main.js?v=678b166b"></script>
 </body>
 </html>

@@ -4,7 +4,7 @@
  * the Escape key and making the page behind it inert.
  *
  * Page scrolling behind an open dialog is locked in CSS
- * (html:has(.project-dialog[open]) in css/components/project-dialog.css).
+ * (html:has(.project-dialog[open]) in css/components.css).
  */
 export function initProjectDialogs() {
     document.querySelectorAll("[data-dialog-open]").forEach((trigger) => {

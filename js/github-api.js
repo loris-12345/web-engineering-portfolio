@@ -16,7 +16,7 @@ const CACHE_PREFIX = "github-insights:v1:";
 const RATE_LIMIT_KEY = "github-insights:v1:rate-limit-reset";
 
 /** Error with the information the UI needs to explain it to visitors. */
-export class GitHubApiError extends Error {
+class GitHubApiError extends Error {
     /**
      * @param {string} message
      * @param {object} details
@@ -139,33 +139,7 @@ function isPlainObject(value) {
     return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
-function toRepositoryData(repository, languages, owner, repo) {
-    const expectedName = `${owner}/${repo}`.toLowerCase();
-    const pushedAt = Date.parse(repository?.pushed_at);
-
-    const isValid =
-        isPlainObject(repository) &&
-        typeof repository.full_name === "string" &&
-        repository.full_name.toLowerCase() === expectedName &&
-        typeof repository.html_url === "string" &&
-        repository.html_url.startsWith("https://github.com/") &&
-        !Number.isNaN(pushedAt) &&
-        isPlainObject(languages) &&
-        Object.values(languages).every((bytes) => Number.isFinite(bytes) && bytes >= 0);
-
-    if (!isValid) {
-        throw new GitHubApiError("Unexpected API response", { kind: "invalid-data", retryable: false });
-    }
-
-    return {
-        fullName: repository.full_name,
-        url: repository.html_url,
-        pushedAt: new Date(pushedAt).toISOString(),
-        languages: Object.fromEntries(Object.entries(languages).filter(([name]) => typeof name === "string" && name)),
-    };
-}
-
-/** Checks a cache entry, which could have been altered in localStorage. */
+/** Checks the reduced data, from the API or from a cache entry. */
 function isRepositoryData(data) {
     return (
         isPlainObject(data) &&
@@ -180,9 +154,6 @@ function isRepositoryData(data) {
 
 /* --- Public API ---------------------------------------------------------- */
 
-// Requests in progress, so that parallel callers share one request.
-const pendingRequests = new Map();
-
 async function fetchRepositoryData(owner, repo) {
     const blockedUntil = readStore(RATE_LIMIT_KEY);
     if (typeof blockedUntil === "number" && blockedUntil > Date.now()) {
@@ -194,7 +165,12 @@ async function fetchRepositoryData(owner, repo) {
     // Both requests are independent, so they run in parallel.
     const [repository, languages] = await Promise.all([getJson(base), getJson(`${base}/languages`)]);
 
-    return toRepositoryData(repository, languages, owner, repo);
+    // Keep only the fields the page needs, then check them.
+    const data = { fullName: repository?.full_name, url: repository?.html_url, pushedAt: repository?.pushed_at, languages };
+    if (!isRepositoryData(data) || data.fullName.toLowerCase() !== `${owner}/${repo}`.toLowerCase()) {
+        throw new GitHubApiError("Unexpected API response", { kind: "invalid-data", retryable: false });
+    }
+    return { ...data, pushedAt: new Date(data.pushedAt).toISOString() };
 }
 
 /**
@@ -216,20 +192,12 @@ export async function getRepositoryInsights(owner, repo) {
         return { data: cached.data, fetchedAt: cached.fetchedAt, stale: false, error: null };
     }
 
-    if (!pendingRequests.has(cacheKey)) {
-        const request = fetchRepositoryData(owner, repo)
-            .then((data) => {
-                const entry = { data, fetchedAt: Date.now() };
-                writeStore(cacheKey, entry);
-                return entry;
-            })
-            .finally(() => pendingRequests.delete(cacheKey));
-        pendingRequests.set(cacheKey, request);
-    }
-
+    // Parallel calls for the same repository cannot happen: the insights
+    // module starts the next load only after the previous one has finished.
     try {
-        const entry = await pendingRequests.get(cacheKey);
-        return { data: entry.data, fetchedAt: entry.fetchedAt, stale: false, error: null };
+        const entry = { data: await fetchRepositoryData(owner, repo), fetchedAt: Date.now() };
+        writeStore(cacheKey, entry);
+        return { ...entry, stale: false, error: null };
     } catch (error) {
         if (hasCache) {
             return { data: cached.data, fetchedAt: cached.fetchedAt, stale: true, error };

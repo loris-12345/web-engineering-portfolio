@@ -1,13 +1,22 @@
 /**
- * Repository Insights: combines the static project mapping
- * (js/config/repositories.js) with live data from the GitHub API and shows
- * it in the "Technologien" tab of the matching project dialog.
+ * Repository Insights: live data from the GitHub API in the "Technologien"
+ * tab of the project dialogs listed below.
  *
  * Data is requested only when a dialog is opened, never during page load.
  * All external text is written with textContent, never as HTML.
  */
-import { PROJECT_REPOSITORIES } from "../config/repositories.js?v=799f75f5";
-import { getRepositoryInsights } from "../services/github-api.js?v=a489f94b";
+import { getRepositoryInsights } from "./github-api.js?v=5196ea27";
+
+/**
+ * Projects with a public repository (verified 12.12.2026). SafeSteps uses
+ * the team's original repository; loris-12345/safe-steps is only a fork.
+ * AareBuddies and Social Cooking App have no public repository.
+ * panelId: the "Technologien" tab panel; label: shown to visitors.
+ */
+const PROJECT_REPOSITORIES = [
+    { panelId: "safesteps-panel-tech", owner: "Gideon-py", repo: "safe-steps", label: "Team-Repository" },
+    { panelId: "portfolio-panel-tech", owner: "loris-12345", repo: "web-engineering-portfolio", label: "Repository" },
+];
 
 // Up to this many languages get their own bar segment; with more, the
 // smallest ones are grouped as "Weitere".
@@ -27,7 +36,7 @@ const timeFormat = new Intl.DateTimeFormat("de-CH", { timeStyle: "short" });
  * size, sorted from largest to smallest.
  * Example: { JavaScript: 300, CSS: 100 } -> JavaScript 0.75, CSS 0.25
  */
-export function calculateLanguageShares(languages) {
+function calculateLanguageShares(languages) {
     const entries = Object.entries(languages).filter(([, bytes]) => bytes > 0);
     const total = entries.reduce((sum, [, bytes]) => sum + bytes, 0);
 
