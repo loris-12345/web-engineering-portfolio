@@ -30,8 +30,8 @@ export const REPOSITORIES = {
 /** The four project dialogs with their tabs, as visitors see them. */
 export const PROJECTS = [
     { name: "SafeSteps", tabs: ["Übersicht", "Mein Beitrag", "Technologien"] },
-    { name: "AareBuddies", tabs: ["Übersicht", "Schwerpunkte"] },
-    { name: "Social Cooking App", tabs: ["Übersicht", "Design & Prototyping"] },
+    { name: "AareBuddies", tabs: ["Übersicht", "Mein Beitrag", "Schwerpunkte"] },
+    { name: "Social Cooking App", tabs: ["Übersicht", "Mein Beitrag", "Design & Prototyping"] },
     { name: "Portfolio Website", tabs: ["Übersicht", "Umsetzung", "Technologien"] },
 ];
 

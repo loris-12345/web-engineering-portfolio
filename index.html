@@ -17,7 +17,7 @@
          changed file at once (update with: npm run hashes). -->
     <link rel="stylesheet" href="css/base.css?v=bf9d42fc">
     <link rel="stylesheet" href="css/layout.css?v=ec07bf89">
-    <link rel="stylesheet" href="css/components.css?v=4ee319cd">
+    <link rel="stylesheet" href="css/components.css?v=9af86ca3">
     <link rel="stylesheet" href="css/sections.css?v=6b9d3e9a">
 </head>
 <body>
@@ -789,6 +789,7 @@
 
                     <div class="project-dialog__tabs" role="tablist" aria-label="AareBuddies Projektdetails">
                         <button type="button" role="tab" class="project-dialog__tab" id="aarebuddies-tab-overview" aria-selected="true" aria-controls="aarebuddies-panel-overview">Übersicht</button>
+                        <button type="button" role="tab" class="project-dialog__tab" id="aarebuddies-tab-role" aria-selected="false" aria-controls="aarebuddies-panel-role" tabindex="-1">Mein Beitrag</button>
                         <button type="button" role="tab" class="project-dialog__tab" id="aarebuddies-tab-focus" aria-selected="false" aria-controls="aarebuddies-panel-focus" tabindex="-1">Schwerpunkte</button>
                     </div>
 
@@ -800,6 +801,14 @@
                                 &ndash; etwa zum Schwimmen, Grillieren, Bootfahren oder für
                                 gesellige Treffen.
                             </p>
+                        </div>
+
+                        <div class="project-dialog__panel" role="tabpanel" id="aarebuddies-panel-role" aria-labelledby="aarebuddies-tab-role" tabindex="0" hidden>
+                            <ul class="project-dialog__list">
+                                <li>Mitentwicklung der Projektidee und Recherche zur Problemstellung</li>
+                                <li>Gemeinsame Erarbeitung des Projektkonzepts</li>
+                                <li>Mitgestaltung des Designs und der visuellen Darstellung</li>
+                            </ul>
                         </div>
 
                         <div class="project-dialog__panel" role="tabpanel" id="aarebuddies-panel-focus" aria-labelledby="aarebuddies-tab-focus" tabindex="0" hidden>
@@ -827,6 +836,7 @@
 
                     <div class="project-dialog__tabs" role="tablist" aria-label="Social Cooking App Projektdetails">
                         <button type="button" role="tab" class="project-dialog__tab" id="cooking-tab-overview" aria-selected="true" aria-controls="cooking-panel-overview">Übersicht</button>
+                        <button type="button" role="tab" class="project-dialog__tab" id="cooking-tab-role" aria-selected="false" aria-controls="cooking-panel-role" tabindex="-1">Mein Beitrag</button>
                         <button type="button" role="tab" class="project-dialog__tab" id="cooking-tab-design" aria-selected="false" aria-controls="cooking-panel-design" tabindex="-1">Design &amp; Prototyping</button>
                     </div>
 
@@ -838,6 +848,15 @@
                                 und Nutzer Rezepte, entdecken Inhalte und tauschen sich mit
                                 anderen Kochbegeisterten aus.
                             </p>
+                        </div>
+
+                        <div class="project-dialog__panel" role="tabpanel" id="cooking-panel-role" aria-labelledby="cooking-tab-role" tabindex="0" hidden>
+                            <ul class="project-dialog__list">
+                                <li>Mitentwicklung der Projektidee und Recherche zur Problemstellung</li>
+                                <li>Gemeinsame Erarbeitung des Projektkonzepts</li>
+                                <li>Aktive Mitarbeit am Figma-Prototyp, inklusive Konzeption und Ausarbeitung der Funktionalitäten</li>
+                                <li>Mitgestaltung der Benutzeroberfläche und visuellen Darstellung</li>
+                            </ul>
                         </div>
 
                         <div class="project-dialog__panel" role="tabpanel" id="cooking-panel-design" aria-labelledby="cooking-tab-design" tabindex="0" hidden>
@@ -881,13 +900,18 @@
                         </div>
 
                         <div class="project-dialog__panel" role="tabpanel" id="portfolio-panel-build" aria-labelledby="portfolio-tab-build" tabindex="0" hidden>
+                            <p class="project-dialog__hint">Eigenes Projekt &ndash; Konzeption, Gestaltung und Umsetzung in eigener Verantwortung</p>
                             <ul class="project-dialog__list">
+                                <li>Gestaltung von Benutzeroberfläche und visueller Identität sowie Konzeption von Navigation, Seitenstruktur und Projektpräsentation</li>
+                                <li>Planung der technischen Architektur und Umsetzung mit HTML, CSS und JavaScript, unterstützt durch KI-gestützte Entwicklungswerkzeuge</li>
                                 <li>Semantisches HTML mit Skip-Link und sichtbaren Fokuszuständen</li>
                                 <li>Responsives Layout mit CSS Grid, Flexbox und Custom Properties</li>
                                 <li>Navigation mit Hervorhebung des aktiven Abschnitts (Intersection Observer)</li>
                                 <li>Projektfenster mit nativem &lt;dialog&gt; und Tabs nach WAI-ARIA</li>
                                 <li>Animierte SVG-Grafiken mit CSS, die &laquo;Bewegung reduzieren&raquo; respektieren</li>
                                 <li>Versionierung mit Git und Veröffentlichung über GitHub Pages</li>
+                                <li>Live-Daten aus der GitHub REST API mit Caching und Fehlerbehandlung</li>
+                                <li>Qualitätssicherung und Weiterentwicklung mit automatisierten Browser- und Accessibility-Tests (Playwright, axe-core)</li>
                             </ul>
                         </div>
 
@@ -899,6 +923,8 @@
                                 <li>SVG</li>
                                 <li>Git &amp; GitHub</li>
                                 <li>GitHub Pages</li>
+                                <li>GitHub REST API</li>
+                                <li>Playwright</li>
                             </ul>
                         </div>
                     </div>

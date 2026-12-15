@@ -640,9 +640,17 @@ html:has(.project-dialog[open]) {
         padding-inline: var(--space-4);
     }
 
+    /* A smaller gap lets three tabs fit from 360px */
     .project-dialog__tabs {
-        gap: var(--space-4);
+        gap: var(--space-3);
         padding-inline: var(--space-4);
+    }
+}
+
+/* Very narrow phones: a long tab title may wrap instead of being cut off */
+@media (max-width: 359px) {
+    .project-dialog__tab {
+        white-space: normal;
     }
 }
 
