@@ -56,8 +56,8 @@ test.describe("with instant scrolling", () => {
             expect((await box(title)).top, `${heading} not hidden behind the header`).toBeGreaterThanOrEqual((await box(page.locator(".site-header"))).bottom);
 
             // By href: on phones the link is hidden again once the menu closes.
-            await expect(page.locator(`.navbar__link[href="#${id}"]`)).toHaveClass(/is-active/);
-            await expect(page.locator(".navbar__link.is-active")).toHaveCount(1);
+            await expect(page.locator(`.navbar__link[href="#${id}"]`)).toHaveAttribute("aria-current", "true");
+            await expect(page.locator(".navbar__link[aria-current]")).toHaveCount(1);
             if (isMobileLayout(page)) {
                 await expect(toggle(page)).toHaveAttribute("aria-expanded", "false");
             }

@@ -122,7 +122,7 @@
 }
 
 .navbar__link:hover,
-.navbar__link.is-active {
+.navbar__link[aria-current] {
     color: var(--color-primary);
 }
 
@@ -130,6 +130,39 @@
    would be clipped, so it is drawn inside the link instead. */
 .navbar__link:focus-visible {
     outline-offset: -2px;
+}
+
+/* Without JavaScript the toggle cannot open the menu, so the links are
+   shown directly in the header instead (on wider screens the desktop
+   navigation below applies anyway) */
+@media (scripting: none) {
+    .navbar {
+        flex-wrap: wrap;
+    }
+
+    .navbar__toggle {
+        display: none;
+    }
+
+    .navbar__menu {
+        position: static;
+        flex-direction: row;
+        flex-wrap: wrap;
+        max-height: none;
+        visibility: visible;
+        border-bottom: 0;
+        background-color: transparent;
+        /* align the first link's text with the name above */
+        margin-inline: calc(-1 * var(--space-2));
+    }
+
+    .navbar__menu li {
+        border-top: 0;
+    }
+
+    .navbar__link {
+        padding: var(--space-2);
+    }
 }
 
 @media (min-width: 768px) {
@@ -183,7 +216,7 @@
 
     .navbar__link:hover::after,
     .navbar__link:focus-visible::after,
-    .navbar__link.is-active::after {
+    .navbar__link[aria-current]::after {
         transform: scaleX(1);
     }
 }

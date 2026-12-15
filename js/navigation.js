@@ -48,7 +48,9 @@ export function initMobileNav() {
 
 /**
  * Highlights the navigation link matching the section currently
- * in view while the user scrolls.
+ * in view while the user scrolls. aria-current tells screen readers which
+ * link is the current one; the CSS uses the same attribute for the
+ * highlight, so both always agree.
  *
  * The rootMargin shrinks the observed area to a band between 40% and 50%
  * of the viewport height: a section counts as "in view" once it crosses
@@ -64,8 +66,11 @@ export function initActiveNavHighlighting() {
 
     const setActiveLink = (id) => {
         links.forEach((link) => {
-            const isMatch = link.getAttribute("href") === `#${id}`;
-            link.classList.toggle("is-active", isMatch);
+            if (link.getAttribute("href") === `#${id}`) {
+                link.setAttribute("aria-current", "true");
+            } else {
+                link.removeAttribute("aria-current");
+            }
         });
     };
 

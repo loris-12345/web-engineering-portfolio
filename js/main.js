@@ -6,7 +6,7 @@
  * ?v= is the start of each file's SHA-256 hash, so browsers never combine
  * this file with an old cached module (update with: npm run hashes).
  */
-import { initMobileNav, initActiveNavHighlighting } from "./navigation.js?v=7828489b";
+import { initMobileNav, initActiveNavHighlighting } from "./navigation.js?v=bbd2cc37";
 import { initProjectDialogs } from "./project-dialogs.js?v=d192295a";
 import { initTabs } from "./tabs.js?v=0842e990";
 import { initHeroNetwork } from "./hero-network.js?v=1074f429";

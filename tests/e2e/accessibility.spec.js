@@ -119,9 +119,16 @@ test.describe("without JavaScript", () => {
         await expect(page.getByRole("button", { name: /Projekt entdecken/ })).toHaveCount(0);
     });
 
-    test("navigation links are reachable", async ({ page }) => {
-        // Known issue: below 768px the menu toggle needs JavaScript. Remove test.fail() once fixed.
-        test.fail(isMobileLayout(page), "mobile menu needs JavaScript (documented finding)");
-        await expect(page.getByRole("navigation", { name: "Hauptnavigation" }).getByRole("link", { name: "About", exact: true })).toBeVisible();
+    test("Regression: navigation links are visible on a phone, the useless toggle is hidden", async ({ page }) => {
+        // Fixed bug: below 768px the links were hidden behind a toggle that needs JavaScript.
+        if (!isMobileLayout(page)) {
+            await page.setViewportSize({ width: 375, height: 800 });
+        }
+        const nav = page.getByRole("navigation", { name: "Hauptnavigation" });
+        await expect(nav.getByRole("button")).toBeHidden();
+        // toBeVisible, not toBeInViewport: the latter needs JavaScript in WebKit.
+        for (const link of await nav.getByRole("link").all()) {
+            await expect(link).toBeVisible();
+        }
     });
 });

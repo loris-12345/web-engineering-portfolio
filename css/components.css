@@ -666,6 +666,12 @@ html:has(.project-dialog[open]) {
     .project-dialog__stack {
         grid-template-columns: repeat(2, 1fr);
     }
+
+    /* The river runs from edge to edge and would pass behind the close
+       button on wider dialogs; side padding keeps it clear, as on phones */
+    .project-dialog__media:has(.river-motif) {
+        padding-inline: var(--space-16);
+    }
 }
 
 /* --- Reduced motion --- */
