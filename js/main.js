@@ -12,9 +12,15 @@ import { initTabs } from "./tabs.js?v=0842e990";
 import { initProfile } from "./profile.js?v=c2f41d3e";
 import { initRepositoryInsights } from "./repository-insights.js?v=41595e03";
 
+import { initSafeSteps } from "./safesteps.js?v=7a2d24d9";
+import { initAareBuddies } from "./aarebuddies.js?v=d6e286ac";
+
 initMobileNav();
 initActiveNavHighlighting();
 initProjectDialogs();
 initTabs();
 initProfile();
 initRepositoryInsights();
+
+initAareBuddies();
+initSafeSteps();

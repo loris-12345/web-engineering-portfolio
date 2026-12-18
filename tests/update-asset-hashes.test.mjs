@@ -65,7 +65,10 @@ test("all hashes of the current site are correct", (t) => {
     const dir = copySite(t);
     const result = run(dir, "--check");
     assert.equal(result.code, 0, result.output);
-    assert.match(result.output, /Alle Hashes sind aktuell \(11 Dateien geprüft\)/);
+    // Count all local stylesheets and modules independently of the import graph.
+    // Adding a new demo should keep the test meaningful even with more files.
+    const assets = Object.keys(snapshot(dir)).filter((path) => /\.(css|js)$/.test(path));
+    assert.equal(result.output.trim(), `Alle Hashes sind aktuell (${assets.length} Dateien geprüft).`);
 });
 
 test("a changed stylesheet updates only its line in index.html", (t) => {

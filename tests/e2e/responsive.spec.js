@@ -17,7 +17,7 @@ const VIEWPORTS = [
 ];
 
 // Controls that are not inline text links (WCAG 2.5.8 exempts those).
-const CONTROLS = "button, .navbar__link, .navbar__brand, .btn, .contact__link, .project-card__link";
+const CONTROLS = "button, .navbar__link, .navbar__brand, summary, .mail, .source, .skill-jump";
 
 const horizontalOverflow = (page) => page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
 

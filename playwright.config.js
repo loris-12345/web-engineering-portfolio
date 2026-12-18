@@ -13,7 +13,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
 const PORT = 4173;
-const CROSS_BROWSER = ["site.spec.js", "accessibility.spec.js"];
+const CROSS_BROWSER = ["site.spec.js", "accessibility.spec.js", "demos.spec.js"];
 
 export default defineConfig({
     testDir: "tests/e2e",

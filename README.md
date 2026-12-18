@@ -10,6 +10,8 @@ projects on one responsive page.
 
 - Responsive layout from small phones to large screens, collapsible mobile
   navigation, highlighting of the current section
+- Interactive SafeSteps route comparison with markers, zoom, playback and keyboard controls
+- AareBuddies activity filter with illustrative meetups in the overview tab
 - Project dialogs with tabs (native `<dialog>`, keyboard accessible)
 - Live repository insights from the GitHub REST API (languages, last update)
 - Expandable examples of professional and academic skills, with links
@@ -37,6 +39,17 @@ tests/         hash script unit tests, Playwright browser tests (tests/e2e/)
 ```
 
 The Bern skyline was created for this site with an image generator.
+
+## Demo data
+
+The SafeSteps demo compares two prepared walks in Bern. Travel times are
+estimates and the traffic notes are fictional. It does not provide safety
+advice or use geolocation. AareBuddies uses fictional events only.
+
+The locally stored map was rendered from [OpenFreeMap](https://openfreemap.org/)
+vector data using the [OpenMapTiles](https://openmaptiles.org/) schema.
+Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)
+under the Open Database License (ODbL).
 
 ## GitHub API
 

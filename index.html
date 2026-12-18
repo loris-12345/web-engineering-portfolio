@@ -21,8 +21,9 @@
         />
         <link rel="stylesheet" href="css/base.css?v=99eeaa29" />
         <link rel="stylesheet" href="css/layout.css?v=a80ca0be" />
-        <link rel="stylesheet" href="css/components.css?v=99e26b44" />
+        <link rel="stylesheet" href="css/components.css?v=5c9f3fc9" />
         <link rel="stylesheet" href="css/sections.css?v=3ee2028e" />
+        <link rel="stylesheet" href="css/safesteps.css?v=c82f8385" />
     </head>
     <body id="anfang">
         <a class="skip" href="#main-content">Zum Hauptinhalt springen</a
@@ -43,8 +44,44 @@
                 />
             </symbol>
 
+            <symbol id="i-school" viewBox="0 0 24 24">
+                <path d="M6 20V9l6-4 6 4v11M2 20h20M6 11l-4 2v7m16-9 4 2v7M10 20v-5h4v5M12 5V1h4v2h-4" />
+                <circle cx="12" cy="10" r="1.3" />
+            </symbol>
+            <symbol id="i-expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" /></symbol>
             <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14m-7 7V5" /></symbol>
             <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol>
+            <symbol id="i-focus" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="8" />
+                <path d="M12 1v5m0 12v5M1 12h5m12 0h5" />
+                <circle cx="12" cy="12" r="1" fill="currentColor" />
+            </symbol>
+            <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="m6 4 14 8-14 8Z" /></symbol>
+            <symbol id="i-pause" viewBox="0 0 24 24">
+                <path stroke-width="4.5" d="M7.7 5v14M16.3 5v14" />
+            </symbol>
+            <symbol id="i-replay" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 0 5" /></symbol>
+
+            <symbol id="i-warning" viewBox="0 0 24 24">
+                <path d="M10 4Q12 .8 14 4l8 14q1.3 2.7-2 2.7H4q-3 0-1.95-2.7Z" />
+                <path stroke-width="2.5" d="M12 9v4m0 3.5v.1" />
+            </symbol>
+            <symbol id="i-crossing" viewBox="0 0 24 24">
+                <path d="M2 18h20M5 6h14M7 9l-2 6m5-6-1 6m5-6 1 6m2-6 2 6" stroke-width="2.2" />
+            </symbol>
+
+            <symbol id="i-clock" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 6v6l4 2" />
+            </symbol>
+            <symbol id="i-steps" viewBox="0 0 24 24">
+                <path d="M2 20h5v-5h5v-5h5V5h5M4 11V4h7M4 4l6 6" />
+            </symbol>
+            <symbol id="i-bridge" viewBox="0 0 24 24">
+                <path
+                    d="M2 9h20M3 6h18M5 6V3m14 3V3M3 18v-8m18 0v8M7 18c0-9 10-9 10 0M2 21q2-2 5 0t5 0q3-2 5 0t5 0"
+                />
+            </symbol>
         </svg>
         <header class="site-header">
             <nav class="wrap" aria-label="Hauptnavigation">
@@ -384,36 +421,181 @@
                     <h2 id="projects-title">Projekte</h2>
                     <sup aria-hidden="true">04</sup>
                     <div class="rule"></div>
+                    <a href="#karte" class="note" hidden
+                        >Karte ausprobieren
+                        <svg aria-hidden="true" viewBox="0 0 75 54">
+                            <path d="M2 4Q57 -1 60 46M47 34Q58 43 60 49L71 31" />
+                        </svg>
+                    </a>
                 </div>
-                <div class="others">
-                    <article class="project-card">
-                        <h3>
+                <article class="feature project-card" aria-labelledby="safe-title">
+                    <div class="intro">
+                        <p class="meta"><span>01</span>Teamprojekt · BFH</p>
+                        <h3 id="safe-title">SafeSteps</h3>
+                        <p class="description">
+                            SafeSteps vergleicht Schulwege in Bern nach Gehzeit und Verkehr. Wie viel Zeit spart
+                            die Fricktreppe auf dem Weg vom Zytglogge zur Schule Matte?
+                        </p>
+                    </div>
+                    <div class="actions">
+                        <noscript
+                            ><p>
+                                Via Nydegg · 17 Min. · 1,17 km<br />Via Fricktreppe · 13 Min. · 850 m
+                            </p></noscript
+                        >
+                        <div id="chooser-home">
+                            <div class="chooser" hidden role="group" aria-label="Schulweg auswählen">
+                                <button class="option" data-choice="0" aria-pressed="true">
+                                    <span class="sample"></span><span>Via Nydegg</span
+                                    ><small>17 Min. <i>·</i> 1,17 km</small>
+                                </button>
+                                <button class="option" data-choice="1" aria-pressed="false">
+                                    <span class="sample"></span><span>Via Fricktreppe</span
+                                    ><small>13 Min. <i>·</i> 850 m</small>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="project-links">
                             <button
+                                class="primary"
                                 data-dialog-open="safesteps-dialog"
                                 aria-controls="safesteps-dialog"
                                 aria-haspopup="dialog"
                                 hidden
                             >
-                                <span class="num" aria-hidden="true">01</span><span>SafeSteps</span
-                                ><small>Teamprojekt · BFH</small
-                                ><svg class="icon" aria-hidden="true"><use href="#i-external" /></svg></button
-                            ><span class="fallback-title">SafeSteps</span>
-                        </h3>
-                        <div class="fallback-text">
-                            <p>
-                                Ein Prototyp für den Vergleich von Schulwegen in Bern. Ich habe die
-                                Anforderungen mitdefiniert und an der Architektur und der Umsetzung mitgewirkt.
-                            </p>
+                                Zum Projekt
+                                <svg class="icon" aria-hidden="true"><use href="#i-external" /></svg>
+                            </button>
                             <a
-                                href="https://github.com/loris-12345/safe-steps"
                                 class="source"
+                                aria-label="Code auf GitHub"
+                                href="https://github.com/loris-12345/safe-steps"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                >Code auf GitHub
-                                <svg class="icon" aria-hidden="true"><use href="#i-external" /></svg
-                            ></a>
+                                ><svg class="icon" aria-hidden="true"><use href="#i-github" /></svg> Code</a
+                            >
                         </div>
-                    </article>
+                    </div>
+                    <div id="kartenplatz" hidden>
+                        <figure id="mapblock">
+                            <div class="map" id="karte" role="group" aria-label="SafeSteps in Bern">
+                                <div
+                                    class="viewport"
+                                    role="group"
+                                    aria-label="Interaktive Karte mit zwei Beispielrouten"
+                                    tabindex="0"
+                                    aria-describedby="maphelp"
+                                >
+                                    <img
+                                        loading="lazy"
+                                        class="tiles"
+                                        src="assets/bern-karte.webp"
+                                        alt=""
+                                        draggable="false"
+                                        width="4600"
+                                        height="3600"
+                                    />
+                                    <div class="labels" aria-hidden="true"></div>
+                                    <svg class="map-svg" viewBox="0 0 4600 3600" aria-hidden="true">
+                                        <g data-path="1">
+                                            <path class="casing" />
+                                            <path class="trace" />
+                                            <path class="target" />
+                                        </g>
+                                        <g data-path="0">
+                                            <path class="casing" />
+                                            <path class="trace" />
+                                            <path class="target" />
+                                        </g>
+                                    </svg>
+                                    <div class="markers"></div>
+                                    <div class="traveller" hidden></div>
+                                </div>
+                                <div class="map-controls">
+                                    <button
+                                        class="tool"
+                                        id="expand"
+                                        aria-label="Grosse Karte öffnen"
+                                        title="Vergrösserte Ansicht"
+                                    >
+                                        <svg class="icon" aria-hidden="true"><use href="#i-expand" /></svg>
+                                    </button>
+                                    <div class="pair">
+                                        <button
+                                            class="tool"
+                                            id="plus"
+                                            aria-label="Hineinzoomen"
+                                            title="Hineinzoomen"
+                                        >
+                                            <svg class="icon" aria-hidden="true"><use href="#i-plus" /></svg>
+                                        </button>
+                                        <button
+                                            class="tool"
+                                            id="minus"
+                                            aria-label="Herauszoomen"
+                                            title="Herauszoomen"
+                                        >
+                                            <svg class="icon" aria-hidden="true"><use href="#i-minus" /></svg>
+                                        </button>
+                                    </div>
+                                    <button
+                                        class="tool"
+                                        id="reset"
+                                        aria-label="Karte zentrieren"
+                                        title="Route zentrieren"
+                                    >
+                                        <svg class="icon" aria-hidden="true"><use href="#i-focus" /></svg>
+                                    </button>
+                                </div>
+                                <div class="player">
+                                    <button id="play">
+                                        <svg class="icon" aria-hidden="true"><use href="#i-play" /></svg> Route
+                                        abspielen
+                                    </button>
+                                    <div class="timeline" hidden>
+                                        <input
+                                            type="range"
+                                            min="0"
+                                            max="1000"
+                                            value="0"
+                                            id="scrub"
+                                            aria-label="Position auf dem Schulweg"
+                                        /><output for="scrub" id="elapsed"></output>
+                                    </div>
+                                </div>
+                                <a
+                                    class="credits"
+                                    href="https://www.openstreetmap.org/copyright"
+                                    rel="noopener noreferrer"
+                                    target="_blank"
+                                    >© OpenStreetMap</a
+                                >
+                            </div>
+                            <div class="map-info" role="group" aria-label="Hinweis zur Route" hidden>
+                                <button class="dismiss" aria-label="Hinweis schliessen">
+                                    <svg class="icon" aria-hidden="true"><use href="#i-cross" /></svg>
+                                </button>
+                                <strong></strong>
+                                <p></p>
+                                <button class="next">
+                                    Nächster Punkt
+                                    <svg class="icon" aria-hidden="true"><use href="#i-right" /></svg>
+                                </button>
+                            </div>
+                            <span class="sr" id="maphelp"
+                                >Ziehe die Karte oder nutze die Pfeiltasten. Mit Plus und Minus zoomst du, mit
+                                der Pos1-Taste zentrierst du die Route. Mit Tab erreichst du die
+                                Wegpunkte.</span
+                            >
+                            <div class="sr" role="status" id="status"></div>
+                            <figcaption>
+                                Demo mit Beispielrouten und fiktiven Verkehrshinweisen. Keine Wegempfehlung.
+                            </figcaption>
+                        </figure>
+                    </div>
+                </article>
+
+                <div class="others">
                     <article class="project-card">
                         <h3>
                             <button
@@ -423,7 +605,7 @@
                                 hidden
                             >
                                 <span class="num" aria-hidden="true">02</span><span>AareBuddies</span
-                                ><small>Konzept &amp; Prototyp</small
+                                ><small>Interaktive Demo</small
                                 ><svg class="icon" aria-hidden="true"><use href="#i-external" /></svg></button
                             ><span class="fallback-title">AareBuddies</span>
                         </h3>
@@ -760,6 +942,36 @@
                         wir AareBuddies als Web-App konzipiert. Im Mittelpunkt steht die Suche nach Menschen mit
                         ähnlichen Interessen in Bern.
                     </p>
+                    <section class="aare" aria-labelledby="aare-title">
+                        <h3 id="aare-title">Was möchtest du an der Aare machen?</h3>
+                        <div class="aare-options" role="group" aria-label="Aktivität auswählen">
+                            <button type="button" aria-pressed="true" aria-controls="treff-grill">
+                                Grillieren
+                            </button>
+                            <button type="button" aria-pressed="false" aria-controls="treff-walk">
+                                Spazieren
+                            </button>
+                            <button type="button" aria-pressed="false" aria-controls="treff-picnic">
+                                Picknicken
+                            </button>
+                        </div>
+                        <div class="aare-result" aria-live="polite" aria-atomic="true">
+                            <p id="treff-grill">
+                                <strong>Feierabend am Eichholz</strong>Freitag · 18.00 Uhr · 4 Personen<br />Wir
+                                treffen uns beim Campingplatz und gehen gemeinsam zur Grillstelle.
+                            </p>
+                            <p id="treff-walk" hidden>
+                                <strong>Vom Schwellenmätteli ins Marzili</strong>Mittwoch · 17.30 Uhr · 3
+                                Personen<br />Wir starten an der Dalmazibrücke und spazieren eine halbe Stunde
+                                der Aare entlang.
+                            </p>
+                            <p id="treff-picnic" hidden>
+                                <strong>Mittagspause im Altenberg</strong>Donnerstag · 12.15 Uhr · 5 Personen<br />Treffpunkt
+                                ist der Altenbergsteg. Jede Person bringt etwas zum Teilen mit.
+                            </p>
+                        </div>
+                        <small>Interaktive Demo mit erfundenen Treffen.</small>
+                    </section>
                 </div>
 
                 <div
@@ -1004,6 +1216,17 @@
                 </div>
             </div>
         </dialog>
-        <script type="module" src="js/main.js?v=1939da9a"></script>
+        <dialog id="bigmap" aria-labelledby="bigtitle">
+            <div class="big-head">
+                <h2 id="bigtitle">SafeSteps</h2>
+                <button class="close-dialog" data-dialog-close aria-label="Grosse Karte schliessen" autofocus>
+                    <svg class="icon" aria-hidden="true"><use href="#i-cross" /></svg>
+                </button>
+            </div>
+            <div id="bigchooser"></div>
+            <div id="bigview"></div>
+            <div class="stations" role="group" aria-label="Stationen auf dem Schulweg"></div>
+        </dialog>
+        <script type="module" src="js/main.js?v=4e746a9a"></script>
     </body>
 </html>

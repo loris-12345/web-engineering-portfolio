@@ -529,3 +529,61 @@
         font-size: 1.5rem;
     }
 }
+
+/* AareBuddies activity filter */
+.aare {
+    width: 100%;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+}
+.aare h3 {
+    font-size: 1.18rem;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    line-height: 1.35;
+}
+.aare-options {
+    display: flex;
+    gap: 6px 10px;
+    margin-block: 15px;
+    flex-wrap: wrap;
+}
+.aare-options button {
+    border: 1px solid var(--line);
+    padding: 7px 14px;
+    border-radius: 8px;
+    color: var(--ink);
+    font-size: 0.94rem;
+    font-weight: 600;
+}
+.aare-options button:hover {
+    border-color: var(--deep);
+}
+.aare-options [aria-pressed="true"] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+}
+.aare-result {
+    border-left: 3px solid var(--red);
+    padding-left: 15px;
+}
+.aare-result strong {
+    display: block;
+    font-size: 1.1rem;
+    letter-spacing: -0.025em;
+    margin-bottom: 3px;
+}
+.aare small {
+    display: block;
+    margin-top: 14px;
+}
+@media (max-width: 420px) {
+    .aare-options {
+        gap: 6px;
+    }
+    .aare-options button {
+        font-size: 0.85rem;
+        padding: 8px;
+    }
+}
