@@ -202,6 +202,50 @@ for (const project of PROJECTS) {
     });
 }
 
+test.describe("on a touch screen", () => {
+    test.use({ hasTouch: true });
+
+    test("Regression: tapping the tabs of every project shows each panel fully, repeatedly, at phone widths", async ({ page, browserName }) => {
+        test.skip(browserName === "firefox", "Firefox has no mobile touch emulation");
+        test.slow(); // 4 widths x 4 projects x 5 taps
+        for (const width of [320, 375, 390, 430]) {
+            await page.setViewportSize({ width, height: 740 });
+            for (const project of PROJECTS) {
+                const dialog = await openProject(page, project.name);
+                // Every tab twice, in a changing order, as a visitor would switch.
+                for (const name of [...project.tabs.slice(1), project.tabs[0], ...project.tabs.slice().reverse()]) {
+                    const label = `${width}px ${project.name} "${name}"`;
+                    const tab = dialog.getByRole("tab", { name, exact: true });
+                    await tab.tap();
+                    await expect(tab, label).toHaveAttribute("aria-selected", "true");
+                    const panel = dialog.getByRole("tabpanel", { name, exact: true });
+                    await expect(panel, label).toBeVisible();
+                    await expect(dialog.getByRole("tabpanel"), label).toHaveCount(1);
+
+                    // The end of the panel can be scrolled into the visible dialog, and
+                    // what lies there belongs to this panel, not to a hidden one above it.
+                    const end = await panel.evaluate((element) => {
+                        element.scrollTop = element.scrollHeight;
+                        const last = element.lastElementChild.getBoundingClientRect();
+                        const sheet = element.closest("dialog").getBoundingClientRect();
+                        const hit = document.elementFromPoint(last.left + 4, Math.min(last.bottom, sheet.bottom) - 4);
+                        return { inside: last.bottom <= sheet.bottom + 1 && sheet.bottom <= innerHeight + 1, ownContent: element.contains(hit) };
+                    });
+                    expect(end, label).toEqual({ inside: true, ownContent: true });
+
+                    // Hidden panels above it take no taps or swipes (mobile Safari
+                    // can route them to invisible scroll areas).
+                    const hidden = await dialog.locator(".project-dialog__panel[hidden]").evaluateAll((panels) =>
+                        panels.map((element) => `${getComputedStyle(element).pointerEvents} ${getComputedStyle(element).overflowY}`));
+                    expect(hidden, label).toEqual(["none hidden", "none hidden"]);
+                }
+                await closeButton(dialog).tap();
+                await expect(dialog).toBeHidden();
+            }
+        }
+    });
+});
+
 // All dialogs share the same code, so the shared behaviour is tested on SafeSteps.
 
 test("Regression: dialog keyboard use: Enter opens, arrow keys switch tabs, Enter/Space keep it open, Escape closes", async ({ page }) => {
