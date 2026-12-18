@@ -1,13 +1,14 @@
-// Page structure, navigation (desktop and mobile), links, hero animation and
+// Page structure, navigation (desktop and mobile), links, skills and
 // the project dialogs. Runs in every browser project. "Regression" marks
 // tests for fixed bugs.
 import { test, expect, PROJECTS, REPOSITORIES, projectButton, projectDialog, openProject, isMobileLayout, box, insideViewport, dialogLayout } from "./fixtures.js";
 
 const SECTIONS = [
-    { id: "about", link: "About", heading: "Über mich" },
-    { id: "skills", link: "Skills", heading: "Kompetenzen" },
-    { id: "projects", link: "Projects", heading: "Ausgewählte Projekte" },
-    { id: "contact", link: "Contact", heading: "Kontakt" },
+    { id: "about", link: "Über mich", heading: "Über mich" },
+    { id: "skills", link: "Kompetenzen", heading: "Kompetenzen" },
+    { id: "projects", link: "Projekte", heading: "Projekte" },
+    { id: "goals", link: "Ziele", heading: "Ziele" },
+    { id: "contact", link: "Kontakt", heading: "Kontakt" },
 ];
 
 const nav = (page) => page.getByRole("navigation", { name: "Hauptnavigation" });
@@ -64,19 +65,16 @@ test.describe("with instant scrolling", () => {
         }
     });
 
-    test("hero buttons lead to their sections", async ({ page }) => {
-        for (const [name, id] of [["Projekte ansehen", "projects"], ["Kontakt aufnehmen", "contact"]]) {
-            await page.locator("#home").getByRole("link", { name }).click();
-            await expect(page).toHaveURL(new RegExp(`#${id}$`));
-            await expect(page.locator(`#${id}`).getByRole("heading", { level: 2 })).toBeInViewport();
-            await page.locator("#home").scrollIntoViewIfNeeded();
-        }
+    test("hero link leads to the skills section", async ({ page }) => {
+        await page.locator("#home").getByRole("link", { name: "Kompetenzen ansehen" }).click();
+        await expect(page).toHaveURL(/#skills$/);
+        await expect(page.locator("#skills-title")).toBeInViewport();
     });
 });
 
 test("mobile menu: toggle and Escape close it, collapsed links are not focusable", async ({ page }) => {
     test.skip(!isMobileLayout(page), "the menu collapses only below 768px");
-    const about = navLink(page, "About");
+    const about = navLink(page, "Über mich");
     await expect(about).toBeHidden();
 
     await toggle(page).click();
@@ -94,7 +92,7 @@ test("mobile menu: toggle and Escape close it, collapsed links are not focusable
 
     // Escape closes the menu and returns focus to the toggle.
     await toggle(page).click();
-    await navLink(page, "Skills").focus();
+    await navLink(page, "Kompetenzen").focus();
     await page.keyboard.press("Escape");
     await expect(toggle(page)).toHaveAttribute("aria-expanded", "false");
     await expect(toggle(page)).toBeFocused();
@@ -102,7 +100,7 @@ test("mobile menu: toggle and Escape close it, collapsed links are not focusable
 
 test("Regression: switching between mobile and desktop layout keeps the navigation usable", async ({ page }, testInfo) => {
     test.skip(testInfo.project.name === "mobile", "phones do not change between both layouts");
-    const about = navLink(page, "About");
+    const about = navLink(page, "Über mich");
 
     await page.setViewportSize({ width: 375, height: 800 });
     await toggle(page).click();
@@ -139,21 +137,27 @@ test("links: in-page targets exist, external links are HTTPS and safe, key targe
         }
     }
 
-    const card = (title) => page.locator(".project-card").filter({ has: page.getByRole("heading", { name: title }) });
-    await expect(card("SafeSteps").getByRole("link", { name: /Code auf GitHub/ })).toHaveAttribute("href", "https://github.com/loris-12345/safe-steps");
-    await expect(card("Portfolio Website").getByRole("link", { name: /Website ansehen/ })).toHaveAttribute("href", "https://loris-12345.github.io/web-engineering-portfolio/");
+    await expect(page.locator("#safesteps-panel-overview a")).toHaveAttribute("href", "https://github.com/loris-12345/safe-steps");
+    await expect(page.locator("#portfolio-panel-overview a")).toHaveAttribute("href", "https://github.com/loris-12345/web-engineering-portfolio");
     await expect(page.locator("#contact a[href^='mailto:']")).toHaveAttribute("href", /^mailto:[^@\s]+@[^@\s]+\.[a-z]{2,}$/);
     await expect(page.locator("#contact").getByRole("link", { name: /GitHub/ })).toHaveAttribute("href", "https://github.com/loris-12345");
 });
 
-test("hero animation pauses outside the viewport and resumes", async ({ page }) => {
-    const network = page.locator(".hero__network");
-    await network.scrollIntoViewIfNeeded();
-    await expect(network).not.toHaveClass(/is-paused/);
-    await page.locator("#contact").scrollIntoViewIfNeeded();
-    await expect(network).toHaveClass(/is-paused/);
-    await page.locator("#home").scrollIntoViewIfNeeded();
-    await expect(network).not.toHaveClass(/is-paused/);
+test("skill groups open individually or together and links restore focus", async ({ page }) => {
+    const skills = page.locator("#skills");
+    const open = skills.locator("details[open]");
+    await skills.locator("summary").first().click();
+    await expect(open).toHaveCount(1);
+    await skills.getByRole("button", { name: "Alle öffnen" }).click();
+    await expect(open).toHaveCount(12);
+    const example = skills.getByRole("button", { name: /Mein Beitrag zu SafeSteps/ });
+    await example.click();
+    await expect(projectDialog(page, "SafeSteps")).toBeVisible();
+    await expect(page.locator("#safesteps-panel-role")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(example).toBeFocused();
+    await skills.getByRole("button", { name: "Alle schliessen" }).click();
+    await expect(open).toHaveCount(0);
 });
 
 /* --- Project dialogs ---------------------------------------------------------- */

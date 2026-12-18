@@ -15,6 +15,7 @@ export function initMobileNav() {
         return;
     }
 
+    toggle.hidden = false;
     const closeMenu = () => {
         menu.classList.remove("is-open");
         toggle.setAttribute("aria-expanded", "false");
@@ -33,9 +34,14 @@ export function initMobileNav() {
     });
 
     // Close the menu after a link is chosen (mobile UX).
-    menu.querySelectorAll(".navbar__link").forEach((link) => {
+    menu.querySelectorAll("a").forEach((link) => {
         link.addEventListener("click", closeMenu);
     });
+
+    document.addEventListener("click", (event) => {
+        if (!menu.contains(event.target) && !toggle.contains(event.target)) closeMenu();
+    });
+    matchMedia("(min-width: 768px)").addEventListener("change", closeMenu);
 
     // Escape closes the open menu and returns focus to the toggle button.
     document.addEventListener("keydown", (event) => {
@@ -46,44 +52,35 @@ export function initMobileNav() {
     });
 }
 
-/**
- * Highlights the navigation link matching the section currently
- * in view while the user scrolls. aria-current tells screen readers which
- * link is the current one; the CSS uses the same attribute for the
- * highlight, so both always agree.
- *
- * The rootMargin shrinks the observed area to a band between 40% and 50%
- * of the viewport height: a section counts as "in view" once it crosses
- * that band, so exactly one link is active at a time.
- */
+// Track the last section to reach the header. At the bottom the final
+// sections can share a scroll position, so prefer the link just followed.
 export function initActiveNavHighlighting() {
-    const sections = document.querySelectorAll("main section[id]");
-    const links = document.querySelectorAll(".navbar__link");
-
-    if (!sections.length || !links.length) {
-        return;
-    }
-
-    const setActiveLink = (id) => {
-        links.forEach((link) => {
-            if (link.getAttribute("href") === `#${id}`) {
-                link.setAttribute("aria-current", "true");
-            } else {
-                link.removeAttribute("aria-current");
-            }
+    const links = Array.from(document.querySelectorAll(".navbar__link"));
+    const sections = links.map((link) => document.querySelector(link.hash));
+    const header = document.querySelector(".site-header");
+    let queued = false;
+    function update() {
+        queued = false;
+        const top = header.getBoundingClientRect().bottom;
+        const reachedEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+        let index = sections.findLastIndex((section) => section.getBoundingClientRect().top <= top + 50);
+        if (reachedEnd) {
+            const target = sections.findIndex(
+                (section) =>
+                    location.hash === "#" + section.id && section.getBoundingClientRect().top >= top - 2,
+            );
+            index = target < 0 ? sections.length - 1 : target;
+        }
+        links.forEach((link, i) => {
+            if (i === index) link.setAttribute("aria-current", "true");
+            else link.removeAttribute("aria-current");
         });
-    };
-
-    const observer = new IntersectionObserver(
-        (entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    setActiveLink(entry.target.id);
-                }
-            });
-        },
-        { rootMargin: "-40% 0px -50% 0px" }
-    );
-
-    sections.forEach((section) => observer.observe(section));
+    }
+    function refresh() {
+        if (!queued) requestAnimationFrame(update);
+        queued = true;
+    }
+    for (const name of ["hashchange", "resize", "scroll"]) window.addEventListener(name, refresh);
+    new ResizeObserver(refresh).observe(document.querySelector("main"));
+    update();
 }

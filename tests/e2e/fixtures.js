@@ -162,7 +162,8 @@ export { expect };
  * The "Projekt entdecken" button of a project card. Its name ends with a
  * visually hidden ": <project>"; Chromium adds a space before the colon.
  */
-export const projectButton = (page, project) => page.getByRole("button", { name: new RegExp(`^Projekt entdecken\\s?: ${project}$`) });
+export const projectButton = (page, project) =>
+    page.locator("#projects article").filter({ has: page.getByRole("heading", { name: project }) }).locator("[data-dialog-open]");
 
 export const projectDialog = (page, project) => page.getByRole("dialog", { name: project });
 

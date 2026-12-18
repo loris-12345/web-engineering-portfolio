@@ -56,8 +56,8 @@ test.describe("axe-core", () => {
 
 test("Tab order follows the page and every focused control shows a visible focus ring", async ({ page, browserName }) => {
     const expected = isMobileLayout(page)
-        ? ["Zum Hauptinhalt springen", "Loris Yaw", "Navigation öffnen", "Projekte ansehen", "Kontakt aufnehmen"]
-        : ["Zum Hauptinhalt springen", "Loris Yaw", "Home", "About", "Skills", "Projects", "Contact", "Projekte ansehen", "Kontakt aufnehmen"];
+        ? ["Zum Hauptinhalt springen", "Loris Yaw", "Navigation öffnen", "Kompetenzen ansehen"]
+        : ["Zum Hauptinhalt springen", "Loris Yaw", "Über mich", "Kompetenzen", "Projekte", "Ziele", "Kontakt", "GitHub", "Kompetenzen ansehen"];
 
     for (const label of expected) {
         await page.keyboard.press(tabKey(browserName));
@@ -110,13 +110,13 @@ test.describe("without JavaScript", () => {
     test.use({ javaScriptEnabled: false });
 
     test("all sections and project information are readable", async ({ page }) => {
-        for (const heading of ["Über mich", "Kompetenzen", "Ausgewählte Projekte", "Kontakt"]) {
+        for (const heading of ["Über mich", "Kompetenzen", "Projekte", "Ziele", "Kontakt"]) {
             await expect(page.getByRole("heading", { name: heading, exact: true })).toBeVisible();
         }
         for (const { name } of PROJECTS) {
             await expect(page.getByRole("heading", { name, level: 3 })).toBeVisible();
         }
-        await expect(page.getByRole("button", { name: /Projekt entdecken/ })).toHaveCount(0);
+        await expect(page.locator("[data-dialog-open]:visible")).toHaveCount(0);
     });
 
     test("Regression: navigation links are visible on a phone, the useless toggle is hidden", async ({ page }) => {

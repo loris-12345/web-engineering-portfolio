@@ -12,8 +12,10 @@ projects on one responsive page.
   navigation, highlighting of the current section
 - Project dialogs with tabs (native `<dialog>`, keyboard accessible)
 - Live repository insights from the GitHub REST API (languages, last update)
-- Animated SVG motifs that respect `prefers-reduced-motion`
-- All content stays readable without JavaScript
+- Expandable examples of professional and academic skills, with links
+  to the corresponding project dialogs
+- A local illustration of Bern and a clock in the Europe/Zurich time zone
+- The profile, skills, project summaries and goals work without JavaScript
 
 ## Technologies
 
@@ -25,12 +27,16 @@ development and testing only.
 
 ```text
 index.html     page content and project dialogs
+assets/        locally hosted illustrations and fonts
+licences/      SIL Open Font License texts for DM Sans and Caveat
 css/           base (tokens), layout, components, sections
 js/            main.js starts one module per feature; github-api.js handles
                requests, validation and caching
 scripts/       cache-busting hash script
 tests/         hash script unit tests, Playwright browser tests (tests/e2e/)
 ```
+
+The Bern skyline was created for this site with an image generator.
 
 ## GitHub API
 

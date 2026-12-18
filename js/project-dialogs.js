@@ -7,6 +7,7 @@
  * (html:has(.project-dialog[open]) in css/components.css).
  */
 export function initProjectDialogs() {
+    const openers = new WeakMap();
     document.querySelectorAll("[data-dialog-open]").forEach((trigger) => {
         const dialog = document.getElementById(trigger.dataset.dialogOpen);
 
@@ -14,26 +15,25 @@ export function initProjectDialogs() {
             return;
         }
 
-        // Reuse the card's SVG motif as the dialog banner, so every motif
-        // exists only once in the HTML. CSS replays its animation on open.
-        const banner = dialog.querySelector("[data-dialog-media]");
-        const motif = trigger.closest(".project-card")?.querySelector(".card-motif");
-
-        if (banner && motif && !banner.hasChildNodes()) {
-            banner.append(motif.cloneNode(true));
-        }
-
-        trigger.addEventListener("click", () => dialog.showModal());
+        trigger.addEventListener("click", () => {
+            // A skill can link directly to a specific tab. Reopening the same
+            // project from the list keeps the visitor's most recent selection.
+            if (trigger.dataset.tab) {
+                document.getElementById(trigger.dataset.tab)?.click();
+            } else if (openers.get(dialog) !== trigger) {
+                dialog.querySelector('[role="tab"]')?.click();
+            }
+            openers.set(dialog, trigger);
+            dialog.showModal();
+        });
 
         // Progressive enhancement: the button is hidden in the HTML and only
         // shown once the dialog is ready to use.
         trigger.hidden = false;
-
-        // Return keyboard focus to the button that opened the dialog.
-        dialog.addEventListener("close", () => trigger.focus());
     });
 
     document.querySelectorAll("dialog").forEach((dialog) => {
+        dialog.addEventListener("close", () => openers.get(dialog)?.focus({ preventScroll: true }));
         dialog.querySelectorAll("[data-dialog-close]").forEach((button) => {
             button.addEventListener("click", () => dialog.close());
         });

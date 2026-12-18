@@ -1,169 +1,192 @@
-/* ==========================================================================
-   base.css
-   Base: design tokens (colours, spacing, type), reset, element defaults,
-   focus styles and accessibility helpers.
-   ========================================================================== */
-
-/* ==========================================================================
-   Design Tokens
-   Custom properties shared by every module. Loaded first.
-
-   Breakpoints (mobile first; custom properties cannot be used in media
-   queries, so they are documented here):
-     600px   centred dialog instead of bottom sheet, two-column tech stack,
-             contact links in a row
-     700px   two-column project grid
-     768px   desktop navigation, larger hero spacing
-     900px   multi-column competency groups
-     1024px  hero text and network side by side
-   ========================================================================== */
-
+@font-face {
+    font-family: DM;
+    src: url(../assets/dm-sans.woff2) format("woff2");
+    font-weight: 100 1000;
+    font-display: swap;
+}
+@font-face {
+    font-family: Caveat;
+    src: url(../assets/caveat.woff2) format("woff2");
+    font-weight: 400 700;
+    font-display: swap;
+}
 :root {
-    /* Colors */
-    --color-bg: #ffffff;
-    --color-bg-alt: #f6f7f9;
-    --color-surface: #ffffff;
-    --color-text: #16181d;
-    --color-text-muted: #5b616e;
-    --color-border: #e5e7eb;
-    --color-primary: #1f4fd6;
-    --color-primary-dark: #16389e;
-    --color-primary-contrast: #ffffff;
-    --color-bg-tint: #eef2fb;
-    --color-network: #c9d6f6;
-    /* Banner background of project cards and project dialogs */
-    --gradient-primary: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
-
-    /* Typography */
-    --font-base: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-        Helvetica, Arial, sans-serif;
-    --fs-sm: 0.875rem;
-    --fs-base: 1rem;
-    --fs-md: 1.125rem;
-    --fs-lg: 1.375rem;
-    --fs-xl: 2rem;
-    --fs-xxl: 2.75rem;
-    --lh-tight: 1.2;
-    --lh-base: 1.6;
-
-    /* Spacing scale */
+    --nav-height: 88px;
+    --color-text: var(--ink);
+    --color-surface: var(--paper);
+    --color-text-muted: var(--muted);
+    --color-primary: var(--deep);
+    --color-primary-dark: var(--ink);
+    --color-border: var(--line);
+    --fs-sm: 0.9375rem;
+    --fs-lg: 1.8rem;
+    --radius-md: 16px;
+    --radius-sm: 6px;
+    --transition-fast: 140ms ease;
+    --transition-base: 210ms ease;
+    --shadow-sm: 0 1px 4px #17150d20;
+    --shadow-md: 0 2px 8px #17150d30;
     --space-1: 0.25rem;
     --space-2: 0.5rem;
     --space-3: 0.75rem;
     --space-4: 1rem;
     --space-6: 1.5rem;
-    --space-8: 2rem;
-    --space-12: 3rem;
-    --space-16: 4rem;
-    --space-24: 6rem;
-
-    /* Layout */
-    --container-max-width: 1100px;
-    --container-padding: var(--space-4);
-
-    /* Effects */
-    --radius-sm: 6px;
-    --radius-md: 12px;
-    --shadow-sm: 0 1px 2px rgba(16, 18, 22, 0.06);
-    --shadow-md: 0 8px 24px rgba(16, 18, 22, 0.08);
-    --shadow-primary: 0 6px 16px rgba(31, 79, 214, 0.28);
-    /* One easing curve for every transition keeps all feedback consistent */
-    --ease-out: cubic-bezier(0.2, 0.7, 0.3, 1);
-    --transition-fast: 150ms var(--ease-out);
-    --transition-base: 250ms var(--ease-out);
+    --ink: #20201e;
+    --paper: #fbfaf7;
+    --muted: #62625e;
+    --line: #d7d6d0;
+    --red: #e23924;
+    --deep: #c72b19;
+    --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
 }
-
-/* ==========================================================================
-   Base
-   Reset, element defaults, focus styles and accessibility utilities.
-   ========================================================================== */
-
-*,
-*::before,
-*::after {
+* {
     box-sizing: border-box;
 }
-
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: var(--nav-height);
 }
-
 body {
+    background: var(--paper);
     margin: 0;
-    font-family: var(--font-base);
-    font-size: var(--fs-base);
-    line-height: var(--lh-base);
-    color: var(--color-text);
-    background-color: var(--color-bg);
+    font:
+        16px/1.5 DM,
+        Arial,
+        sans-serif;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
 }
-
+html:has(dialog[open]) {
+    overflow: hidden;
+}
+[hidden]:not(.project-dialog__panel) {
+    display: none !important;
+}
+a,
+button {
+    color: inherit;
+    touch-action: manipulation;
+}
+a {
+    text-decoration: none;
+}
+button {
+    cursor: pointer;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+}
+button:disabled {
+    cursor: default;
+    color: #999;
+}
+:focus-visible {
+    outline: 3px solid #036691;
+    outline-offset: 4px;
+}
+::selection {
+    background: #ffc4b8;
+    color: #181817;
+}
 h1,
 h2,
 h3,
-h4,
-h5,
 p,
-ul {
+dl,
+dd,
+figure {
     margin: 0;
 }
-
-ul {
-    list-style: none;
-    padding: 0;
+h1,
+h2,
+h3 {
+    line-height: 1.08;
+    font-weight: 730;
+    letter-spacing: -0.054em;
 }
-
-img {
-    max-width: 100%;
-    display: block;
+h2 {
+    font-size: clamp(32px, 2.65vw, 40px);
 }
-
-a {
-    color: inherit;
-    text-decoration: none;
+.icon {
+    width: 1.25em;
+    height: 1.25em;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vertical-align: middle;
 }
-
-/* Visible, accessible focus state for keyboard users */
-a:focus-visible,
-button:focus-visible {
-    outline: 2px solid var(--color-primary);
-    outline-offset: 2px;
-    border-radius: var(--radius-sm);
-}
-
-/* Skip link: hidden until focused, helps keyboard/screen-reader users */
-.skip-link {
+.sprites {
     position: absolute;
-    top: -100%;
-    left: var(--space-4);
-    background: var(--color-primary);
-    color: var(--color-primary-contrast);
-    padding: var(--space-2) var(--space-4);
-    border-radius: var(--radius-sm);
-    z-index: 1000;
-    transition: top var(--transition-fast);
+    overflow: hidden;
+    width: 0;
+    height: 0;
 }
-
-.skip-link:focus {
-    top: var(--space-4);
-}
-
-/* Text only for screen readers (e.g. to give a button a more precise name) */
-.visually-hidden {
+.sr,
+.skip:not(:focus) {
     position: absolute;
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
     width: 1px;
     height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
     white-space: nowrap;
-    border: 0;
+    overflow: hidden;
 }
-
-/* --- Reduced motion --- */
-
+.skip:focus {
+    position: fixed;
+    background: var(--paper);
+    z-index: 100;
+    padding: 10px;
+}
+strong {
+    font-weight: 650;
+    color: var(--ink);
+}
+dialog {
+    padding: 0;
+    background: var(--paper);
+    color: var(--ink);
+    border: 0;
+    border-radius: 18px;
+    box-shadow: 0 8px 64px #19160a1f;
+}
+dialog::backdrop {
+    background: #18170fa3;
+}
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
     }
+    *,
+    *:before,
+    *:after {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+ul {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+button,
+a,
+summary {
+    scroll-margin: 8px;
+}
+h1,
+h2,
+h3,
+dd,
+summary,
+button,
+p {
+    overflow-wrap: anywhere;
 }

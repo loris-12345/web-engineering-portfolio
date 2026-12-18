@@ -246,11 +246,13 @@ test("timeout: a request without answer is cancelled after 8 seconds", async ({ 
     await page.clock.install({ time: NOW });
     github.use(() => ({ hang: true }));
     await page.goto("/");
+    // Do not let time spent opening the dialog count towards the 8s timeout.
+    await page.clock.pauseAt(new Date(NOW.getTime() + 60_000));
     const insights = await openInsights(page);
 
-    await page.clock.runFor(7_000);
+    await page.clock.runFor(7_999);
     await expect(status(insights)).toHaveText("Daten werden von GitHub geladen …");
-    await page.clock.runFor(1_100);
+    await page.clock.runFor(1);
     await expect(status(insights)).toHaveText("GitHub hat nicht rechtzeitig geantwortet.");
     await expect(retry(insights)).toBeVisible();
 });

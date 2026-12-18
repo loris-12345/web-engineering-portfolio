@@ -1,970 +1,1009 @@
-<!DOCTYPE html>
-<html lang="de">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Loris Yaw | Portfolio</title>
-    <meta name="description" content="Portfolio von Loris Yaw – angehender Wirtschaftsinformatiker (BFH) mit mehrjähriger kaufmännischer Berufserfahrung im internationalen MedTech-Umfeld und Fokus auf die Schnittstelle zwischen Business und IT.">
-    <link rel="canonical" href="https://loris-12345.github.io/web-engineering-portfolio/">
-    <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://loris-12345.github.io/web-engineering-portfolio/">
-    <meta property="og:title" content="Loris Yaw | Portfolio">
-    <meta property="og:description" content="Angehender Wirtschaftsinformatiker (BFH) mit mehrjähriger kaufmännischer Berufserfahrung im internationalen MedTech-Umfeld und Fokus auf die Schnittstelle zwischen Business und IT.">
-    <meta property="og:locale" content="de_CH">
-    <!-- Stylesheets in cascade order: later files build on earlier ones.
-         ?v= is the start of the file's SHA-256 hash, so browsers load a
-         changed file at once (update with: npm run hashes). -->
-    <link rel="stylesheet" href="css/base.css?v=bf9d42fc">
-    <link rel="stylesheet" href="css/layout.css?v=ec07bf89">
-    <link rel="stylesheet" href="css/components.css?v=9af86ca3">
-    <link rel="stylesheet" href="css/sections.css?v=6b9d3e9a">
-</head>
-<body>
-    <a class="skip-link" href="#main-content">Zum Hauptinhalt springen</a>
+<!doctype html>
+<html lang="de-CH">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="theme-color" content="#faf9f6" />
+        <title>Loris Yaw | Portfolio</title>
+        <meta
+            name="description"
+            content="Loris Yaw verbindet Erfahrung in Finance und Beschaffung bei Medtronic Schweiz mit Wirtschaftsinformatik an der BFH. Berufsziel Business Analyst."
+        />
+        <link rel="canonical" href="https://loris-12345.github.io/web-engineering-portfolio/" />
+        <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+        <meta property="og:type" content="website" />
+        <meta property="og:locale" content="de_CH" />
+        <meta property="og:url" content="https://loris-12345.github.io/web-engineering-portfolio/" />
+        <meta property="og:title" content="Loris Yaw | Business Information Technology" />
+        <meta
+            property="og:description"
+            content="Loris Yaw verbindet Erfahrung in Finance und Beschaffung bei Medtronic Schweiz mit Wirtschaftsinformatik an der BFH. Berufsziel Business Analyst."
+        />
+        <link rel="stylesheet" href="css/base.css?v=99eeaa29" />
+        <link rel="stylesheet" href="css/layout.css?v=a80ca0be" />
+        <link rel="stylesheet" href="css/components.css?v=99e26b44" />
+        <link rel="stylesheet" href="css/sections.css?v=3ee2028e" />
+    </head>
+    <body id="anfang">
+        <a class="skip" href="#main-content">Zum Hauptinhalt springen</a
+        ><svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <symbol id="i-external" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14" /></symbol>
+            <symbol id="i-right" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7" /></symbol>
+            <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 21V3m-7 7 7-7 7 7" /></symbol>
+            <symbol id="i-cross" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19" /></symbol>
+            <symbol id="i-location" viewBox="0 0 24 24">
+                <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z" />
+                <circle cx="12" cy="10" r="2.7" />
+            </symbol>
+            <symbol id="i-github" viewBox="0 0 24 24">
+                <path
+                    fill="currentColor"
+                    stroke="none"
+                    d="M12 .7C5.6.7.4 5.9.4 12.3c0 5.1 3.3 9.45 7.93 11 .58.11.8-.25.8-.56v-2.16c-3.23.7-3.92-1.37-3.92-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.06-.72.08-.7.08-.7 1.16.08 1.78 1.19 1.78 1.19 1.04 1.78 2.72 1.27 3.39.97.11-.75.41-1.27.74-1.56-2.58-.29-5.29-1.29-5.29-5.74 0-1.26.45-2.29 1.2-3.1-.12-.3-.52-1.47.12-3.07 0 0 .98-.32 3.19 1.19a11.3 11.3 0 0 1 5.82 0c2.21-1.51 3.19-1.19 3.19-1.19.64 1.6.24 2.77.12 3.07.75.81 1.2 1.84 1.2 3.1 0 4.46-2.72 5.45-5.31 5.73.42.36.79 1.07.79 2.16v3.18c0 .31.21.68.8.56a11.61 11.61 0 0 0 7.92-11C23.6 5.9 18.4.7 12 .7Z"
+                />
+            </symbol>
 
-    <header class="site-header">
-        <nav class="navbar" aria-label="Hauptnavigation">
-            <a href="#home" class="navbar__brand">Loris Yaw</a>
-
-            <button
-                class="navbar__toggle"
-                id="navToggle"
-                type="button"
-                aria-expanded="false"
-                aria-controls="navMenu"
-                aria-label="Navigation öffnen"
-            >
-                <span class="navbar__toggle-bar"></span>
-                <span class="navbar__toggle-bar"></span>
-                <span class="navbar__toggle-bar"></span>
-            </button>
-
-            <ul class="navbar__menu" id="navMenu">
-                <li><a href="#home" class="navbar__link">Home</a></li>
-                <li><a href="#about" class="navbar__link">About</a></li>
-                <li><a href="#skills" class="navbar__link">Skills</a></li>
-                <li><a href="#projects" class="navbar__link">Projects</a></li>
-                <li><a href="#contact" class="navbar__link">Contact</a></li>
-            </ul>
-        </nav>
-    </header>
-
-    <main id="main-content">
-        <section id="home" class="hero">
-            <div class="container hero__inner">
-                <div class="hero__content">
-                    <p class="hero__eyebrow">Loris Yaw &middot; Business Information Technology</p>
-                    <h1 class="hero__title">Business. Technology. <span class="hero__highlight">Digital Innovation.</span></h1>
-                    <p class="hero__description">
-                        Angehender Wirtschaftsinformatiker mit praktischer Erfahrung in Finance,
-                        Business Operations und internationalen Unternehmensprozessen. Mein Fokus
-                        liegt auf der Schnittstelle zwischen Business und IT &ndash; mit Interesse
-                        an datengetriebenen Entscheidungen, digitalen Lösungen, Software und
-                        künstlicher Intelligenz.
-                    </p>
-                    <div class="hero__actions">
-                        <a href="#projects" class="btn btn--primary">Projekte ansehen</a>
-                        <a href="#contact" class="btn btn--secondary">Kontakt aufnehmen</a>
-                    </div>
-                </div>
-
-                <!-- Vernetzte Struktur aus dem GitHub-Profil-Header: Business, Data,
-                     Technology und Innovation als verbundene Hauptknoten. Rein dekorativ;
-                     die Animation pausiert ausserhalb des sichtbaren Bereichs (js/hero-network.js). -->
-                <div class="hero__network" aria-hidden="true">
-                    <svg class="network" viewBox="0 0 480 360" preserveAspectRatio="xMidYMid slice" focusable="false">
-                        <g class="network__lines">
-                            <line x1="36" y1="62" x2="18" y2="140"/>
-                            <line x1="36" y1="62" x2="100" y2="125"/>
-                            <line x1="64" y1="196" x2="18" y2="140"/>
-                            <line x1="64" y1="196" x2="100" y2="125"/>
-                            <line x1="28" y1="292" x2="122" y2="310"/>
-                            <line x1="28" y1="292" x2="60" y2="334"/>
-                            <line x1="150" y1="46" x2="222" y2="104"/>
-                            <line x1="150" y1="46" x2="100" y2="125"/>
-                            <line x1="168" y1="175" x2="160" y2="250"/>
-                            <line x1="168" y1="175" x2="100" y2="125"/>
-                            <line x1="168" y1="175" x2="205" y2="250"/>
-                            <line x1="122" y1="310" x2="60" y2="334"/>
-                            <line x1="122" y1="310" x2="160" y2="250"/>
-                            <line x1="252" y1="40" x2="222" y2="104"/>
-                            <line x1="252" y1="40" x2="330" y2="100"/>
-                            <line x1="262" y1="160" x2="222" y2="104"/>
-                            <line x1="262" y1="160" x2="318" y2="196"/>
-                            <line x1="262" y1="160" x2="330" y2="100"/>
-                            <line x1="290" y1="318" x2="362" y2="332"/>
-                            <line x1="290" y1="318" x2="306" y2="262"/>
-                            <line x1="290" y1="318" x2="250" y2="300"/>
-                            <line x1="318" y1="196" x2="306" y2="262"/>
-                            <line x1="318" y1="196" x2="330" y2="100"/>
-                            <line x1="318" y1="196" x2="395" y2="238"/>
-                            <line x1="362" y1="332" x2="306" y2="262"/>
-                            <line x1="420" y1="60" x2="384" y2="150"/>
-                            <line x1="420" y1="60" x2="330" y2="100"/>
-                            <line x1="452" y1="160" x2="384" y2="150"/>
-                            <line x1="452" y1="160" x2="470" y2="236"/>
-                            <line x1="446" y1="300" x2="470" y2="236"/>
-                            <line x1="446" y1="300" x2="395" y2="238"/>
-                            <line x1="384" y1="150" x2="330" y2="100"/>
-                            <line x1="18" y1="140" x2="100" y2="125"/>
-                            <line x1="470" y1="236" x2="395" y2="238"/>
-                            <line x1="160" y1="250" x2="205" y2="250"/>
-                            <line x1="250" y1="300" x2="205" y2="250"/>
-                        </g>
-                        <g class="network__hub-links">
-                            <path d="M100 125L330 100" style="--delay: 0s"/>
-                            <path d="M330 100L205 250" style="--delay: 1.6s"/>
-                            <path d="M205 250L395 238" style="--delay: 3.2s"/>
-                            <path d="M100 125L205 250" style="--delay: 4.8s"/>
-                            <path d="M330 100L395 238" style="--delay: 6.4s"/>
-                        </g>
-                        <g class="network__packets">
-                            <path pathLength="100" d="M100 125L330 100" style="--delay: 0s"/>
-                            <path pathLength="100" d="M330 100L205 250" style="--delay: 2.3s"/>
-                            <path pathLength="100" d="M205 250L395 238" style="--delay: 4.6s"/>
-                            <path pathLength="100" d="M100 125L205 250" style="--delay: 6.9s"/>
-                            <path pathLength="100" d="M330 100L395 238" style="--delay: 9.2s"/>
-                        </g>
-                        <g class="network__nodes">
-                            <circle cx="36" cy="62" r="3.2"/>
-                            <circle cx="64" cy="196" r="3.2"/>
-                            <circle cx="28" cy="292" r="3.2"/>
-                            <circle cx="150" cy="46" r="3.2"/>
-                            <circle cx="168" cy="175" r="3.2"/>
-                            <circle cx="122" cy="310" r="3.2"/>
-                            <circle cx="252" cy="40" r="3.2"/>
-                            <circle cx="262" cy="160" r="3.2"/>
-                            <circle cx="290" cy="318" r="3.2"/>
-                            <circle cx="222" cy="104" r="3.2"/>
-                            <circle cx="318" cy="196" r="3.2"/>
-                            <circle cx="362" cy="332" r="3.2"/>
-                            <circle cx="420" cy="60" r="3.2"/>
-                            <circle cx="452" cy="160" r="3.2"/>
-                            <circle cx="446" cy="300" r="3.2"/>
-                            <circle cx="384" cy="150" r="3.2"/>
-                            <circle cx="306" cy="262" r="3.2"/>
-                            <circle cx="60" cy="334" r="3.2"/>
-                            <circle cx="18" cy="140" r="3.2"/>
-                            <circle cx="470" cy="236" r="3.2"/>
-                            <circle cx="160" cy="250" r="3.2"/>
-                            <circle cx="250" cy="300" r="3.2"/>
-                        </g>
-                        <g class="network__hub">
-                            <circle class="network__halo" cx="100" cy="125" r="15" style="--delay: 0s"/>
-                            <circle class="network__core" cx="100" cy="125" r="7"/>
-                            <text class="network__label" x="100" y="159">Business</text>
-                        </g>
-                        <g class="network__hub">
-                            <circle class="network__halo" cx="330" cy="100" r="15" style="--delay: 1.1s"/>
-                            <circle class="network__core" cx="330" cy="100" r="7"/>
-                            <text class="network__label" x="330" y="78">Technology</text>
-                        </g>
-                        <g class="network__hub">
-                            <circle class="network__halo" cx="205" cy="250" r="15" style="--delay: 2.2s"/>
-                            <circle class="network__core" cx="205" cy="250" r="7"/>
-                            <text class="network__label" x="205" y="228">Data</text>
-                        </g>
-                        <g class="network__hub">
-                            <circle class="network__halo" cx="395" cy="238" r="15" style="--delay: 3.3s"/>
-                            <circle class="network__core" cx="395" cy="238" r="7"/>
-                            <text class="network__label" x="395" y="216">Innovation</text>
-                        </g>
+            <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14m-7 7V5" /></symbol>
+            <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol>
+        </svg>
+        <header class="site-header">
+            <nav class="wrap" aria-label="Hauptnavigation">
+                <a class="logo navbar__brand" href="#home" aria-label="Loris Yaw">Loris Yaw<span>.</span></a>
+                <button
+                    class="menu-toggle"
+                    type="button"
+                    id="navToggle"
+                    aria-expanded="false"
+                    aria-controls="navMenu"
+                    aria-label="Navigation öffnen"
+                    hidden
+                >
+                    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                        <path d="M3 6h18M3 12h18M3 18h18" />
                     </svg>
+                </button>
+                <div class="navbar__menu nav-links" id="navMenu">
+                    <a href="#about" class="navbar__link">Über mich</a
+                    ><a href="#skills" class="navbar__link">Kompetenzen</a
+                    ><a href="#projects" class="navbar__link">Projekte</a
+                    ><a href="#goals" class="navbar__link">Ziele</a
+                    ><a href="#contact" class="navbar__link">Kontakt</a
+                    ><a
+                        href="https://github.com/loris-12345"
+                        class="github"
+                        aria-label="GitHub"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        ><svg class="icon" aria-hidden="true"><use href="#i-github" /></svg><span>GitHub</span
+                        ><svg class="icon" aria-hidden="true"><use href="#i-external" /></svg
+                    ></a>
                 </div>
-            </div>
-        </section>
-
-        <section id="about" class="section about">
-            <div class="container">
-                <div class="section__header">
-                    <p class="section__eyebrow">About</p>
-                    <h2 class="section__title">Über mich</h2>
-                </div>
-                <div class="about__content">
+            </nav>
+        </header>
+        <main id="main-content" class="wrap">
+            <section id="home" class="hero" aria-labelledby="profil">
+                <div>
+                    <div class="role">Loris Yaw <span>·</span> Business Information Technology</div>
+                    <h1 id="profil" lang="en">
+                        Business. Technology.<br />Digital
+                        <span class="name"
+                            >Innovation<svg viewBox="0 0 180 16" preserveAspectRatio="none" aria-hidden="true">
+                                <path d="M2 12C38 3 119 -1 174 7Q182 10 175 11C132 6 49 8 7 15Q1 16 2 12Z" />
+                                <path d="M16 12Q85 5 162 9Q112 6 37 9Z" /></svg></span
+                        ><span class="period">.</span>
+                    </h1>
                     <p>
-                        Mich interessiert die Schnittstelle zwischen Business und IT &ndash;
-                        insbesondere, wie sich Geschäftsanforderungen mit digitalen Lösungen
-                        verbinden und Unternehmensprozesse gezielt weiterentwickeln lassen.
+                        Seit rund drei Jahren arbeite ich bei <strong>Medtronic Schweiz</strong> in Finance und
+                        Beschaffung. Parallel studiere ich Wirtschaftsinformatik an der BFH. Als
+                        <strong>Business Analyst</strong> möchte ich künftig Geschäftsprozesse gemeinsam mit
+                        Fachbereichen und IT gestalten.
                     </p>
-                    <p>
-                        Mit mehrjähriger kaufmännischer Berufserfahrung unterstütze ich bei
-                        Medtronic Schweiz verschiedene Business Units in finanziellen,
-                        administrativen und operativen Prozessen &ndash; in enger Zusammenarbeit
-                        mit Stakeholdern, Führungskräften und Teams im internationalen
-                        Healthcare- und MedTech-Umfeld. Parallel dazu studiere ich
-                        Wirtschaftsinformatik mit Schwerpunkt Digital Business &amp; AI an der
-                        Berner Fachhochschule (BFH); die Verbindung von Berufspraxis und
-                        Studium sehe ich als Stärke.
-                    </p>
-
-                    <div class="about__block">
-                        <h3 class="about__subtitle">Beruflicher Werdegang</h3>
-
-                        <div class="job">
-                            <h4 class="job__title">Medtronic Schweiz</h4>
-                            <p class="job__meta">Finance, Enterprise Systems &amp; Business Operations &middot; Internationales MedTech-Unternehmen &middot; aktuell</p>
-                            <ul class="experience__list">
-                                <li class="experience__item">
-                                    <h5 class="experience__area">Finance &amp; Budget Management</h5>
-                                    <p>
-                                        Budgetplanung und -kontrolle, P&amp;L-Übersichten und Financial
-                                        Reporting sowie Purchase Orders und Rechnungsverarbeitung für
-                                        verschiedene Business Units.
-                                    </p>
-                                </li>
-                                <li class="experience__item">
-                                    <h5 class="experience__area">Vendor &amp; Enterprise Systems</h5>
-                                    <p>
-                                        Vendor Management und Master Data Management; Beschaffungs- und
-                                        Rechnungsprozesse in SAP, SAP Ariba, ReadSoft und Candex.
-                                    </p>
-                                </li>
-                                <li class="experience__item">
-                                    <h5 class="experience__area">Operational Unit Support</h5>
-                                    <p>
-                                        Zusammenarbeit mit Business Units, Führungskräften und Teams;
-                                        Stakeholder Management und Koordination operativer Prozesse in
-                                        internationalen Strukturen.
-                                    </p>
-                                </li>
-                                <li class="experience__item">
-                                    <h5 class="experience__area">Business Analysis &amp; Global Projects</h5>
-                                    <p>
-                                        Erste praktische Einblicke in das Tätigkeitsfeld eines Master Data
-                                        Business Analyst durch punktuelle Mitarbeit in einem aktuellen
-                                        globalen Master-Data-Projekt.
-                                    </p>
-                                </li>
-                                <li class="experience__item">
-                                    <h5 class="experience__area">Event, Training &amp; Organisational Management</h5>
-                                    <p>
-                                        Planung interner Veranstaltungen inklusive Eventbudget sowie
-                                        regelmässige interne Schulungen zu Unternehmensprozessen und
-                                        Abläufen.
-                                    </p>
-                                </li>
-                            </ul>
-                        </div>
-
-                        <div class="job">
-                            <h4 class="job__title">Unilabs</h4>
-                            <p class="job__meta">Sachbearbeiter Pathologie &middot; Medizinische Diagnostik, international tätig</p>
-                            <ul class="job__list">
-                                <li>Transkription medizinischer Diktate und administrative Aufbereitung pathologischer Befundberichte</li>
-                                <li>Verwaltung, Zuordnung und Weiterleitung medizinischer Dokumentationen</li>
-                                <li>Kommunikation und Koordination mit Spitälern und medizinischen Einrichtungen</li>
-                                <li>Administrative Unterstützung pathologischer Dokumentations- und Laborprozesse</li>
-                            </ul>
-                        </div>
-
-                        <div class="job">
-                            <h4 class="job__title">Kaufmännische Berufserfahrung</h4>
-                            <p class="job__meta">Weitere kaufmännische Tätigkeiten nach der Grundausbildung, vor dem Einstieg in die Gesundheitsbranche</p>
+                    <div class="hero-bottom">
+                        <a href="#skills" class="skill-jump"
+                            >Kompetenzen ansehen <svg class="icon" aria-hidden="true"><use href="#i-up" /></svg
+                        ></a>
+                        <div class="location">
+                            <svg class="icon" aria-hidden="true"><use href="#i-location" /></svg> Bern, Schweiz
+                            <time id="zeit" aria-label="Ortszeit in Bern"></time>
                         </div>
                     </div>
+                </div>
+                <img
+                    class="city"
+                    src="assets/bern-stadt.webp"
+                    alt="Federzeichnung der Berner Altstadt mit Münster und Aare"
+                    width="1921"
+                    height="819"
+                />
+            </section>
 
-                    <div class="about__block">
-                        <h3 class="about__subtitle">Ausbildung</h3>
-                        <div class="job">
-                            <h4 class="job__title">Bachelor of Science (BSc) in Wirtschaftsinformatik</h4>
-                            <p class="job__meta">Berner Fachhochschule (BFH) &middot; Schwerpunkt Digital Business &amp; AI &middot; laufendes Studium parallel zur Berufstätigkeit</p>
+            <section id="about" class="split about" aria-labelledby="about-title">
+                <h2 id="about-title">Über mich</h2>
+                <div>
+                    <p>
+                        Wenn eine Rechnung von der Bestellung abweicht, gehe ich der Ursache nach. Dabei frage
+                        ich mich, an welcher Stelle im Prozess das System den Unterschied schon früher hätte
+                        erkennen können. Solche Fragen haben mein Interesse an Business Analysis geweckt.
+                    </p>
+                    <h3>Beruflicher Werdegang</h3>
+                    <dl>
+                        <div>
+                            <dt>Medtronic Schweiz<small>Administrative &amp; Finance Support</small></dt>
+                            <dd>
+                                Seit rund drei Jahren unterstütze ich mehrere Geschäftsbereiche bei der
+                                Budgetplanung, der Beschaffung und der Rechnungsverarbeitung. Im internationalen
+                                MedTech-Umfeld stimme ich Abläufe mit Fachbereichen, Führungskräften und
+                                Lieferanten ab.
+                            </dd>
                         </div>
-                        <div class="job">
-                            <h4 class="job__title">Kaufmännische Grundausbildung EFZ</h4>
+                        <div>
+                            <dt>Unilabs<small>Sachbearbeiter Pathologie</small></dt>
+                            <dd>
+                                Ich transkribierte medizinische Diktate, bereitete pathologische Befundberichte
+                                auf und koordinierte die Weiterleitung medizinischer Unterlagen an Spitäler und
+                                andere Einrichtungen.
+                            </dd>
                         </div>
+                        <div>
+                            <dt>Kaufmännische Praxis</dt>
+                            <dd>
+                                Nach meiner Lehre arbeitete ich in weiteren kaufmännischen Funktionen, bevor ich
+                                ins Gesundheitswesen wechselte.
+                            </dd>
+                        </div>
+                    </dl>
+                    <h3>Ausbildung</h3>
+                    <dl>
+                        <div>
+                            <dt>Berner Fachhochschule<small>5. Semester · berufsbegleitend</small></dt>
+                            <dd>
+                                Bachelor of Science in Wirtschaftsinformatik mit Schwerpunkt Digital Business
+                                &amp; AI. Den Abschluss plane ich für 2028.
+                            </dd>
+                        </div>
+                        <div>
+                            <dt>Grundausbildung</dt>
+                            <dd>Kaufmann EFZ</dd>
+                        </div>
+                    </dl>
+                </div>
+            </section>
+            <section id="skills" aria-labelledby="skills-title">
+                <div class="project-heading">
+                    <h2 id="skills-title">Kompetenzen</h2>
+                    <div class="rule"></div>
+                    <button type="button" class="show-all" aria-controls="skill-groups" hidden>
+                        Alle öffnen <svg class="icon" aria-hidden="true"><use href="#i-plus" /></svg>
+                    </button>
+                </div>
+                <div class="skill-grid" id="skill-groups">
+                    <div>
+                        <h3 class="skill-head"><span aria-hidden="true">01</span>Berufspraxis</h3>
+                        <details>
+                            <summary>
+                                <span
+                                    >Finance Operations<small
+                                        >Budgetplanung · P&amp;L · Financial Reporting</small
+                                    ></span
+                                >
+                            </summary>
+                            <p>
+                                Ich plane und kontrolliere Budgets für verschiedene Geschäftsbereiche und
+                                erstelle Gewinn- und Verlustübersichten. Für das Reporting bereite ich
+                                Finanzdaten in Excel auf.
+                            </p>
+                        </details>
+                        <details>
+                            <summary>
+                                <span
+                                    >Procurement &amp; Purchase Orders<small
+                                        >Bestellwesen · SAP · SAP Ariba</small
+                                    ></span
+                                >
+                            </summary>
+                            <p>
+                                Ich bearbeite Bestellanforderungen und Purchase Orders und stimme offene Fragen
+                                zu Bestellungen mit den zuständigen Fachbereichen ab.
+                            </p>
+                        </details>
+                        <details>
+                            <summary>
+                                <span
+                                    >Digitale Rechnungsverarbeitung<small
+                                        >ReadSoft · SAP · Rechnungsprüfung</small
+                                    ></span
+                                >
+                            </summary>
+                            <p>
+                                Ich bearbeite digitale Rechnungen, gleiche sie mit Bestellungen ab und kläre
+                                Abweichungen mit den Beteiligten.
+                            </p>
+                        </details>
+                        <details>
+                            <summary>
+                                <span
+                                    >Vendor Management &amp; Stammdaten<small
+                                        >Lieferantenverwaltung · ERP · Candex</small
+                                    ></span
+                                >
+                            </summary>
+                            <p>
+                                Ich arbeite mit Lieferantenstammdaten im Beschaffungsprozess. Durch fachlichen
+                                Austausch habe ich erste Einblicke in die Aufgaben des Global Master Data
+                                Management gewonnen.
+                            </p>
+                        </details>
+                        <details>
+                            <summary>
+                                <span
+                                    >Prozesskoordination<small
+                                        >Stakeholderkommunikation · Internationale Teams</small
+                                    ></span
+                                >
+                            </summary>
+                            <p>
+                                Ich koordiniere operative Aufgaben über mehrere Geschäftsbereiche hinweg. Dabei
+                                kläre ich Zuständigkeiten und stimme nächste Schritte mit Teams und
+                                Führungskräften ab.
+                            </p>
+                        </details>
+                        <details>
+                            <summary>
+                                <span
+                                    >Schulungen &amp; Organisation<small
+                                        >Wissenstransfer · Eventplanung · Microsoft 365</small
+                                    ></span
+                                >
+                            </summary>
+                            <p>
+                                Ich schule Mitarbeitende zu internen Abläufen, erstelle Unterlagen und
+                                organisiere Veranstaltungen. Für die Zusammenarbeit nutze ich unter anderem
+                                Teams und SharePoint.
+                            </p>
+                        </details>
                     </div>
-
-                    <p class="about__outlook">
-                        Meine beruflichen Interessen liegen in Business Analysis, Application
-                        Management, Process Improvement, Data &amp; AI und Project Management.
-                        Langfristig möchte ich zur Digitalisierung von Unternehmensanwendungen,
-                        zur Prozessoptimierung und zur digitalen Transformation beitragen
-                        &ndash; insbesondere in der MedTech-Branche.
-                    </p>
+                    <div>
+                        <h3 class="skill-head"><span aria-hidden="true">02</span>Studium &amp; Projekte</h3>
+                        <details>
+                            <summary>
+                                <span
+                                    >Business Analysis<small
+                                        >Requirements Engineering · Business-IT-Alignment</small
+                                    ></span
+                                >
+                            </summary>
+                            <p>
+                                Bei SafeSteps habe ich mit dem Team die Bedürfnisse von Eltern in Anforderungen
+                                an den Routenvergleich übersetzt und Funktionen für den Prototyp definiert.
+                            </p>
+                            <button
+                                class="example"
+                                data-tab="safesteps-tab-role"
+                                data-dialog-open="safesteps-dialog"
+                                aria-haspopup="dialog"
+                                hidden
+                            >
+                                Mein Beitrag zu SafeSteps
+                                <svg class="icon" aria-hidden="true"><use href="#i-external" /></svg>
+                            </button>
+                        </details>
+                        <details>
+                            <summary>
+                                <span
+                                    >Prozessmodellierung<small
+                                        >BPMN · Prozessanalyse · Process Improvement</small
+                                    ></span
+                                >
+                            </summary>
+                            <p>
+                                Im Studium modelliere ich Geschäftsprozesse in BPMN. Damit lassen sich
+                                Verantwortlichkeiten, Entscheidungen und Übergaben zwischen Fachbereichen
+                                sichtbar machen.
+                            </p>
+                        </details>
+                        <details>
+                            <summary>
+                                <span
+                                    >Projektmanagement<small
+                                        >Projektplanung · Teamarbeit · Präsentation</small
+                                    ></span
+                                >
+                            </summary>
+                            <p>
+                                In Studienprojekten stimme ich Aufgaben und Anforderungen mit dem Team ab. Für
+                                den finalen SafeSteps-Pitch an der BFH habe ich die Präsentation mit vorbereitet
+                                und unser Konzept vorgestellt.
+                            </p>
+                        </details>
+                        <details>
+                            <summary>
+                                <span
+                                    >UX/UI &amp; Prototyping<small
+                                        >Figma · User-Centred Design · Interaktive Prototypen</small
+                                    ></span
+                                >
+                            </summary>
+                            <p>
+                                Bei AareBuddies habe ich am Konzept und am Interface mitgearbeitet. Für die
+                                Social Cooking App habe ich in Figma mitgestaltet, wie man Rezepte entdeckt und
+                                sich darüber austauscht.
+                            </p>
+                            <button
+                                class="example"
+                                data-dialog-open="aarebuddies-dialog"
+                                aria-haspopup="dialog"
+                                hidden
+                            >
+                                AareBuddies entdecken
+                                <svg class="icon" aria-hidden="true"><use href="#i-external" /></svg>
+                            </button>
+                        </details>
+                        <details>
+                            <summary>
+                                <span
+                                    >Softwarearchitektur &amp; Webentwicklung<small
+                                        >Solution Design · JavaScript · Git &amp; GitHub</small
+                                    ></span
+                                >
+                            </summary>
+                            <p>
+                                Bei SafeSteps habe ich an der Lösungsarchitektur und der technischen Abstimmung
+                                mitgewirkt. Mein Portfolio habe ich mit HTML, CSS und JavaScript umgesetzt und
+                                mit Playwright getestet.
+                            </p>
+                            <button
+                                class="example"
+                                data-tab="portfolio-tab-build"
+                                data-dialog-open="portfolio-dialog"
+                                aria-haspopup="dialog"
+                                hidden
+                            >
+                                Zur technischen Umsetzung
+                                <svg class="icon" aria-hidden="true"><use href="#i-external" /></svg>
+                            </button>
+                        </details>
+                        <details>
+                            <summary>
+                                <span
+                                    >Datenanalyse &amp; angewandte KI<small
+                                        >SQL · R · Python · Machine Learning</small
+                                    ></span
+                                >
+                            </summary>
+                            <p>
+                                Im Studium analysiere und visualisiere ich Geschäftsdaten und entwickle
+                                KI-gestützte Anwendungen. Im Schwerpunkt Digital Business &amp; AI befasse ich
+                                mich auch mit Deep Learning und grossen Sprachmodellen.
+                            </p>
+                        </details>
+                    </div>
                 </div>
-            </div>
-        </section>
-
-        <section id="skills" class="section skills">
-            <div class="container">
-                <div class="section__header">
-                    <p class="section__eyebrow">Skills</p>
-                    <h2 class="section__title">Kompetenzen</h2>
-                    <p class="section__subtitle">
-                        Getrennt nach Berufspraxis sowie akademischen und technischen
-                        Kompetenzen aus Studium und Projektarbeit.
-                    </p>
+            </section>
+            <section id="projects" aria-labelledby="projects-title">
+                <div class="project-heading">
+                    <h2 id="projects-title">Projekte</h2>
+                    <sup aria-hidden="true">04</sup>
+                    <div class="rule"></div>
                 </div>
-                <ul class="competencies">
-                    <li class="competency competency--primary">
-                        <p class="competency__level">Berufspraxis</p>
-                        <h3 class="competency__title">Berufliche Kompetenzen &amp; Praxiserfahrung</h3>
-                        <p class="competency__source">
-                            Mehrjährige Erfahrung in Finance, Enterprise Systems und Business
-                            Operations
-                        </p>
-                        <div class="competency__groups">
-                            <div>
-                                <h4 class="competency__group">Finance &amp; Business Operations</h4>
-                                <ul class="competency__tags">
-                                    <li>Finance &amp; Administration Support</li>
-                                    <li>Budget Management</li>
-                                    <li>Financial Reporting</li>
-                                    <li>P&amp;L</li>
-                                    <li>Procurement</li>
-                                    <li>Purchase Order Management</li>
-                                    <li>Rechnungsverarbeitung</li>
-                                    <li>Business Operations</li>
-                                </ul>
-                            </div>
-                            <div>
-                                <h4 class="competency__group">Vendor Management &amp; Enterprise Systems</h4>
-                                <p class="competency__source">Praktische Anwendung im Berufsalltag</p>
-                                <ul class="competency__tags">
-                                    <li>Vendor Management</li>
-                                    <li>Master Data Management (Stammdatenverwaltung)</li>
-                                    <li>Enterprise Financial Workflows</li>
-                                    <li>ERP-Systeme</li>
-                                    <li>SAP</li>
-                                    <li>SAP Ariba</li>
-                                    <li>Salesforce</li>
-                                    <li>ReadSoft</li>
-                                    <li>Candex</li>
-                                    <li>Glean (KI-gestütztes Wissensmanagement)</li>
-                                </ul>
-                            </div>
-                            <div>
-                                <h4 class="competency__group">Microsoft 365 &amp; Digital Workplace</h4>
-                                <ul class="competency__tags">
-                                    <li>Excel</li>
-                                    <li>Word</li>
-                                    <li>PowerPoint</li>
-                                    <li>Outlook</li>
-                                    <li>Teams</li>
-                                    <li>SharePoint</li>
-                                    <li>Microsoft Copilot</li>
-                                    <li>Digitale Zusammenarbeit</li>
-                                    <li>Dokumentenmanagement</li>
-                                </ul>
-                            </div>
-                            <div>
-                                <h4 class="competency__group">Organisation &amp; Geschäftsprozesse</h4>
-                                <ul class="competency__tags">
-                                    <li>Stakeholder Management</li>
-                                    <li>Stakeholder Communication</li>
-                                    <li>Cross-functional Collaboration</li>
-                                    <li>Operational Process Coordination</li>
-                                    <li>Eventmanagement</li>
-                                    <li>Interne Schulungen</li>
-                                    <li>Wissensvermittlung</li>
-                                </ul>
-                            </div>
+                <div class="others">
+                    <article class="project-card">
+                        <h3>
+                            <button
+                                data-dialog-open="safesteps-dialog"
+                                aria-controls="safesteps-dialog"
+                                aria-haspopup="dialog"
+                                hidden
+                            >
+                                <span class="num" aria-hidden="true">01</span><span>SafeSteps</span
+                                ><small>Teamprojekt · BFH</small
+                                ><svg class="icon" aria-hidden="true"><use href="#i-external" /></svg></button
+                            ><span class="fallback-title">SafeSteps</span>
+                        </h3>
+                        <div class="fallback-text">
+                            <p>
+                                Ein Prototyp für den Vergleich von Schulwegen in Bern. Ich habe die
+                                Anforderungen mitdefiniert und an der Architektur und der Umsetzung mitgewirkt.
+                            </p>
+                            <a
+                                href="https://github.com/loris-12345/safe-steps"
+                                class="source"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                >Code auf GitHub
+                                <svg class="icon" aria-hidden="true"><use href="#i-external" /></svg
+                            ></a>
                         </div>
-                    </li>
-                    <li class="competency">
-                        <p class="competency__level">Studium &amp; Projekte</p>
-                        <h3 class="competency__title">Akademische &amp; technische Kompetenzen</h3>
-                        <p class="competency__source">
-                            Aus dem Bachelorstudium Wirtschaftsinformatik und eigener Projektarbeit
+                    </article>
+                    <article class="project-card">
+                        <h3>
+                            <button
+                                data-dialog-open="aarebuddies-dialog"
+                                aria-controls="aarebuddies-dialog"
+                                aria-haspopup="dialog"
+                                hidden
+                            >
+                                <span class="num" aria-hidden="true">02</span><span>AareBuddies</span
+                                ><small>Konzept &amp; Prototyp</small
+                                ><svg class="icon" aria-hidden="true"><use href="#i-external" /></svg></button
+                            ><span class="fallback-title">AareBuddies</span>
+                        </h3>
+                        <div class="fallback-text">
+                            <p>
+                                Im Team haben wir eine Web-App für gemeinsame Freizeitaktivitäten an der Aare
+                                konzipiert. Ich habe an der Recherche und der Gestaltung der Oberfläche
+                                mitgearbeitet.
+                            </p>
+                        </div>
+                    </article>
+                    <article class="project-card">
+                        <h3>
+                            <button
+                                data-dialog-open="cooking-dialog"
+                                aria-controls="cooking-dialog"
+                                aria-haspopup="dialog"
+                                hidden
+                            >
+                                <span class="num" aria-hidden="true">03</span><span>Social Cooking App</span
+                                ><small>Figma-Prototyp</small
+                                ><svg class="icon" aria-hidden="true"><use href="#i-external" /></svg></button
+                            ><span class="fallback-title">Social Cooking App</span>
+                        </h3>
+                        <div class="fallback-text">
+                            <p>
+                                Unser interaktiver Figma-Prototyp verbindet die Suche nach Rezepten mit dem
+                                Austausch darüber. Ich habe die Funktionen und die Oberfläche mitgestaltet.
+                            </p>
+                        </div>
+                    </article>
+                    <article class="project-card">
+                        <h3>
+                            <button
+                                data-dialog-open="portfolio-dialog"
+                                aria-controls="portfolio-dialog"
+                                aria-haspopup="dialog"
+                                hidden
+                            >
+                                <span class="num" aria-hidden="true">04</span><span>Portfolio Website</span
+                                ><small>Web Engineering</small
+                                ><svg class="icon" aria-hidden="true"><use href="#i-external" /></svg></button
+                            ><span class="fallback-title">Portfolio Website</span>
+                        </h3>
+                        <div class="fallback-text">
+                            <p>
+                                Mein Portfolio aus dem Modul Web Engineering an der BFH. Ich habe es mit HTML,
+                                CSS und JavaScript realisiert und mit Playwright getestet.
+                            </p>
+                            <a
+                                href="https://github.com/loris-12345/web-engineering-portfolio"
+                                class="source"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                >Code auf GitHub
+                                <svg class="icon" aria-hidden="true"><use href="#i-external" /></svg
+                            ></a>
+                        </div>
+                    </article>
+                </div>
+            </section>
+            <section id="goals" class="split goals" aria-labelledby="goals-title">
+                <h2 id="goals-title">Ziele</h2>
+                <div>
+                    <p>
+                        Mein Ziel ist eine Rolle als <strong>Business Analyst</strong>. Ich möchte mit den
+                        Menschen, die einen Prozess täglich nutzen, die Anforderungen klären und die Umsetzung
+                        gemeinsam mit der IT begleiten.
+                    </p>
+                    <h3>Von der Anforderung zur Umsetzung</h3>
+                    <p class="body-copy">
+                        In Interviews und Workshops möchte ich herausfinden, wo Abläufe ins Stocken geraten. Aus
+                        Prozessmodellen und User Stories sollen testbare Prototypen entstehen. Mich interessiert
+                        auch, ob die fertige Lösung im Arbeitsalltag tatsächlich hilft.
+                    </p>
+                    <h3>Digitale Transformation im MedTech-Umfeld</h3>
+                    <p class="body-copy">
+                        Als nächsten Schritt prüfe ich, wo ich an Projekten zu Stammdaten, Systemintegration und
+                        Prozessautomatisierung mitarbeiten kann. Besonders interessiert mich, wie internationale
+                        IT-Teams KI für konkrete Aufgaben einsetzen und die Ergebnisse überprüfen.
+                    </p>
+                    <details class="roles">
+                        <summary>Weitere Rollen, die mich interessieren</summary>
+                        <p>
+                            Business Systems Analyst, IT Business Analyst, Digital Transformation Specialist,
+                            Application Manager, AI Business Consultant, Product Owner und IT Project Manager.
                         </p>
-                        <div class="competency__groups">
-                            <div>
-                                <h4 class="competency__group">Business Analysis &amp; Process Management</h4>
-                                <ul class="competency__tags">
-                                    <li>Business Analysis</li>
-                                    <li>Requirements Engineering</li>
-                                    <li>BPMN</li>
-                                    <li>Business Process Modelling</li>
-                                    <li>Process Management</li>
-                                    <li>Process Improvement</li>
-                                    <li>Project Management</li>
+                    </details>
+                </div>
+            </section>
+            <section class="contact split" id="contact" aria-labelledby="contact-title">
+                <h2 id="contact-title">Kontakt</h2>
+                <div>
+                    <p>
+                        Ich freue mich über den Austausch zu Business Analysis, digitalen Geschäftsprozessen und
+                        Projekten im MedTech-Umfeld.
+                    </p>
+                    <a class="mail" href="mailto:loris-yaw@hotmail.com"
+                        >loris-yaw@hotmail.com
+                        <svg class="icon" aria-hidden="true"><use href="#i-external" /></svg></a
+                    ><a
+                        href="https://github.com/loris-12345"
+                        class="source"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        ><svg class="icon" aria-hidden="true"><use href="#i-github" /></svg> GitHub
+                        <svg class="icon" aria-hidden="true"><use href="#i-external" /></svg
+                    ></a>
+                </div>
+            </section>
+        </main>
+        <footer class="wrap">
+            <span>© 2026 Loris Yaw</span
+            ><a href="#home"
+                >Nach oben <svg class="icon" aria-hidden="true"><use href="#i-up" /></svg
+            ></a>
+        </footer>
+
+        <dialog id="safesteps-dialog" class="project-dialog" aria-labelledby="safesteps-dialog-title">
+            <button
+                type="button"
+                class="project-dialog__close"
+                data-dialog-close
+                aria-label="Projektfenster schliessen"
+            >
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+                    <path d="M6 6l12 12M18 6L6 18" />
+                </svg>
+            </button>
+            <div class="project-dialog__header">
+                <p class="project-card__type">Teamprojekt &middot; Konzept &amp; Prototyp</p>
+                <h3 class="project-dialog__title" id="safesteps-dialog-title">SafeSteps</h3>
+            </div>
+
+            <div class="project-dialog__tabs" role="tablist" aria-label="SafeSteps Projektdetails">
+                <button
+                    type="button"
+                    role="tab"
+                    class="project-dialog__tab"
+                    id="safesteps-tab-overview"
+                    aria-selected="true"
+                    aria-controls="safesteps-panel-overview"
+                >
+                    Übersicht
+                </button>
+                <button
+                    type="button"
+                    role="tab"
+                    class="project-dialog__tab"
+                    id="safesteps-tab-role"
+                    aria-selected="false"
+                    aria-controls="safesteps-panel-role"
+                    tabindex="-1"
+                >
+                    Mein Beitrag
+                </button>
+                <button
+                    type="button"
+                    role="tab"
+                    class="project-dialog__tab"
+                    id="safesteps-tab-tech"
+                    aria-selected="false"
+                    aria-controls="safesteps-panel-tech"
+                    tabindex="-1"
+                >
+                    Technologien
+                </button>
+            </div>
+
+            <div class="project-dialog__panels">
+                <div
+                    class="project-dialog__panel"
+                    role="tabpanel"
+                    id="safesteps-panel-overview"
+                    aria-labelledby="safesteps-tab-overview"
+                    tabindex="0"
+                >
+                    <p>
+                        Wie viel länger dauert ein Schulweg, wenn ein Kind eine bestimmte Kreuzung meiden soll?
+                        Unser Team hat in Bern einen Prototyp entwickelt, der Routen anhand von Karten-,
+                        Verkehrs- und Umweltdaten vergleicht.
+                    </p>
+                    <p>
+                        Benachrichtigungen beim Betreten oder Verlassen von Schulzonen waren Teil des Konzepts.
+                    </p>
+                    <p class="project-dialog__highlight">
+                        Die BFH wählte SafeSteps für den finalen Pitch in der Aula aus. Dort stellten wir das
+                        Projekt Vertreterinnen und Vertretern von Unternehmen und Organisationen vor.
+                    </p>
+                    <a
+                        href="https://github.com/loris-12345/safe-steps"
+                        class="source"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        >Code auf GitHub <svg class="icon" aria-hidden="true"><use href="#i-external" /></svg
+                    ></a>
+                </div>
+
+                <div
+                    class="project-dialog__panel"
+                    role="tabpanel"
+                    id="safesteps-panel-role"
+                    aria-labelledby="safesteps-tab-role"
+                    tabindex="0"
+                    hidden
+                >
+                    <p>
+                        Gemeinsam mit dem Team habe ich Anforderungen aus Sicht der Eltern formuliert und die
+                        Funktionen für den Prototyp festgelegt.
+                    </p>
+                    <p>
+                        Ich habe an der Lösungsarchitektur, der technischen Abstimmung, der Programmierung und
+                        der Dokumentation mitgearbeitet. Den finalen Pitch habe ich mit vorbereitet und
+                        präsentiert.
+                    </p>
+                </div>
+
+                <div
+                    class="project-dialog__panel"
+                    role="tabpanel"
+                    id="safesteps-panel-tech"
+                    aria-labelledby="safesteps-tab-tech"
+                    tabindex="0"
+                    hidden
+                >
+                    <p class="project-dialog__hint">Tech-Stack gemäss Projekt-Repository</p>
+                    <dl class="project-dialog__stack">
+                        <div>
+                            <dt>Frontend</dt>
+                            <dd>
+                                <ul class="project-card__tech">
+                                    <li>React</li>
+                                    <li>Leaflet</li>
+                                    <li>Tailwind CSS</li>
                                 </ul>
-                            </div>
-                            <div>
-                                <h4 class="competency__group">Data &amp; Analytics</h4>
-                                <ul class="competency__tags">
-                                    <li>Data Analytics</li>
-                                    <li>Data Visualisation</li>
-                                    <li>Interpretation von Geschäftsdaten</li>
-                                    <li>SQL</li>
-                                    <li>R</li>
-                                </ul>
-                            </div>
-                            <div>
-                                <h4 class="competency__group">Programmierung &amp; Software Engineering</h4>
-                                <ul class="competency__tags">
+                            </dd>
+                        </div>
+                        <div>
+                            <dt>Backend</dt>
+                            <dd>
+                                <ul class="project-card__tech">
                                     <li>Python</li>
-                                    <li>HTML</li>
-                                    <li>CSS</li>
-                                    <li>JavaScript</li>
-                                    <li>Software Engineering</li>
-                                    <li>Web Engineering</li>
+                                    <li>FastAPI</li>
+                                    <li>MongoDB</li>
                                 </ul>
-                            </div>
-                            <div>
-                                <h4 class="competency__group">Entwicklungswerkzeuge &amp; Projektarbeit</h4>
-                                <p class="competency__source">VSCodium für Programmierung, Projektorganisation und KI-gestützte Entwicklung</p>
-                                <ul class="competency__tags">
-                                    <li>VSCodium</li>
-                                    <li>Git &amp; GitHub (Versionsverwaltung)</li>
-                                    <li>Bash / Shell</li>
-                                    <li>Terminal</li>
-                                    <li>Entwicklungsworkflows</li>
-                                    <li>Technische Projektorganisation</li>
-                                </ul>
-                            </div>
-                            <div>
-                                <h4 class="competency__group">UI/UX &amp; Prototyping</h4>
-                                <ul class="competency__tags">
-                                    <li>Figma</li>
-                                    <li>UI/UX Design</li>
-                                    <li>Interface Design</li>
-                                    <li>Interaktives Prototyping</li>
-                                    <li>User-Centred Design</li>
-                                </ul>
-                            </div>
-                            <div>
-                                <h4 class="competency__group">Künstliche Intelligenz &amp; KI-gestützte Entwicklung</h4>
-                                <ul class="competency__tags">
-                                    <li>Machine Learning</li>
-                                    <li>Deep Learning</li>
-                                    <li>Large Language Models (LLMs)</li>
-                                    <li>Applied AI</li>
-                                    <li>ChatGPT (OpenAI)</li>
-                                    <li>Claude Code</li>
-                                    <li>Google Gemini</li>
-                                    <li>KI-gestützte Softwareentwicklung</li>
-                                    <li>KI-gestützte Projektarbeit</li>
-                                </ul>
-                            </div>
+                            </dd>
                         </div>
-                    </li>
-                </ul>
+                        <div>
+                            <dt>Daten &amp; Schnittstellen</dt>
+                            <dd>
+                                <ul class="project-card__tech">
+                                    <li>OpenStreetMap</li>
+                                    <li>OpenRouteService</li>
+                                    <li>OpenWeatherMap</li>
+                                    <li>Open Transport Data Swiss</li>
+                                </ul>
+                            </dd>
+                        </div>
+                        <div>
+                            <dt>Infrastruktur</dt>
+                            <dd>
+                                <ul class="project-card__tech">
+                                    <li>Docker Compose</li>
+                                    <li>nginx</li>
+                                </ul>
+                            </dd>
+                        </div>
+                    </dl>
+                </div>
             </div>
-        </section>
+        </dialog>
 
-        <section id="projects" class="section projects">
-            <div class="container">
-                <div class="section__header">
-                    <p class="section__eyebrow">Projects</p>
-                    <h2 class="section__title">Ausgewählte Projekte</h2>
-                    <p class="section__subtitle">
-                        Studienprojekte an der BFH, überwiegend in Teamarbeit entstanden
-                        &ndash; gekennzeichnet nach Konzept, Prototyp oder Umsetzung.
+        <dialog id="aarebuddies-dialog" class="project-dialog" aria-labelledby="aarebuddies-dialog-title">
+            <button
+                type="button"
+                class="project-dialog__close"
+                data-dialog-close
+                aria-label="Projektfenster schliessen"
+            >
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+                    <path d="M6 6l12 12M18 6L6 18" />
+                </svg>
+            </button>
+            <div class="project-dialog__header">
+                <p class="project-card__type">Studienprojekt &middot; Konzept &amp; Prototyp</p>
+                <h3 class="project-dialog__title" id="aarebuddies-dialog-title">AareBuddies</h3>
+            </div>
+
+            <div class="project-dialog__tabs" role="tablist" aria-label="AareBuddies Projektdetails">
+                <button
+                    type="button"
+                    role="tab"
+                    class="project-dialog__tab"
+                    id="aarebuddies-tab-overview"
+                    aria-selected="true"
+                    aria-controls="aarebuddies-panel-overview"
+                >
+                    Übersicht
+                </button>
+                <button
+                    type="button"
+                    role="tab"
+                    class="project-dialog__tab"
+                    id="aarebuddies-tab-role"
+                    aria-selected="false"
+                    aria-controls="aarebuddies-panel-role"
+                    tabindex="-1"
+                >
+                    Mein Beitrag
+                </button>
+                <button
+                    type="button"
+                    role="tab"
+                    class="project-dialog__tab"
+                    id="aarebuddies-tab-focus"
+                    aria-selected="false"
+                    aria-controls="aarebuddies-panel-focus"
+                    tabindex="-1"
+                >
+                    Schwerpunkte
+                </button>
+            </div>
+
+            <div class="project-dialog__panels">
+                <div
+                    class="project-dialog__panel"
+                    role="tabpanel"
+                    id="aarebuddies-panel-overview"
+                    aria-labelledby="aarebuddies-tab-overview"
+                    tabindex="0"
+                >
+                    <p>
+                        Wer hat Lust, nach der Arbeit an der Aare zu grillieren? Für solche Verabredungen haben
+                        wir AareBuddies als Web-App konzipiert. Im Mittelpunkt steht die Suche nach Menschen mit
+                        ähnlichen Interessen in Bern.
                     </p>
                 </div>
-                <div class="projects__grid">
-                    <article class="project-card">
-                        <!-- Abstraktes Routenmotiv: Wohnort → Schule. Gestrichelt die direkte
-                             Route entlang der Hauptstrasse, durchgezogen der sicherere Umweg
-                             durch ruhigere Strassen (SafeSteps bewertet mehrere Routen). -->
-                        <div class="project-card__media" aria-hidden="true">
-                            <svg class="card-motif route-motif" viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice" focusable="false">
-                                <g class="route-motif__grid">
-                                    <path d="M0 50H400M0 85H400M0 120H400"/>
-                                    <path d="M100 0V160M170 0V160M250 0V160M340 0V160"/>
-                                </g>
-                                <path class="route-motif__alt" d="M50 120H330Q340 120 340 110V85"/>
-                                <path class="route-motif__main" pathLength="1" d="M50 120H160Q170 120 170 110V60Q170 50 180 50H240Q250 50 250 60V75Q250 85 260 85H340"/>
-                                <circle class="route-motif__start" cx="50" cy="120" r="7"/>
-                                <g class="route-motif__goal">
-                                    <circle cx="340" cy="85" r="11"/>
-                                    <circle class="route-motif__goal-core" cx="340" cy="85" r="4"/>
-                                </g>
-                            </svg>
-                        </div>
-                        <div class="project-card__body">
-                            <p class="project-card__type">Teamprojekt &middot; Konzept &amp; Prototyp</p>
-                            <h3 class="project-card__title">SafeSteps</h3>
-                            <p class="project-card__description">
-                                Webanwendung, die sichere Schulwege für Kinder in Bern
-                                vorschlägt. Der im Team umgesetzte Prototyp kombiniert
-                                Kartendaten mit Umwelt- und Verkehrsinformationen zu
-                                bewerteten Routen.
-                            </p>
-                            <p class="project-card__note">
-                                Als eines der stärksten Studierendenprojekte für den finalen
-                                Pitch in der Aula der BFH ausgewählt und vor Vertretungen von
-                                Unternehmen und Organisationen präsentiert.
-                            </p>
-                            <ul class="project-card__tech">
-                                <li>Requirements Engineering</li>
-                                <li>Web-App-Konzept</li>
-                                <li>Pitch-Präsentation</li>
-                            </ul>
-                            <div class="project-card__actions">
-                                <button
-                                    type="button"
-                                    class="btn btn--primary project-card__button"
-                                    hidden
-                                    data-dialog-open="safesteps-dialog"
-                                    aria-haspopup="dialog"
-                                    aria-controls="safesteps-dialog"
-                                >
-                                    Projekt entdecken<span class="visually-hidden">: SafeSteps</span>
-                                </button>
-                                <a href="https://github.com/loris-12345/safe-steps" class="project-card__link" target="_blank" rel="noopener noreferrer">Code auf GitHub ansehen &rarr;</a>
-                            </div>
-                        </div>
-                    </article>
 
-                    <article class="project-card">
-                        <!-- Abstraktes Motiv: die Aare mit einem Treffpunkt in ihrer Flussschlaufe.
-                             Bei Hover/Fokus fliesst das Wasser und die Buddies kommen zusammen. -->
-                        <div class="project-card__media" aria-hidden="true">
-                            <svg class="card-motif river-motif" viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice" focusable="false">
-                                <path class="river-motif__water" d="M-20 118C60 118 90 52 160 52S250 112 320 100S390 62 420 62"/>
-                                <path class="river-motif__flow" d="M-20 112C60 112 90 46 160 46S250 106 320 94S390 56 420 56"/>
-                                <path class="river-motif__flow river-motif__flow--slow" d="M-20 124C60 124 90 58 160 58S250 118 320 106S390 68 420 68"/>
-                                <circle class="river-motif__meetup" cx="160" cy="100" r="24"/>
-                                <circle class="river-motif__buddy" cx="150" cy="104" r="5" style="--dx: -38px; --dy: 14px"/>
-                                <circle class="river-motif__buddy" cx="168" cy="96" r="5" style="--dx: 34px; --dy: -10px"/>
-                                <circle class="river-motif__buddy" cx="164" cy="112" r="5" style="--dx: 22px; --dy: 18px"/>
-                            </svg>
-                        </div>
-                        <div class="project-card__body">
-                            <p class="project-card__type">Studienprojekt &middot; Konzept &amp; Prototyp</p>
-                            <h3 class="project-card__title">AareBuddies</h3>
-                            <p class="project-card__description">
-                                Konzept einer Webanwendung, die Menschen mit gemeinsamen
-                                Freizeitinteressen rund um die Aare in Bern zusammenbringt
-                                &ndash; etwa zum Schwimmen, Grillieren, Bootfahren oder für
-                                gesellige Treffen.
-                            </p>
-                            <ul class="project-card__tech">
-                                <li>Web-App-Konzept</li>
-                                <li>UX/UI</li>
-                                <li>Prototyping</li>
-                                <li>User Needs Analysis</li>
-                            </ul>
-                            <div class="project-card__actions">
-                                <button
-                                    type="button"
-                                    class="btn btn--primary project-card__button"
-                                    hidden
-                                    data-dialog-open="aarebuddies-dialog"
-                                    aria-haspopup="dialog"
-                                    aria-controls="aarebuddies-dialog"
-                                >
-                                    Projekt entdecken<span class="visually-hidden">: AareBuddies</span>
-                                </button>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="project-card">
-                        <!-- Abstraktes Motiv: Menschen, die über einen gemeinsamen Topf verbunden
-                             sind. Bei Hover/Fokus wandern Rezepte zum Topf, dann steigt Dampf auf. -->
-                        <div class="project-card__media" aria-hidden="true">
-                            <svg class="card-motif cooking-motif" viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice" focusable="false">
-                                <path class="cooking-motif__link" pathLength="1" d="M83 61L166 90"/>
-                                <path class="cooking-motif__link" pathLength="1" d="M106 110L170 107"/>
-                                <path class="cooking-motif__link" pathLength="1" d="M317 59L234 90"/>
-                                <path class="cooking-motif__link" pathLength="1" d="M298 109L230 106"/>
-                                <g class="cooking-motif__avatar">
-                                    <circle class="cooking-motif__person" cx="72" cy="56" r="13"/>
-                                    <circle class="cooking-motif__person-head" cx="72" cy="52.5" r="3.5"/>
-                                    <path class="cooking-motif__person-body" d="M66 63a6 6 0 0 1 12 0"/>
-                                </g>
-                                <g class="cooking-motif__avatar">
-                                    <circle class="cooking-motif__person" cx="94" cy="110" r="13"/>
-                                    <circle class="cooking-motif__person-head" cx="94" cy="106.5" r="3.5"/>
-                                    <path class="cooking-motif__person-body" d="M88 117a6 6 0 0 1 12 0"/>
-                                </g>
-                                <g class="cooking-motif__avatar">
-                                    <circle class="cooking-motif__person" cx="328" cy="54" r="13"/>
-                                    <circle class="cooking-motif__person-head" cx="328" cy="50.5" r="3.5"/>
-                                    <path class="cooking-motif__person-body" d="M322 61a6 6 0 0 1 12 0"/>
-                                </g>
-                                <g class="cooking-motif__avatar">
-                                    <circle class="cooking-motif__person" cx="310" cy="110" r="13"/>
-                                    <circle class="cooking-motif__person-head" cx="310" cy="106.5" r="3.5"/>
-                                    <path class="cooking-motif__person-body" d="M304 117a6 6 0 0 1 12 0"/>
-                                </g>
-                                <path class="cooking-motif__pot" d="M164 86H236M172 86V104Q172 122 190 122H210Q228 122 228 104V86M164 94H158M236 94H242"/>
-                                <path class="cooking-motif__steam" style="--i: 0" d="M190 74c-6-7 6-12 0-20"/>
-                                <path class="cooking-motif__steam" style="--i: 1" d="M200 74c-6-7 6-12 0-20"/>
-                                <path class="cooking-motif__steam" style="--i: 2" d="M210 74c-6-7 6-12 0-20"/>
-                            </svg>
-                        </div>
-                        <div class="project-card__body">
-                            <p class="project-card__type">Studienprojekt &middot; Figma-Prototyp</p>
-                            <h3 class="project-card__title">Social Cooking App</h3>
-                            <p class="project-card__description">
-                                Plattform, die Rezepte mit sozialer Interaktion verbindet: In
-                                einer an Social Media angelehnten Oberfläche teilen Nutzerinnen
-                                und Nutzer Rezepte, entdecken Inhalte und tauschen sich aus.
-                            </p>
-                            <ul class="project-card__tech">
-                                <li>Figma</li>
-                                <li>Interface Design</li>
-                                <li>Interaktives Prototyping</li>
-                                <li>User-Centred Design</li>
-                            </ul>
-                            <div class="project-card__actions">
-                                <button
-                                    type="button"
-                                    class="btn btn--primary project-card__button"
-                                    hidden
-                                    data-dialog-open="cooking-dialog"
-                                    aria-haspopup="dialog"
-                                    aria-controls="cooking-dialog"
-                                >
-                                    Projekt entdecken<span class="visually-hidden">: Social Cooking App</span>
-                                </button>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="project-card">
-                        <!-- Abstraktes Motiv: diese Website als Browserfenster (Navigation, Hero,
-                             2×2-Projektraster). Bei Hover/Fokus baut sie sich Element für Element auf. -->
-                        <div class="project-card__media" aria-hidden="true">
-                            <svg class="card-motif site-motif" viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice" focusable="false">
-                                <rect class="site-motif__frame" x="96" y="34" width="208" height="88" rx="8"/>
-                                <path class="site-motif__bar" d="M96 48H304"/>
-                                <circle class="site-motif__dot" cx="108" cy="41" r="2.5"/>
-                                <circle class="site-motif__dot" cx="117" cy="41" r="2.5"/>
-                                <circle class="site-motif__dot" cx="126" cy="41" r="2.5"/>
-                                <g class="site-motif__part" style="--i: 0">
-                                    <rect x="108" y="55" width="30" height="5" rx="2.5"/>
-                                    <rect class="site-motif__part--muted" x="222" y="55.5" width="10" height="4" rx="2"/>
-                                    <rect class="site-motif__part--muted" x="236" y="55.5" width="10" height="4" rx="2"/>
-                                    <rect class="site-motif__part--muted" x="250" y="55.5" width="10" height="4" rx="2"/>
-                                    <rect class="site-motif__part--muted" x="264" y="55.5" width="10" height="4" rx="2"/>
-                                    <rect class="site-motif__part--muted" x="278" y="55.5" width="10" height="4" rx="2"/>
-                                </g>
-                                <rect class="site-motif__part site-motif__part--muted" style="--i: 1" x="114" y="70" width="36" height="3" rx="1.5"/>
-                                <rect class="site-motif__part" style="--i: 2" x="114" y="77" width="90" height="8" rx="3"/>
-                                <g class="site-motif__part" style="--i: 3">
-                                    <rect class="site-motif__part--muted" x="114" y="90" width="112" height="3.5" rx="1.75"/>
-                                    <rect class="site-motif__part--muted" x="114" y="97" width="92" height="3.5" rx="1.75"/>
-                                </g>
-                                <rect class="site-motif__part" style="--i: 4" x="114" y="106" width="30" height="9" rx="2.5"/>
-                                <rect class="site-motif__part site-motif__part--card" style="--i: 5" x="242" y="70" width="22" height="20" rx="3"/>
-                                <rect class="site-motif__part site-motif__part--card" style="--i: 6" x="268" y="70" width="22" height="20" rx="3"/>
-                                <rect class="site-motif__part site-motif__part--card" style="--i: 7" x="242" y="94" width="22" height="20" rx="3"/>
-                                <rect class="site-motif__part site-motif__part--card" style="--i: 8" x="268" y="94" width="22" height="20" rx="3"/>
-                            </svg>
-                        </div>
-                        <div class="project-card__body">
-                            <p class="project-card__type">Studienprojekt &middot; Umgesetzte Website</p>
-                            <h3 class="project-card__title">Portfolio Website</h3>
-                            <p class="project-card__description">
-                                Persönliches Portfolio, entwickelt im Modul Web Engineering an
-                                der BFH. Schwerpunkte sind ein responsives Layout,
-                                Barrierefreiheit und interaktive Projektansichten.
-                            </p>
-                            <ul class="project-card__tech">
-                                <li>HTML</li>
-                                <li>CSS</li>
-                                <li>JavaScript</li>
-                                <li>Git &amp; GitHub</li>
-                                <li>Responsive Web Design</li>
-                            </ul>
-                            <div class="project-card__actions">
-                                <button
-                                    type="button"
-                                    class="btn btn--primary project-card__button"
-                                    hidden
-                                    data-dialog-open="portfolio-dialog"
-                                    aria-haspopup="dialog"
-                                    aria-controls="portfolio-dialog"
-                                >
-                                    Projekt entdecken<span class="visually-hidden">: Portfolio Website</span>
-                                </button>
-                                <a href="https://loris-12345.github.io/web-engineering-portfolio/" class="project-card__link">Website ansehen &rarr;</a>
-                            </div>
-                        </div>
-                    </article>
-                </div>
-
-                <!-- Projektfenster: native <dialog>-Elemente, geöffnet per showModal() in js/project-dialogs.js.
-                     Die Tabs folgen dem WAI-ARIA-Tabs-Pattern (role="tablist" / "tab" / "tabpanel").
-                     Der Banner [data-dialog-media] erhält beim Laden eine Kopie des Kartenmotivs. -->
-                <dialog id="safesteps-dialog" class="project-dialog" aria-labelledby="safesteps-dialog-title">
-                    <div class="project-dialog__media" data-dialog-media aria-hidden="true"></div>
-                    <button type="button" class="project-dialog__close" data-dialog-close aria-label="Projektfenster schliessen">
-                        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
-                            <path d="M6 6l12 12M18 6L6 18"/>
-                        </svg>
-                    </button>
-                    <div class="project-dialog__header">
-                        <p class="project-card__type">Teamprojekt &middot; Konzept &amp; Prototyp</p>
-                        <h3 class="project-dialog__title" id="safesteps-dialog-title">SafeSteps</h3>
-                    </div>
-
-                    <div class="project-dialog__tabs" role="tablist" aria-label="SafeSteps Projektdetails">
-                        <button type="button" role="tab" class="project-dialog__tab" id="safesteps-tab-overview" aria-selected="true" aria-controls="safesteps-panel-overview">Übersicht</button>
-                        <button type="button" role="tab" class="project-dialog__tab" id="safesteps-tab-role" aria-selected="false" aria-controls="safesteps-panel-role" tabindex="-1">Mein Beitrag</button>
-                        <button type="button" role="tab" class="project-dialog__tab" id="safesteps-tab-tech" aria-selected="false" aria-controls="safesteps-panel-tech" tabindex="-1">Technologien</button>
-                    </div>
-
-                    <div class="project-dialog__panels">
-                        <div class="project-dialog__panel" role="tabpanel" id="safesteps-panel-overview" aria-labelledby="safesteps-tab-overview" tabindex="0">
-                            <p>
-                                Webanwendung, die sichere Schulwege für Kinder in Bern
-                                vorschlägt. Der im Team umgesetzte Prototyp kombiniert
-                                Kartendaten mit Umwelt- und Verkehrsinformationen zu
-                                bewerteten Routen. Konzipiert wurden zudem eine
-                                Monitoring-Funktion für Eltern sowie Benachrichtigungen bei
-                                Ankunft in oder Verlassen von definierten Schulzonen.
-                            </p>
-                            <p class="project-dialog__highlight">
-                                Als eines der stärksten Studierendenprojekte für den finalen
-                                Pitch in der Aula der BFH ausgewählt und vor Vertretungen von
-                                Unternehmen und Organisationen präsentiert.
-                            </p>
-                            <a href="https://github.com/loris-12345/safe-steps" class="project-card__link" target="_blank" rel="noopener noreferrer">Code auf GitHub ansehen &rarr;</a>
-                        </div>
-
-                        <div class="project-dialog__panel" role="tabpanel" id="safesteps-panel-role" aria-labelledby="safesteps-tab-role" tabindex="0" hidden>
-                            <ul class="project-dialog__list">
-                                <li>Konzeption, Requirements Engineering und Definition der Funktionalitäten</li>
-                                <li>Mitarbeit an Lösungsarchitektur, technischer Abstimmung, Programmierung und Projektdokumentation</li>
-                                <li>Vorbereitung und Präsentation des finalen Pitches</li>
-                            </ul>
-                        </div>
-
-                        <div class="project-dialog__panel" role="tabpanel" id="safesteps-panel-tech" aria-labelledby="safesteps-tab-tech" tabindex="0" hidden>
-                            <p class="project-dialog__hint">Tech-Stack gemäss Projekt-Repository</p>
-                            <dl class="project-dialog__stack">
-                                <div>
-                                    <dt>Frontend</dt>
-                                    <dd>
-                                        <ul class="project-card__tech">
-                                            <li>React</li>
-                                            <li>Leaflet</li>
-                                            <li>Tailwind CSS</li>
-                                        </ul>
-                                    </dd>
-                                </div>
-                                <div>
-                                    <dt>Backend</dt>
-                                    <dd>
-                                        <ul class="project-card__tech">
-                                            <li>Python</li>
-                                            <li>FastAPI</li>
-                                            <li>MongoDB</li>
-                                        </ul>
-                                    </dd>
-                                </div>
-                                <div>
-                                    <dt>Daten &amp; Schnittstellen</dt>
-                                    <dd>
-                                        <ul class="project-card__tech">
-                                            <li>OpenStreetMap</li>
-                                            <li>OpenRouteService</li>
-                                            <li>OpenWeatherMap</li>
-                                            <li>Open Transport Data Swiss</li>
-                                        </ul>
-                                    </dd>
-                                </div>
-                                <div>
-                                    <dt>Infrastruktur</dt>
-                                    <dd>
-                                        <ul class="project-card__tech">
-                                            <li>Docker Compose</li>
-                                            <li>nginx</li>
-                                        </ul>
-                                    </dd>
-                                </div>
-                            </dl>
-                        </div>
-                    </div>
-                </dialog>
-
-                <dialog id="aarebuddies-dialog" class="project-dialog" aria-labelledby="aarebuddies-dialog-title">
-                    <div class="project-dialog__media" data-dialog-media aria-hidden="true"></div>
-                    <button type="button" class="project-dialog__close" data-dialog-close aria-label="Projektfenster schliessen">
-                        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
-                            <path d="M6 6l12 12M18 6L6 18"/>
-                        </svg>
-                    </button>
-                    <div class="project-dialog__header">
-                        <p class="project-card__type">Studienprojekt &middot; Konzept &amp; Prototyp</p>
-                        <h3 class="project-dialog__title" id="aarebuddies-dialog-title">AareBuddies</h3>
-                    </div>
-
-                    <div class="project-dialog__tabs" role="tablist" aria-label="AareBuddies Projektdetails">
-                        <button type="button" role="tab" class="project-dialog__tab" id="aarebuddies-tab-overview" aria-selected="true" aria-controls="aarebuddies-panel-overview">Übersicht</button>
-                        <button type="button" role="tab" class="project-dialog__tab" id="aarebuddies-tab-role" aria-selected="false" aria-controls="aarebuddies-panel-role" tabindex="-1">Mein Beitrag</button>
-                        <button type="button" role="tab" class="project-dialog__tab" id="aarebuddies-tab-focus" aria-selected="false" aria-controls="aarebuddies-panel-focus" tabindex="-1">Schwerpunkte</button>
-                    </div>
-
-                    <div class="project-dialog__panels">
-                        <div class="project-dialog__panel" role="tabpanel" id="aarebuddies-panel-overview" aria-labelledby="aarebuddies-tab-overview" tabindex="0">
-                            <p>
-                                Konzept einer Webanwendung, die Menschen mit gemeinsamen
-                                Freizeitinteressen rund um die Aare in Bern zusammenbringt
-                                &ndash; etwa zum Schwimmen, Grillieren, Bootfahren oder für
-                                gesellige Treffen.
-                            </p>
-                        </div>
-
-                        <div class="project-dialog__panel" role="tabpanel" id="aarebuddies-panel-role" aria-labelledby="aarebuddies-tab-role" tabindex="0" hidden>
-                            <ul class="project-dialog__list">
-                                <li>Mitentwicklung der Projektidee und Recherche zur Problemstellung</li>
-                                <li>Gemeinsame Erarbeitung des Projektkonzepts</li>
-                                <li>Mitgestaltung des Designs und der visuellen Darstellung</li>
-                            </ul>
-                        </div>
-
-                        <div class="project-dialog__panel" role="tabpanel" id="aarebuddies-panel-focus" aria-labelledby="aarebuddies-tab-focus" tabindex="0" hidden>
-                            <ul class="project-dialog__list">
-                                <li>Web-App-Konzept</li>
-                                <li>UX/UI</li>
-                                <li>Prototyping</li>
-                                <li>User Needs Analysis</li>
-                            </ul>
-                        </div>
-                    </div>
-                </dialog>
-
-                <dialog id="cooking-dialog" class="project-dialog" aria-labelledby="cooking-dialog-title">
-                    <div class="project-dialog__media" data-dialog-media aria-hidden="true"></div>
-                    <button type="button" class="project-dialog__close" data-dialog-close aria-label="Projektfenster schliessen">
-                        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
-                            <path d="M6 6l12 12M18 6L6 18"/>
-                        </svg>
-                    </button>
-                    <div class="project-dialog__header">
-                        <p class="project-card__type">Studienprojekt &middot; Figma-Prototyp</p>
-                        <h3 class="project-dialog__title" id="cooking-dialog-title">Social Cooking App</h3>
-                    </div>
-
-                    <div class="project-dialog__tabs" role="tablist" aria-label="Social Cooking App Projektdetails">
-                        <button type="button" role="tab" class="project-dialog__tab" id="cooking-tab-overview" aria-selected="true" aria-controls="cooking-panel-overview">Übersicht</button>
-                        <button type="button" role="tab" class="project-dialog__tab" id="cooking-tab-role" aria-selected="false" aria-controls="cooking-panel-role" tabindex="-1">Mein Beitrag</button>
-                        <button type="button" role="tab" class="project-dialog__tab" id="cooking-tab-design" aria-selected="false" aria-controls="cooking-panel-design" tabindex="-1">Design &amp; Prototyping</button>
-                    </div>
-
-                    <div class="project-dialog__panels">
-                        <div class="project-dialog__panel" role="tabpanel" id="cooking-panel-overview" aria-labelledby="cooking-tab-overview" tabindex="0">
-                            <p>
-                                Plattform, die Rezepte mit sozialer Interaktion verbindet: In
-                                einer an Social Media angelehnten Oberfläche teilen Nutzerinnen
-                                und Nutzer Rezepte, entdecken Inhalte und tauschen sich mit
-                                anderen Kochbegeisterten aus.
-                            </p>
-                        </div>
-
-                        <div class="project-dialog__panel" role="tabpanel" id="cooking-panel-role" aria-labelledby="cooking-tab-role" tabindex="0" hidden>
-                            <ul class="project-dialog__list">
-                                <li>Mitentwicklung der Projektidee und Recherche zur Problemstellung</li>
-                                <li>Gemeinsame Erarbeitung des Projektkonzepts</li>
-                                <li>Aktive Mitarbeit am Figma-Prototyp, inklusive Konzeption und Ausarbeitung der Funktionalitäten</li>
-                                <li>Mitgestaltung der Benutzeroberfläche und visuellen Darstellung</li>
-                            </ul>
-                        </div>
-
-                        <div class="project-dialog__panel" role="tabpanel" id="cooking-panel-design" aria-labelledby="cooking-tab-design" tabindex="0" hidden>
-                            <ul class="project-dialog__list">
-                                <li>Figma</li>
-                                <li>Interface Design</li>
-                                <li>Interaktives Prototyping</li>
-                                <li>User-Centred Design</li>
-                            </ul>
-                        </div>
-                    </div>
-                </dialog>
-
-                <dialog id="portfolio-dialog" class="project-dialog" aria-labelledby="portfolio-dialog-title">
-                    <div class="project-dialog__media" data-dialog-media aria-hidden="true"></div>
-                    <button type="button" class="project-dialog__close" data-dialog-close aria-label="Projektfenster schliessen">
-                        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
-                            <path d="M6 6l12 12M18 6L6 18"/>
-                        </svg>
-                    </button>
-                    <div class="project-dialog__header">
-                        <p class="project-card__type">Studienprojekt &middot; Umgesetzte Website</p>
-                        <h3 class="project-dialog__title" id="portfolio-dialog-title">Portfolio Website</h3>
-                    </div>
-
-                    <div class="project-dialog__tabs" role="tablist" aria-label="Portfolio Website Projektdetails">
-                        <button type="button" role="tab" class="project-dialog__tab" id="portfolio-tab-overview" aria-selected="true" aria-controls="portfolio-panel-overview">Übersicht</button>
-                        <button type="button" role="tab" class="project-dialog__tab" id="portfolio-tab-build" aria-selected="false" aria-controls="portfolio-panel-build" tabindex="-1">Umsetzung</button>
-                        <button type="button" role="tab" class="project-dialog__tab" id="portfolio-tab-tech" aria-selected="false" aria-controls="portfolio-panel-tech" tabindex="-1">Technologien</button>
-                    </div>
-
-                    <div class="project-dialog__panels">
-                        <div class="project-dialog__panel" role="tabpanel" id="portfolio-panel-overview" aria-labelledby="portfolio-tab-overview" tabindex="0">
-                            <p>
-                                Persönliches Portfolio, entwickelt im Modul Web Engineering an
-                                der BFH und über GitHub Pages veröffentlicht. Schwerpunkte sind
-                                ein responsives Layout, Barrierefreiheit und interaktive
-                                Projektansichten.
-                            </p>
-                            <a href="https://github.com/loris-12345/web-engineering-portfolio" class="project-card__link" target="_blank" rel="noopener noreferrer">Code auf GitHub ansehen &rarr;</a>
-                        </div>
-
-                        <div class="project-dialog__panel" role="tabpanel" id="portfolio-panel-build" aria-labelledby="portfolio-tab-build" tabindex="0" hidden>
-                            <p class="project-dialog__hint">Eigenständig konzipiertes, gestaltetes und entwickeltes Webportfolio.</p>
-                            <ul class="project-dialog__list">
-                                <li>Gestaltung von Benutzeroberfläche und visueller Identität sowie Konzeption von Navigation, Seitenstruktur und Projektpräsentation</li>
-                                <li>Planung der technischen Architektur und Umsetzung mit HTML, CSS und JavaScript, unterstützt durch KI-gestützte Entwicklungswerkzeuge</li>
-                                <li>Semantisches HTML mit Skip-Link und sichtbaren Fokuszuständen</li>
-                                <li>Responsives Layout mit CSS Grid, Flexbox und Custom Properties</li>
-                                <li>Navigation mit Hervorhebung des aktiven Abschnitts (Intersection Observer)</li>
-                                <li>Projektfenster mit nativem &lt;dialog&gt; und Tabs nach WAI-ARIA</li>
-                                <li>Animierte SVG-Grafiken mit CSS, die &laquo;Bewegung reduzieren&raquo; respektieren</li>
-                                <li>Versionierung mit Git und Veröffentlichung über GitHub Pages</li>
-                                <li>Live-Daten aus der GitHub REST API mit Caching und Fehlerbehandlung</li>
-                                <li>Qualitätssicherung und Weiterentwicklung mit automatisierten Browser- und Accessibility-Tests (Playwright, axe-core)</li>
-                            </ul>
-                        </div>
-
-                        <div class="project-dialog__panel" role="tabpanel" id="portfolio-panel-tech" aria-labelledby="portfolio-tab-tech" tabindex="0" hidden>
-                            <ul class="project-card__tech">
-                                <li>HTML</li>
-                                <li>CSS</li>
-                                <li>JavaScript</li>
-                                <li>SVG</li>
-                                <li>Git &amp; GitHub</li>
-                                <li>GitHub Pages</li>
-                                <li>GitHub REST API</li>
-                                <li>Playwright</li>
-                            </ul>
-                        </div>
-                    </div>
-                </dialog>
-            </div>
-        </section>
-
-        <section id="contact" class="section contact">
-            <div class="container">
-                <div class="section__header">
-                    <p class="section__eyebrow">Contact</p>
-                    <h2 class="section__title">Kontakt</h2>
-                    <p class="section__subtitle">
-                        Ich freue mich über Anfragen zu Projekten, Praktika oder
-                        einem fachlichen Austausch.
+                <div
+                    class="project-dialog__panel"
+                    role="tabpanel"
+                    id="aarebuddies-panel-role"
+                    aria-labelledby="aarebuddies-tab-role"
+                    tabindex="0"
+                    hidden
+                >
+                    <p>
+                        Ich habe die Projektidee mitentwickelt und zur Ausgangslage recherchiert. Mit dem Team
+                        habe ich das Konzept ausgearbeitet und die Oberfläche des Prototyps mitgestaltet.
                     </p>
                 </div>
-                <ul class="contact__list">
-                    <li>
-                        <a href="mailto:loris-yaw@hotmail.com" class="contact__link">
-                            E-Mail: loris-yaw@hotmail.com
-                        </a>
-                    </li>
-                    <li>
-                        <a href="https://github.com/loris-12345" class="contact__link" target="_blank" rel="noopener noreferrer">
-                            GitHub: github.com/loris-12345
-                        </a>
-                    </li>
-                </ul>
+
+                <div
+                    class="project-dialog__panel"
+                    role="tabpanel"
+                    id="aarebuddies-panel-focus"
+                    aria-labelledby="aarebuddies-tab-focus"
+                    tabindex="0"
+                    hidden
+                >
+                    <ul class="project-dialog__list">
+                        <li>Web-App-Konzept</li>
+                        <li>UX/UI</li>
+                        <li>Prototyping</li>
+                        <li>User Needs Analysis</li>
+                    </ul>
+                </div>
             </div>
-        </section>
-    </main>
+        </dialog>
 
-    <footer class="site-footer">
-        <div class="container site-footer__inner">
-            <p>&copy; 2026 Loris Yaw. Alle Rechte vorbehalten.</p>
-        </div>
-    </footer>
+        <dialog id="cooking-dialog" class="project-dialog" aria-labelledby="cooking-dialog-title">
+            <button
+                type="button"
+                class="project-dialog__close"
+                data-dialog-close
+                aria-label="Projektfenster schliessen"
+            >
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+                    <path d="M6 6l12 12M18 6L6 18" />
+                </svg>
+            </button>
+            <div class="project-dialog__header">
+                <p class="project-card__type">Studienprojekt &middot; Figma-Prototyp</p>
+                <h3 class="project-dialog__title" id="cooking-dialog-title">Social Cooking App</h3>
+            </div>
 
-    <!-- ES module entry point: deferred automatically, imports the feature modules in js/. -->
-    <script type="module" src="js/main.js?v=98806010"></script>
-</body>
+            <div class="project-dialog__tabs" role="tablist" aria-label="Social Cooking App Projektdetails">
+                <button
+                    type="button"
+                    role="tab"
+                    class="project-dialog__tab"
+                    id="cooking-tab-overview"
+                    aria-selected="true"
+                    aria-controls="cooking-panel-overview"
+                >
+                    Übersicht
+                </button>
+                <button
+                    type="button"
+                    role="tab"
+                    class="project-dialog__tab"
+                    id="cooking-tab-role"
+                    aria-selected="false"
+                    aria-controls="cooking-panel-role"
+                    tabindex="-1"
+                >
+                    Mein Beitrag
+                </button>
+                <button
+                    type="button"
+                    role="tab"
+                    class="project-dialog__tab"
+                    id="cooking-tab-design"
+                    aria-selected="false"
+                    aria-controls="cooking-panel-design"
+                    tabindex="-1"
+                >
+                    Design &amp; Prototyping
+                </button>
+            </div>
+
+            <div class="project-dialog__panels">
+                <div
+                    class="project-dialog__panel"
+                    role="tabpanel"
+                    id="cooking-panel-overview"
+                    aria-labelledby="cooking-tab-overview"
+                    tabindex="0"
+                >
+                    <p>
+                        Ein Rezept entdecken, nachkochen und bei der Person nachfragen, die es geteilt hat.
+                        Unser interaktiver Figma-Prototyp zeigt, wie diese Schritte in einer App zusammenpassen.
+                    </p>
+                </div>
+
+                <div
+                    class="project-dialog__panel"
+                    role="tabpanel"
+                    id="cooking-panel-role"
+                    aria-labelledby="cooking-tab-role"
+                    tabindex="0"
+                    hidden
+                >
+                    <p>
+                        Ich habe mit dem Team die Idee und die Funktionen ausgearbeitet. In Figma habe ich
+                        mitgestaltet, wie man Rezepte durchstöbert und sich darüber austauscht.
+                    </p>
+                </div>
+
+                <div
+                    class="project-dialog__panel"
+                    role="tabpanel"
+                    id="cooking-panel-design"
+                    aria-labelledby="cooking-tab-design"
+                    tabindex="0"
+                    hidden
+                >
+                    <ul class="project-dialog__list">
+                        <li>Figma</li>
+                        <li>Interface Design</li>
+                        <li>Interaktives Prototyping</li>
+                        <li>User-Centred Design</li>
+                    </ul>
+                </div>
+            </div>
+        </dialog>
+
+        <dialog id="portfolio-dialog" class="project-dialog" aria-labelledby="portfolio-dialog-title">
+            <button
+                type="button"
+                class="project-dialog__close"
+                data-dialog-close
+                aria-label="Projektfenster schliessen"
+            >
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+                    <path d="M6 6l12 12M18 6L6 18" />
+                </svg>
+            </button>
+            <div class="project-dialog__header">
+                <p class="project-card__type">Studienprojekt &middot; Umgesetzte Website</p>
+                <h3 class="project-dialog__title" id="portfolio-dialog-title">Portfolio Website</h3>
+            </div>
+
+            <div class="project-dialog__tabs" role="tablist" aria-label="Portfolio Website Projektdetails">
+                <button
+                    type="button"
+                    role="tab"
+                    class="project-dialog__tab"
+                    id="portfolio-tab-overview"
+                    aria-selected="true"
+                    aria-controls="portfolio-panel-overview"
+                >
+                    Übersicht
+                </button>
+                <button
+                    type="button"
+                    role="tab"
+                    class="project-dialog__tab"
+                    id="portfolio-tab-build"
+                    aria-selected="false"
+                    aria-controls="portfolio-panel-build"
+                    tabindex="-1"
+                >
+                    Umsetzung
+                </button>
+                <button
+                    type="button"
+                    role="tab"
+                    class="project-dialog__tab"
+                    id="portfolio-tab-tech"
+                    aria-selected="false"
+                    aria-controls="portfolio-panel-tech"
+                    tabindex="-1"
+                >
+                    Technologien
+                </button>
+            </div>
+
+            <div class="project-dialog__panels">
+                <div
+                    class="project-dialog__panel"
+                    role="tabpanel"
+                    id="portfolio-panel-overview"
+                    aria-labelledby="portfolio-tab-overview"
+                    tabindex="0"
+                >
+                    <p>
+                        Im Modul Web Engineering an der BFH habe ich mein Portfolio entwickelt und über GitHub
+                        Pages veröffentlicht. Die Seite verbindet berufliche Erfahrungen mit konkreten
+                        Beispielen aus dem Studium.
+                    </p>
+                    <a
+                        href="https://github.com/loris-12345/web-engineering-portfolio"
+                        class="source"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        >Code auf GitHub <svg class="icon" aria-hidden="true"><use href="#i-external" /></svg
+                    ></a>
+                </div>
+
+                <div
+                    class="project-dialog__panel"
+                    role="tabpanel"
+                    id="portfolio-panel-build"
+                    aria-labelledby="portfolio-tab-build"
+                    tabindex="0"
+                    hidden
+                >
+                    <p>
+                        Ich habe Struktur, Gestaltung und technische Umsetzung verantwortet und dabei auch
+                        KI-Werkzeuge genutzt.
+                    </p>
+                    <p>
+                        Die Seite lässt sich mit der Tastatur bedienen. In den Projektdetails lädt sie bei
+                        Bedarf Daten von GitHub. Mit Playwright und axe-core prüfe ich die Darstellung,
+                        Interaktionen und Barrierefreiheit.
+                    </p>
+                </div>
+
+                <div
+                    class="project-dialog__panel"
+                    role="tabpanel"
+                    id="portfolio-panel-tech"
+                    aria-labelledby="portfolio-tab-tech"
+                    tabindex="0"
+                    hidden
+                >
+                    <ul class="project-card__tech">
+                        <li>HTML</li>
+                        <li>CSS</li>
+                        <li>JavaScript</li>
+                        <li>SVG</li>
+                        <li>Git &amp; GitHub</li>
+                        <li>GitHub Pages</li>
+                        <li>GitHub REST API</li>
+                        <li>Playwright</li>
+                    </ul>
+                </div>
+            </div>
+        </dialog>
+        <script type="module" src="js/main.js?v=1939da9a"></script>
+    </body>
 </html>
