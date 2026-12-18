@@ -213,15 +213,18 @@ export const dialogLayout = (dialog) =>
         const tablist = rect(element.querySelector('[role="tablist"]'));
         const panel = element.querySelector('[role="tabpanel"]:not([hidden])');
         const container = panel.parentElement;
+        // Wider screens: each panel scrolls on its own. Phones: the panel
+        // container scrolls the selected panel (css/components.css).
+        const scroller = getComputedStyle(panel).overflowY === "visible" ? container : panel;
         const scrolls = (node) => node.scrollHeight > node.clientHeight + 1;
-        panel.scrollTop = panel.scrollHeight;
-        const [p, c, d, last] = [rect(panel), rect(container), rect(element), rect(panel.lastElementChild)];
+        scroller.scrollTop = scroller.scrollHeight;
+        const [p, s, c, d, last] = [rect(panel), rect(scroller), rect(container), rect(element), rect(panel.lastElementChild)];
         return {
             clippedTabs: [...element.querySelectorAll('[role="tab"]')].filter((tab) => rect(tab).top < tablist.top - 0.5 || rect(tab).bottom > tablist.bottom + 0.5).length,
-            outerScroll: scrolls(container) || scrolls(element),
-            visiblePanelHeight: Math.round(Math.min(p.bottom, c.bottom, d.bottom) - Math.max(p.top, c.top, d.top)),
-            lastVisible: last.bottom <= p.bottom + 0.5,
-            emptyBelow: scrolls(panel) ? p.bottom - last.bottom : 0,
+            outerScroll: (scroller === panel && scrolls(container)) || scrolls(element),
+            visiblePanelHeight: Math.round(Math.min(s.bottom, c.bottom, d.bottom) - Math.max(s.top, c.top, d.top)),
+            lastVisible: last.bottom <= s.bottom + 0.5,
+            emptyBelow: scrolls(scroller) ? s.bottom - last.bottom : 0,
             tooWide: [...panel.querySelectorAll("*")].filter((child) => rect(child).right > p.right + 0.5).length,
         };
     });

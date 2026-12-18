@@ -222,22 +222,31 @@ test.describe("on a touch screen", () => {
                     await expect(panel, label).toBeVisible();
                     await expect(dialog.getByRole("tabpanel"), label).toHaveCount(1);
 
-                    // The end of the panel can be scrolled into the visible dialog, and
-                    // what lies there belongs to this panel, not to a hidden one above it.
-                    const end = await panel.evaluate((element) => {
-                        element.scrollTop = element.scrollHeight;
-                        const last = element.lastElementChild.getBoundingClientRect();
-                        const sheet = element.closest("dialog").getBoundingClientRect();
-                        const hit = document.elementFromPoint(last.left + 4, Math.min(last.bottom, sheet.bottom) - 4);
-                        return { inside: last.bottom <= sheet.bottom + 1 && sheet.bottom <= innerHeight + 1, ownContent: element.contains(hit) };
+                    // The content is really on screen: its first element right after
+                    // the tap, its last one after scrolling to the end. What lies at
+                    // both points belongs to this panel and not to another one.
+                    const shown = await panel.evaluate((element) => {
+                        const scroller = getComputedStyle(element).overflowY === "visible" ? element.parentElement : element;
+                        const onScreen = (child) => {
+                            const box = child.getBoundingClientRect();
+                            const area = scroller.getBoundingClientRect();
+                            const sheet = element.closest("dialog").getBoundingClientRect();
+                            const bottom = Math.min(area.bottom, sheet.bottom, innerHeight);
+                            const y = Math.min(box.top + 8, box.bottom - 1);
+                            const hit = document.elementFromPoint(box.left + 4, y);
+                            return box.height > 0 && box.top >= area.top - 1 && box.bottom <= bottom + 1 && element.contains(hit);
+                        };
+                        scroller.scrollTop = 0;
+                        const first = onScreen(element.firstElementChild);
+                        scroller.scrollTop = scroller.scrollHeight;
+                        return { first, last: onScreen(element.lastElementChild) };
                     });
-                    expect(end, label).toEqual({ inside: true, ownContent: true });
+                    expect(shown, label).toEqual({ first: true, last: true });
 
-                    // Hidden panels above it take no taps or swipes (mobile Safari
-                    // can route them to invisible scroll areas).
+                    // On phones only the selected panel is part of the layout.
                     const hidden = await dialog.locator(".project-dialog__panel[hidden]").evaluateAll((panels) =>
-                        panels.map((element) => `${getComputedStyle(element).pointerEvents} ${getComputedStyle(element).overflowY}`));
-                    expect(hidden, label).toEqual(["none hidden", "none hidden"]);
+                        panels.map((element) => getComputedStyle(element).display));
+                    expect(hidden, label).toEqual(["none", "none"]);
                 }
                 await closeButton(dialog).tap();
                 await expect(dialog).toBeHidden();

@@ -254,6 +254,29 @@
         padding-inline: var(--space-4);
     }
 
+    /* Simple phone layout: the sheet has a fixed height, only the selected
+       panel is part of the layout, and a single container scrolls it. No
+       stacked panels, no nested scroll areas, no grid height calculation. */
+    .project-dialog {
+        height: 90vh;
+        height: 90dvh;
+    }
+
+    .project-dialog__panels {
+        display: block;
+        flex: 1 1 auto;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+
+    .project-dialog__panel {
+        overflow: visible;
+    }
+
+    .project-dialog__panel[hidden] {
+        display: none;
+    }
+
     /* Reserve each label's longest word before sharing the remaining space.
        If larger text needs more room, wrap whole tabs onto the next row. */
     .project-dialog__tabs {
