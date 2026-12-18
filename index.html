@@ -3,7 +3,7 @@
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="theme-color" content="#faf9f6" />
+        <meta name="theme-color" content="#fbfaf7" />
         <title>Loris Yaw | Portfolio</title>
         <meta
             name="description"
@@ -19,11 +19,13 @@
             property="og:description"
             content="Loris Yaw verbindet Erfahrung in Finance und Beschaffung bei Medtronic Schweiz mit Wirtschaftsinformatik an der BFH. Berufsziel Business Analyst."
         />
+        <script src="js/theme.js?v=3b8856c9"></script>
         <link rel="stylesheet" href="css/base.css?v=99eeaa29" />
         <link rel="stylesheet" href="css/layout.css?v=a80ca0be" />
         <link rel="stylesheet" href="css/components.css?v=5c9f3fc9" />
         <link rel="stylesheet" href="css/sections.css?v=3ee2028e" />
         <link rel="stylesheet" href="css/safesteps.css?v=c82f8385" />
+        <link rel="stylesheet" href="css/theme.css?v=ef62da79" />
     </head>
     <body id="anfang">
         <a class="skip" href="#main-content">Zum Hauptinhalt springen</a
@@ -115,6 +117,17 @@
                         ><svg class="icon" aria-hidden="true"><use href="#i-external" /></svg
                     ></a>
                 </div>
+                <button id="theme-toggle" type="button" hidden aria-label="Dunkelmodus aktivieren">
+                    <svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M20.5 14.1A9 9 0 0 1 9.9 3.5a8.9 8.9 0 1 0 10.6 10.6Z" />
+                    </svg>
+                    <svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4" />
+                        <path
+                            d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.5 1.5m11.2 11.2 1.5 1.5M4.9 19.1l1.5-1.5M17.6 6.4l1.5-1.5"
+                        />
+                    </svg>
+                </button>
             </nav>
         </header>
         <main id="main-content" class="wrap">

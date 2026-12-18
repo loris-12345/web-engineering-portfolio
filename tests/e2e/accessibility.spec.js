@@ -56,8 +56,8 @@ test.describe("axe-core", () => {
 
 test("Tab order follows the page and every focused control shows a visible focus ring", async ({ page, browserName }) => {
     const expected = isMobileLayout(page)
-        ? ["Zum Hauptinhalt springen", "Loris Yaw", "Navigation öffnen", "Kompetenzen ansehen"]
-        : ["Zum Hauptinhalt springen", "Loris Yaw", "Über mich", "Kompetenzen", "Projekte", "Ziele", "Kontakt", "GitHub", "Kompetenzen ansehen"];
+        ? ["Zum Hauptinhalt springen", "Loris Yaw", "Navigation öffnen", "Dunkelmodus aktivieren", "Kompetenzen ansehen"]
+        : ["Zum Hauptinhalt springen", "Loris Yaw", "Über mich", "Kompetenzen", "Projekte", "Ziele", "Kontakt", "GitHub", "Dunkelmodus aktivieren", "Kompetenzen ansehen"];
 
     for (const label of expected) {
         await page.keyboard.press(tabKey(browserName));
@@ -125,10 +125,49 @@ test.describe("without JavaScript", () => {
             await page.setViewportSize({ width: 375, height: 800 });
         }
         const nav = page.getByRole("navigation", { name: "Hauptnavigation" });
-        await expect(nav.getByRole("button")).toBeHidden();
+        await expect(nav.locator("button:visible")).toHaveCount(0);
         // toBeVisible, not toBeInViewport: the latter needs JavaScript in WebKit.
         for (const link of await nav.getByRole("link").all()) {
             await expect(link).toBeVisible();
         }
+    });
+});
+
+test.describe("theme preference", () => {
+    test.use({ colorScheme: "dark" });
+
+    test("adopts the OS preference and remembers an explicit choice", async ({ page }) => {
+        const root = page.locator("html");
+        await expect(root).toHaveAttribute("data-theme", "dark");
+        await page.emulateMedia({ colorScheme: "light" });
+        await expect(root).toHaveAttribute("data-theme", "light");
+        await page.getByRole("button", { name: "Dunkelmodus aktivieren" }).click();
+        await page.reload();
+        await expect(root).toHaveAttribute("data-theme", "dark");
+        await page.getByRole("button", { name: "Hellmodus aktivieren" }).click();
+        await page.emulateMedia({ colorScheme: "dark" });
+        await expect(root).toHaveAttribute("data-theme", "light");
+    });
+
+    test("still toggles when storage is blocked", async ({ page }) => {
+        await page.addInitScript(() => {
+            Object.defineProperty(window, "localStorage", {
+                get() { throw new DOMException("Storage unavailable", "SecurityError"); },
+            });
+        });
+        await page.reload();
+        await page.getByRole("button", { name: "Hellmodus aktivieren" }).click();
+        await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+    });
+
+    test("dark page, expanded skills, map and project dialog pass axe-core", async ({ page }) => {
+        test.slow();
+        await page.locator(".show-all").click();
+        await expectNoViolations(page);
+        await page.locator("#expand").click();
+        await expectNoViolations(page, "#bigmap");
+        await page.keyboard.press("Escape");
+        await openProject(page, "AareBuddies");
+        await expectNoViolations(page, "#aarebuddies-dialog");
     });
 });

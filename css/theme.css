@@ -1,0 +1,138 @@
+#theme-toggle {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    flex: none;
+    margin-left: clamp(14px, 2vw, 28px);
+    border: 1px solid var(--line);
+    border-radius: 50%;
+}
+#theme-toggle:hover {
+    color: var(--deep);
+    border-color: currentColor;
+}
+#theme-toggle .icon {
+    width: 21px;
+    height: 21px;
+}
+:root:not([data-theme="dark"]) .sun,
+[data-theme="dark"] .moon {
+    display: none;
+}
+@media (max-width: 910px) {
+    #theme-toggle {
+        margin-left: 12px;
+        width: 38px;
+        height: 38px;
+    }
+}
+@media (max-width: 767px) {
+    #theme-toggle {
+        margin-left: 8px;
+    }
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --paper: #191a19;
+    --ink: #f6f4ee;
+    --line: #42433f;
+    --muted: #bdbdb6;
+    --red: #ff6950;
+    --deep: #ff826d;
+    --panel: #282927;
+    --shadow-sm: 0 1px 4px #0006;
+    --shadow-md: 0 3px 12px #0008;
+}
+[data-theme="dark"] :focus-visible {
+    outline-color: #83d5fa;
+}
+[data-theme="dark"] .city {
+    mix-blend-mode: screen;
+    filter: invert(1) hue-rotate(180deg) contrast(1.06) brightness(0.92);
+}
+[data-theme="dark"]
+    :is(
+        .hero p,
+        .location,
+        .split dd,
+        summary small,
+        details p,
+        .description,
+        .option small,
+        .map-info p,
+        #elapsed,
+        footer
+    ) {
+    color: var(--muted);
+}
+[data-theme="dark"] :is(.primary, .primary:hover, .point.pin) {
+    color: var(--paper);
+}
+[data-theme="dark"] .project-dialog__close {
+    background: var(--panel);
+}
+[data-theme="dark"] .project-dialog::backdrop,
+[data-theme="dark"] #bigmap::backdrop {
+    background: #050504ba;
+}
+[data-theme="dark"] :is(.option, .close-dialog, .tool, .pair, .player, .map-info, .point:not(.pin)) {
+    background-color: var(--panel);
+    border-color: #54544f;
+}
+[data-theme="dark"] .option[aria-pressed="true"] {
+    background: #382520;
+    border-color: var(--red);
+}
+[data-theme="dark"] .option:hover {
+    border-color: var(--red);
+}
+[data-theme="dark"] .sample {
+    color: #b2b2a9;
+}
+[data-theme="dark"] :is(.tool:enabled, .close-dialog, .dismiss):hover {
+    background: #42433f;
+}
+[data-theme="dark"] .pair button:first-child:after {
+    background: var(--line);
+}
+
+/* Darken the local base map separately so labels, routes and controls stay legible. */
+[data-theme="dark"] .map {
+    background: #252725;
+    box-shadow: 0 0 0 1px var(--line);
+}
+[data-theme="dark"] .tiles {
+    filter: invert(1) hue-rotate(180deg) brightness(1.08) contrast(0.84) saturate(0.77);
+}
+[data-theme="dark"] .casing {
+    stroke: #181916;
+}
+[data-theme="dark"] .map-svg g:not(.active) .trace {
+    stroke: #dedfd6;
+}
+[data-theme="dark"] .labels span,
+[data-theme="dark"] .pin span {
+    color: var(--ink);
+    text-shadow:
+        0 1px 3px #000,
+        0 -1px 2px #000;
+}
+[data-theme="dark"] .labels .river {
+    color: #bdebf8;
+}
+[data-theme="dark"] .point {
+    outline-color: #fff;
+    box-shadow: 0 2px 5px #0007;
+}
+[data-theme="dark"] .point.pin {
+    border-color: var(--paper);
+}
+[data-theme="dark"] .warning {
+    color: #fcaf68;
+}
+[data-theme="dark"] .credits {
+    color: var(--ink);
+    background: #191a19db;
+}

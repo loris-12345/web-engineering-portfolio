@@ -16,6 +16,8 @@ projects on one responsive page.
 - Live repository insights from the GitHub REST API (languages, last update)
 - Expandable examples of professional and academic skills, with links
   to the corresponding project dialogs
+- Light and dark themes follow the OS until a manual choice is made.
+  When storage is available, `portfolio-theme` remembers that choice.
 - A local illustration of Bern and a clock in the Europe/Zurich time zone
 - The profile, skills, project summaries and goals work without JavaScript
 
@@ -31,7 +33,7 @@ development and testing only.
 index.html     page content and project dialogs
 assets/        locally hosted illustrations and fonts
 licences/      SIL Open Font License texts for DM Sans and Caveat
-css/           base (tokens), layout, components, sections
+css/           base (tokens), layout, components, sections, SafeSteps, theme
 js/            main.js starts one module per feature; github-api.js handles
                requests, validation and caching
 scripts/       cache-busting hash script
