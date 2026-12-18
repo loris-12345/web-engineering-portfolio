@@ -17,7 +17,7 @@ const VIEWPORTS = [
 ];
 
 // Controls that are not inline text links (WCAG 2.5.8 exempts those).
-const CONTROLS = "button, .navbar__link, .navbar__brand, summary, .mail, .source, .skill-jump";
+const CONTROLS = "button, .navbar__link, .navbar__brand, summary, .mail, .source, .skill-jump, .work-jump";
 
 const horizontalOverflow = (page) => page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
 
@@ -117,5 +117,42 @@ test("every CSS breakpoint: no overflow, navigation matches the layout, dialog t
         await expect(dialog.getByRole("tablist"), label).toBeInViewport({ ratio: 1 });
         await page.keyboard.press("Escape");
         await expect(dialog).toBeHidden();
+    }
+});
+
+test("responsive profile and SafeSteps keep links, columns and route labels clear", async ({ page }) => {
+    await page.goto("/");
+    await page.evaluate(() => document.fonts.ready);
+    const sizes = [...VIEWPORTS, { width: 541, height: 960 }, { width: 741, height: 890 }, { width: 910, height: 725 }];
+    for (const size of sizes) {
+        await page.setViewportSize(size);
+        const issues = await page.evaluate(async () => {
+            // Let ResizeObserver reposition the markers after the viewport changes.
+            await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+            const rect = (selector) => document.querySelector(selector).getBoundingClientRect();
+            const errors = [];
+            if (Math.abs(rect(".skill-jump").top - rect(".work-jump").top) > 1) errors.push("hero links wrap");
+            const [first, second] = [...document.querySelectorAll(".skill-list")].map((el) => el.getBoundingClientRect());
+            if (second.left > first.right && Math.abs(first.top - second.top) > 1) errors.push("skill columns misaligned");
+
+            for (const choice of document.querySelectorAll(".option[data-choice]")) {
+                choice.click();
+                const controls = [...document.querySelectorAll(".point, .pin span, .labels span, .tool, .player, .credits")]
+                    .filter((el) => el.checkVisibility())
+                    .map((el) => el.getBoundingClientRect());
+                for (const [i, a] of controls.entries()) {
+                    const covered = controls.slice(i + 1).some((b) =>
+                        Math.min(a.right, b.right) - Math.max(a.left, b.left) > 0.5 &&
+                        Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 0.5
+                    );
+                    if (covered) errors.push("map overlap on route " + choice.dataset.choice);
+                }
+            }
+            document.querySelector(".point").click();
+            if (rect(".map-info").top < rect("#karte").bottom) errors.push("details cover the map");
+            document.querySelector(".map-info .dismiss").click();
+            return errors;
+        });
+        expect(issues, `${size.width}x${size.height}`).toEqual([]);
     }
 });

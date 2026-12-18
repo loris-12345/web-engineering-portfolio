@@ -3,7 +3,7 @@
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="theme-color" content="#fbfaf7" />
+        <meta name="theme-color" content="#fdfcf9" />
         <title>Loris Yaw | Portfolio</title>
         <meta
             name="description"
@@ -19,13 +19,14 @@
             property="og:description"
             content="Loris Yaw verbindet Erfahrung in Finance und Beschaffung bei Medtronic Schweiz mit Wirtschaftsinformatik an der BFH. Berufsziel Business Analyst."
         />
-        <script src="js/theme.js?v=3b8856c9"></script>
-        <link rel="stylesheet" href="css/base.css?v=99eeaa29" />
-        <link rel="stylesheet" href="css/layout.css?v=a80ca0be" />
+        <script src="js/theme.js?v=29ae2ac5"></script>
+        <link rel="stylesheet" href="css/base.css?v=243c2830" />
+        <link rel="stylesheet" href="css/layout.css?v=63a4e9b5" />
         <link rel="stylesheet" href="css/components.css?v=66cf67e0" />
-        <link rel="stylesheet" href="css/sections.css?v=8433db63" />
-        <link rel="stylesheet" href="css/safesteps.css?v=c82f8385" />
-        <link rel="stylesheet" href="css/theme.css?v=ef62da79" />
+        <link rel="stylesheet" href="css/profile.css?v=120bfcb1" />
+        <link rel="stylesheet" href="css/sections.css?v=390f9633" />
+        <link rel="stylesheet" href="css/safesteps.css?v=35018ac6" />
+        <link rel="stylesheet" href="css/theme.css?v=185a48ec" />
     </head>
     <body id="anfang">
         <a class="skip" href="#main-content">Zum Hauptinhalt springen</a
@@ -87,7 +88,14 @@
         </svg>
         <header class="site-header">
             <nav class="wrap" aria-label="Hauptnavigation">
-                <a class="logo navbar__brand" href="#home" aria-label="Loris Yaw">Loris Yaw<span>.</span></a>
+                <a class="logo navbar__brand" href="#home" aria-label="Loris Yaw"
+                    ><svg class="wordmark" viewBox="0 0 40 32" aria-hidden="true">
+                        <path
+                            fill="currentColor"
+                            d="M6 3h7L8 23h12l-1.7 6H0zM15 3h7l2.5 8.7L32 3h8L26 19.2 23.5 29H17l2.8-11z"
+                        /></svg
+                    >Loris Yaw</a
+                >
                 <button
                     class="menu-toggle"
                     type="button"
@@ -98,7 +106,8 @@
                     hidden
                 >
                     <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
-                        <path d="M3 6h18M3 12h18M3 18h18" />
+                        <path class="menu-open" d="M3 6h18M3 12h18M3 18h18" />
+                        <path class="menu-close" d="M5 5 19 19M19 5 5 19" />
                     </svg>
                 </button>
                 <div class="navbar__menu nav-links" id="navMenu">
@@ -134,140 +143,203 @@
             <section id="home" class="hero" aria-labelledby="profil">
                 <div>
                     <div class="role">Loris Yaw <span>·</span> Business Information Technology</div>
-                    <h1 id="profil" lang="en">
-                        Business. Technology.<br />Digital
-                        <span class="name"
-                            >Innovation<svg viewBox="0 0 180 16" preserveAspectRatio="none" aria-hidden="true">
-                                <path d="M2 12C38 3 119 -1 174 7Q182 10 175 11C132 6 49 8 7 15Q1 16 2 12Z" />
-                                <path d="M16 12Q85 5 162 9Q112 6 37 9Z" /></svg></span
-                        ><span class="period">.</span>
-                    </h1>
-                    <p>
-                        Seit rund drei Jahren arbeite ich bei <strong>Medtronic Schweiz</strong> in Finance und
-                        Beschaffung. Parallel studiere ich Wirtschaftsinformatik an der BFH. Als
-                        <strong>Business Analyst</strong> möchte ich künftig Geschäftsprozesse gemeinsam mit
-                        Fachbereichen und IT gestalten.
-                    </p>
+                    <h1 id="profil" lang="en">Business. Technology.<br /><span>Digital Innovation.</span></h1>
+                    <div class="hero-copy">
+                        <p>
+                            Angehender <strong>Wirtschaftsinformatiker</strong> mit praktischer Erfahrung in
+                            Finance, Business Operations und internationalen Unternehmensprozessen. An der
+                            Schnittstelle zwischen Business und IT interessieren mich datengetriebene
+                            Entscheidungen, digitale Lösungen, Software und künstliche Intelligenz.
+                        </p>
+                        <p>
+                            Als <strong>Business Analyst</strong> möchte ich künftig Geschäftsprozesse gemeinsam
+                            mit Fachbereichen und IT gestalten.
+                        </p>
+                    </div>
                     <div class="hero-bottom">
                         <a href="#skills" class="skill-jump"
                             >Kompetenzen ansehen <svg class="icon" aria-hidden="true"><use href="#i-up" /></svg
                         ></a>
-                        <div class="location">
-                            <svg class="icon" aria-hidden="true"><use href="#i-location" /></svg> Bern, Schweiz
-                            <time id="zeit" aria-label="Ortszeit in Bern"></time>
-                        </div>
+                        <a class="work-jump" href="#projects">
+                            <span>Projekte<span class="wide-label"> ansehen</span></span>
+                            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                                <path d="M5 5l14 14V6M19 19H6" /></svg
+                        ></a>
                     </div>
                 </div>
-                <img
-                    class="city"
-                    src="assets/bern-stadt.webp"
-                    alt="Federzeichnung der Berner Altstadt mit Münster und Aare"
-                    width="1921"
-                    height="819"
-                />
+                <figure class="skyline">
+                    <div class="cityscape">
+                        <svg class="sky" aria-hidden="true" viewBox="0 0 1921 819" fill="none">
+                            <defs>
+                                <linearGradient id="horizon" x2="0" y2="1">
+                                    <stop stop-color="var(--sun-high)" />
+                                    <stop offset="1" stop-color="var(--sun-low)" />
+                                </linearGradient>
+                            </defs>
+                            <g stroke="currentColor" stroke-width="2.5">
+                                <path
+                                    opacity=".45"
+                                    d="M592 359a442 442 0 1 1 875 -47"
+                                    stroke-dasharray="3 17"
+                                />
+                                <path opacity=".3" d="M666 324a373 373 0 1 1 740 -27" />
+                                <path d="M489 55h40m-20-20v40M1580 215h40m-20-20v40M1648 615h40m-20-20v40" />
+                            </g>
+                            <!-- The disc follows the mountain ridge and the silhouette of Bern Minster. -->
+                            <path
+                                fill="url(#horizon)"
+                                d="M746 354 A300 300 0 1 1 1332 324 L1300 326 1298 281 1292 260 1292 240 1286 252 1282 229 1281 167 1273 162 1261 94 1253 36 1244 98 1234 166 1227 168 1227 223 1217 243 1211 269 1203 334 1176 329 1159 323 1140 326 1100 313 1080 326 1074 325 1044 337 1025 333 1011 335 991 328 977 331 968 324 950 324 925 311 912 316 903 313 889 321 880 325 865 322 852 331 835 336 820 334 812 328 794 337 780 346Z"
+                            />
+                            <g class="stars" stroke="currentColor" stroke-width="4" stroke-linecap="round">
+                                <path d="M395 165h25m-12-12v24m1140-174h20m-10-10v20M676-42h20m-10-10v20" />
+                            </g>
+                        </svg>
+                        <img
+                            class="city"
+                            src="assets/bern-stadt.webp"
+                            alt="Federzeichnung der Berner Altstadt mit Münster und Aare"
+                            width="1921"
+                            height="819"
+                        />
+                    </div>
+                    <figcaption class="location">
+                        <svg class="icon" aria-hidden="true"><use href="#i-location" /></svg>
+                        Bern, Schweiz <time id="zeit" aria-label="Ortszeit in Bern"></time>
+                    </figcaption>
+                </figure>
             </section>
 
-            <section id="about" class="split about" aria-labelledby="about-title">
-                <h2 id="about-title">Über mich</h2>
-                <div>
-                    <p>
-                        Bei Medtronic arbeite ich täglich mit Bestellungen, Rechnungen und Lieferantendaten.
-                        Wenn Bestellung und Rechnung voneinander abweichen, kläre ich die Ursache mit den
-                        beteiligten Teams. Mich interessiert, wie ein System solche Unterschiede schon bei der
-                        Erfassung erkennen könnte. Solche Fragen haben mein Interesse an Business Analysis
-                        geweckt.
-                    </p>
-                    <h3>Beruflicher Werdegang</h3>
-                    <dl>
-                        <div>
-                            <dt>Medtronic Schweiz<small>Administrative &amp; Finance Support</small></dt>
-                            <dd>
-                                Seit rund drei Jahren unterstütze ich mehrere Geschäftsbereiche eines
-                                internationalen MedTech-Unternehmens bei der Budgetplanung, der Beschaffung und
-                                der Rechnungsverarbeitung.
-                                <details class="work-details">
-                                    <summary>Meine Aufgaben bei Medtronic</summary>
-                                    <div class="work-list">
-                                        <div>
-                                            <h4>Finance &amp; Budget Management</h4>
-                                            <p>
-                                                Ich plane und kontrolliere Budgets, erstelle P&amp;L-Übersichten
-                                                und bereite Finanzdaten für das Reporting auf.
-                                            </p>
+            <section id="about" class="about" aria-labelledby="about-title">
+                <div class="profile-lead">
+                    <h2 id="about-title">Über mich</h2>
+                    <div>
+                        <p>
+                            Mich interessiert die Schnittstelle zwischen Business und IT – insbesondere, wie
+                            sich Geschäftsanforderungen mit digitalen Lösungen verbinden und
+                            Unternehmensprozesse gezielt weiterentwickeln lassen.
+                        </p>
+                        <p>
+                            Mit mehrjähriger kaufmännischer Berufserfahrung unterstütze ich bei
+                            <strong>Medtronic Schweiz</strong> verschiedene Business Units in finanziellen,
+                            administrativen und operativen Prozessen – in enger Zusammenarbeit mit Stakeholdern,
+                            Führungskräften und Teams im internationalen Healthcare- und MedTech-Umfeld.
+                        </p>
+                        <p>
+                            Parallel dazu studiere ich Wirtschaftsinformatik mit Schwerpunkt
+                            <strong>Digital Business &amp; AI</strong> an der Berner Fachhochschule (BFH). Die
+                            Verbindung von Berufspraxis und Studium sehe ich als Stärke.
+                        </p>
+                    </div>
+                </div>
+                <div class="timeline-pair">
+                    <div>
+                        <h3>
+                            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                                <rect x="2" y="7" width="20" height="14" rx="2.5" />
+                                <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M2 12q10 5 20 0M12 13v3" /></svg
+                            >Beruflicher Werdegang
+                        </h3>
+                        <dl>
+                            <div>
+                                <dt>Medtronic Schweiz<small>Administrative &amp; Finance Support</small></dt>
+                                <dd>
+                                    Seit rund drei Jahren unterstütze ich mehrere Geschäftsbereiche eines
+                                    internationalen MedTech-Unternehmens bei der Budgetplanung, der Beschaffung
+                                    und der Rechnungsverarbeitung.
+                                    <details class="work-details">
+                                        <summary>Meine Aufgaben bei Medtronic</summary>
+                                        <div class="work-list">
+                                            <div>
+                                                <h4>Finance &amp; Budget Management</h4>
+                                                <p>
+                                                    Ich plane und kontrolliere Budgets, erstelle
+                                                    P&amp;L-Übersichten und bereite Finanzdaten für das
+                                                    Reporting auf.
+                                                </p>
+                                            </div>
+                                            <div>
+                                                <h4>Vendor Management &amp; Enterprise Systems</h4>
+                                                <p>
+                                                    Ich arbeite mit Lieferantendaten, bearbeite Bestellungen und
+                                                    prüfe Rechnungen. Dafür nutze ich SAP, SAP Ariba, ReadSoft
+                                                    und Candex.
+                                                </p>
+                                            </div>
+                                            <div>
+                                                <h4>Operational Unit Support</h4>
+                                                <p>
+                                                    Ich kläre Zuständigkeiten, koordiniere operative Abläufe und
+                                                    stimme mich mit Fachbereichen und Führungskräften in
+                                                    internationalen Teams ab.
+                                                </p>
+                                            </div>
+                                            <div>
+                                                <h4>Events, Schulungen &amp; Organisation</h4>
+                                                <p>
+                                                    Ich organisiere Veranstaltungen, erstelle
+                                                    Schulungsunterlagen und vermittle Mitarbeitenden den Umgang
+                                                    mit internen Prozessen.
+                                                </p>
+                                            </div>
+                                            <div>
+                                                <h4>Einblicke ins Global Master Data Management</h4>
+                                                <p>
+                                                    Im fachlichen Austausch habe ich erste Einblicke in die
+                                                    Arbeit von Business Analysts im globalen
+                                                    Stammdatenmanagement gewonnen.
+                                                </p>
+                                            </div>
                                         </div>
-                                        <div>
-                                            <h4>Vendor Management &amp; Enterprise Systems</h4>
-                                            <p>
-                                                Ich arbeite mit Lieferantendaten, bearbeite Bestellungen und
-                                                prüfe Rechnungen. Dafür nutze ich SAP, SAP Ariba, ReadSoft und
-                                                Candex.
-                                            </p>
-                                        </div>
-                                        <div>
-                                            <h4>Operational Unit Support</h4>
-                                            <p>
-                                                Ich kläre Zuständigkeiten, koordiniere operative Abläufe und
-                                                stimme mich mit Fachbereichen und Führungskräften in
-                                                internationalen Teams ab.
-                                            </p>
-                                        </div>
-                                        <div>
-                                            <h4>Events, Schulungen &amp; Organisation</h4>
-                                            <p>
-                                                Ich organisiere Veranstaltungen, erstelle Schulungsunterlagen
-                                                und vermittle Mitarbeitenden den Umgang mit internen Prozessen.
-                                            </p>
-                                        </div>
-                                        <div>
-                                            <h4>Einblicke ins Global Master Data Management</h4>
-                                            <p>
-                                                Im fachlichen Austausch habe ich erste Einblicke in die Arbeit
-                                                von Business Analysts im globalen Stammdatenmanagement gewonnen.
-                                            </p>
-                                        </div>
-                                    </div>
-                                </details>
-                            </dd>
-                        </div>
-                        <div>
-                            <dt>Unilabs<small>Sachbearbeiter Pathologie</small></dt>
-                            <dd>
-                                Ich transkribierte medizinische Diktate, bereitete pathologische Befundberichte
-                                auf und koordinierte die Weiterleitung medizinischer Unterlagen an Spitäler und
-                                andere Einrichtungen.
-                            </dd>
-                        </div>
-                        <div>
-                            <dt>Kaufmännische Praxis</dt>
-                            <dd>
-                                Nach meiner Lehre arbeitete ich in weiteren kaufmännischen Funktionen, bevor ich
-                                ins Gesundheitswesen wechselte.
-                            </dd>
-                        </div>
-                    </dl>
-                    <h3 id="education">Ausbildung</h3>
-                    <ol class="education-list" aria-labelledby="education">
-                        <li>
-                            <span class="study-stage"
-                                >5. Semester <span aria-hidden="true">·</span> Abschluss geplant für 2028</span
-                            >
-                            <h4>Bachelor of Science (BSc) in Wirtschaftsinformatik</h4>
-                            <span class="school-name">Berner Fachhochschule (BFH)</span>
-                            <p>
-                                Ich studiere berufsbegleitend mit dem Schwerpunkt
-                                <strong>Digital Business &amp; AI</strong>. In Studienprojekten modelliere ich
-                                Geschäftsprozesse, übersetze Anforderungen in Prototypen und entwickle
-                                KI-gestützte Anwendungen.
-                            </p>
-                        </li>
-                        <li>
-                            <h4>Kaufmännische Grundausbildung EFZ</h4>
-                            <p>
-                                Meine Ausbildung zum Kaufmann EFZ legte den Grundstein für meine Arbeit in der
-                                Administration, im Finanzwesen und in der Beschaffung.
-                            </p>
-                        </li>
-                    </ol>
+                                    </details>
+                                </dd>
+                            </div>
+                            <div>
+                                <dt>Unilabs<small>Sachbearbeiter Pathologie</small></dt>
+                                <dd>
+                                    Ich transkribierte medizinische Diktate, bereitete pathologische
+                                    Befundberichte auf und koordinierte die Weiterleitung medizinischer
+                                    Unterlagen an Spitäler und andere Einrichtungen.
+                                </dd>
+                            </div>
+                            <div>
+                                <dt>Kaufmännische Praxis</dt>
+                                <dd>
+                                    Nach meiner Lehre arbeitete ich in weiteren kaufmännischen Funktionen, bevor
+                                    ich ins Gesundheitswesen wechselte.
+                                </dd>
+                            </div>
+                        </dl>
+                    </div>
+                    <div>
+                        <h3 id="education">
+                            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                                <path d="m1 9 11-5 11 5-11 5-11-5ZM5 11v6q7 6 14 0v-6M22 10v7" /></svg
+                            >Ausbildung
+                        </h3>
+                        <ol class="education-list" aria-labelledby="education">
+                            <li>
+                                <span class="study-stage"
+                                    >5. Semester <span aria-hidden="true">·</span> Abschluss geplant für
+                                    2028</span
+                                >
+                                <h4>Bachelor of Science (BSc) in Wirtschaftsinformatik</h4>
+                                <span class="school-name">Berner Fachhochschule (BFH)</span>
+                                <p>
+                                    Ich studiere berufsbegleitend mit dem Schwerpunkt
+                                    <strong>Digital Business &amp; AI</strong>. In Studienprojekten modelliere
+                                    ich Geschäftsprozesse, übersetze Anforderungen in Prototypen und entwickle
+                                    KI-gestützte Anwendungen.
+                                </p>
+                            </li>
+                            <li>
+                                <h4>Kaufmännische Grundausbildung EFZ</h4>
+                                <p>
+                                    Meine Ausbildung zum Kaufmann EFZ legte den Grundstein für meine Arbeit in
+                                    der Administration, im Finanzwesen und in der Beschaffung.
+                                </p>
+                            </li>
+                        </ol>
+                    </div>
                 </div>
             </section>
             <section id="skills" aria-labelledby="skills-title">
@@ -284,145 +356,153 @@
                         <p class="group-intro">
                             Diese Kompetenzen setze ich bei Medtronic im Arbeitsalltag ein.
                         </p>
-                        <details>
-                            <summary>
-                                <span
-                                    >Finance Operations<small
-                                        >Budgetplanung · P&amp;L · Financial Reporting</small
-                                    ></span
-                                >
-                            </summary>
-                            <div class="skill-content">
-                                <p>
-                                    Ich bereite Finanzdaten in Excel für verschiedene Geschäftsbereiche auf.
-                                    Dazu gehören Budgetkontrollen und Gewinn- und Verlustübersichten.
-                                </p>
-                                <ul class="skill-terms" aria-label="Finance Operations">
-                                    <li>Finance &amp; Budget Management</li>
-                                    <li>Budgetplanung und -kontrolle</li>
-                                    <li>P&amp;L</li>
-                                    <li>Financial Reporting</li>
-                                    <li>Excel</li>
-                                </ul>
-                            </div>
-                        </details>
-                        <details>
-                            <summary>
-                                <span
-                                    >Procurement &amp; Purchase Orders<small
-                                        >Bestellwesen · SAP · SAP Ariba</small
-                                    ></span
-                                >
-                            </summary>
-                            <div class="skill-content">
-                                <p>
-                                    Von der Bestellanforderung bis zur Purchase Order kläre ich mit den
-                                    Fachbereichen, welche Angaben für die Bestellung noch fehlen.
-                                </p>
-                                <ul class="skill-terms" aria-label="Procurement &amp; Purchase Orders">
-                                    <li>Procurement</li>
-                                    <li>Purchase Order Management</li>
-                                    <li>SAP</li>
-                                    <li>SAP Ariba</li>
-                                    <li>Beschaffungsprozesse</li>
-                                </ul>
-                            </div>
-                        </details>
-                        <details>
-                            <summary>
-                                <span
-                                    >Digitale Rechnungsverarbeitung<small
-                                        >Rechnungsprüfung · ReadSoft · SAP</small
-                                    ></span
-                                >
-                            </summary>
-                            <div class="skill-content">
-                                <p>
-                                    Ich prüfe, ob Bestellungen und Rechnungen übereinstimmen, und kläre
-                                    Abweichungen mit den zuständigen Teams.
-                                </p>
-                                <ul class="skill-terms" aria-label="Digitale Rechnungsverarbeitung">
-                                    <li>Digitale Rechnungsverarbeitung</li>
-                                    <li>Rechnungsprüfung</li>
-                                    <li>Enterprise Financial Workflows</li>
-                                    <li>ReadSoft</li>
-                                    <li>SAP</li>
-                                </ul>
-                            </div>
-                        </details>
-                        <details>
-                            <summary>
-                                <span
-                                    >Vendor Management &amp; Enterprise Systems<small
-                                        >Lieferanten · Stammdaten · ERP-Systeme</small
-                                    ></span
-                                >
-                            </summary>
-                            <div class="skill-content">
-                                <p>
-                                    Ich arbeite im Einkauf mit Lieferantenstammdaten. Das globale
-                                    Stammdatenmanagement kenne ich aus einem ersten fachlichen Austausch.
-                                </p>
-                                <ul class="skill-terms" aria-label="Vendor Management &amp; Enterprise Systems">
-                                    <li>Vendor Management</li>
-                                    <li>Master Data Management (Stammdatenverwaltung)</li>
-                                    <li>ERP-Systeme</li>
-                                    <li>SAP</li>
-                                    <li>SAP Ariba</li>
-                                    <li>Salesforce</li>
-                                    <li>ReadSoft</li>
-                                    <li>Candex</li>
-                                    <li>Glean (KI-gestütztes Wissensmanagement)</li>
-                                </ul>
-                            </div>
-                        </details>
-                        <details>
-                            <summary>
-                                <span
-                                    >Prozesskoordination &amp; Kommunikation<small
-                                        >Stakeholder Management · Internationale Teams</small
-                                    ></span
-                                >
-                            </summary>
-                            <div class="skill-content">
-                                <p>
-                                    Ich koordiniere Aufgaben zwischen Geschäftsbereichen und kläre mit den
-                                    Beteiligten, wer die nächsten Schritte übernimmt.
-                                </p>
-                                <ul class="skill-terms" aria-label="Prozesskoordination &amp; Kommunikation">
-                                    <li>Stakeholder Management</li>
-                                    <li>Stakeholderkommunikation</li>
-                                    <li>Cross-functional Collaboration</li>
-                                    <li>Business Operations</li>
-                                    <li>Geschäftsprozesskoordination</li>
-                                </ul>
-                            </div>
-                        </details>
-                        <details>
-                            <summary>
-                                <span
-                                    >Schulungen &amp; Organisation<small
-                                        >Wissenstransfer · Eventplanung · Microsoft 365</small
-                                    ></span
-                                >
-                            </summary>
-                            <div class="skill-content">
-                                <p>
-                                    Für Schulungen und Veranstaltungen erstelle ich Unterlagen und organisiere
-                                    die Zusammenarbeit über Teams und SharePoint.
-                                </p>
-                                <ul class="skill-terms" aria-label="Schulungen &amp; Organisation">
-                                    <li>Eventmanagement</li>
-                                    <li>Interne Schulungen</li>
-                                    <li>Wissensvermittlung</li>
-                                    <li>Microsoft 365</li>
-                                    <li>PowerPoint</li>
-                                    <li>Teams</li>
-                                    <li>SharePoint</li>
-                                    <li>Microsoft Copilot</li>
-                                </ul>
-                            </div>
-                        </details>
+                        <div class="skill-list">
+                            <details>
+                                <summary>
+                                    <span
+                                        >Finance Operations<small
+                                            >Budgetplanung · P&amp;L · Financial Reporting</small
+                                        ></span
+                                    >
+                                </summary>
+                                <div class="skill-content">
+                                    <p>
+                                        Ich bereite Finanzdaten in Excel für verschiedene Geschäftsbereiche auf.
+                                        Dazu gehören Budgetkontrollen und Gewinn- und Verlustübersichten.
+                                    </p>
+                                    <ul class="skill-terms" aria-label="Finance Operations">
+                                        <li>Finance &amp; Budget Management</li>
+                                        <li>Budgetplanung und -kontrolle</li>
+                                        <li>P&amp;L</li>
+                                        <li>Financial Reporting</li>
+                                        <li>Excel</li>
+                                    </ul>
+                                </div>
+                            </details>
+                            <details>
+                                <summary>
+                                    <span
+                                        >Procurement &amp; Purchase Orders<small
+                                            >Bestellwesen · SAP · SAP Ariba</small
+                                        ></span
+                                    >
+                                </summary>
+                                <div class="skill-content">
+                                    <p>
+                                        Von der Bestellanforderung bis zur Purchase Order kläre ich mit den
+                                        Fachbereichen, welche Angaben für die Bestellung noch fehlen.
+                                    </p>
+                                    <ul class="skill-terms" aria-label="Procurement &amp; Purchase Orders">
+                                        <li>Procurement</li>
+                                        <li>Purchase Order Management</li>
+                                        <li>SAP</li>
+                                        <li>SAP Ariba</li>
+                                        <li>Beschaffungsprozesse</li>
+                                    </ul>
+                                </div>
+                            </details>
+                            <details>
+                                <summary>
+                                    <span
+                                        >Digitale Rechnungsverarbeitung<small
+                                            >Rechnungsprüfung · ReadSoft · SAP</small
+                                        ></span
+                                    >
+                                </summary>
+                                <div class="skill-content">
+                                    <p>
+                                        Ich prüfe, ob Bestellungen und Rechnungen übereinstimmen, und kläre
+                                        Abweichungen mit den zuständigen Teams.
+                                    </p>
+                                    <ul class="skill-terms" aria-label="Digitale Rechnungsverarbeitung">
+                                        <li>Digitale Rechnungsverarbeitung</li>
+                                        <li>Rechnungsprüfung</li>
+                                        <li>Enterprise Financial Workflows</li>
+                                        <li>ReadSoft</li>
+                                        <li>SAP</li>
+                                    </ul>
+                                </div>
+                            </details>
+                            <details>
+                                <summary>
+                                    <span
+                                        >Vendor Management &amp; Enterprise Systems<small
+                                            >Lieferanten · Stammdaten · ERP-Systeme</small
+                                        ></span
+                                    >
+                                </summary>
+                                <div class="skill-content">
+                                    <p>
+                                        Ich arbeite im Einkauf mit Lieferantenstammdaten. Das globale
+                                        Stammdatenmanagement kenne ich aus einem ersten fachlichen Austausch.
+                                    </p>
+                                    <ul
+                                        class="skill-terms"
+                                        aria-label="Vendor Management &amp; Enterprise Systems"
+                                    >
+                                        <li>Vendor Management</li>
+                                        <li>Master Data Management (Stammdatenverwaltung)</li>
+                                        <li>ERP-Systeme</li>
+                                        <li>SAP</li>
+                                        <li>SAP Ariba</li>
+                                        <li>Salesforce</li>
+                                        <li>ReadSoft</li>
+                                        <li>Candex</li>
+                                        <li>Glean (KI-gestütztes Wissensmanagement)</li>
+                                    </ul>
+                                </div>
+                            </details>
+                            <details>
+                                <summary>
+                                    <span
+                                        >Prozesskoordination &amp; Kommunikation<small
+                                            >Stakeholder Management · Internationale Teams</small
+                                        ></span
+                                    >
+                                </summary>
+                                <div class="skill-content">
+                                    <p>
+                                        Ich koordiniere Aufgaben zwischen Geschäftsbereichen und kläre mit den
+                                        Beteiligten, wer die nächsten Schritte übernimmt.
+                                    </p>
+                                    <ul
+                                        class="skill-terms"
+                                        aria-label="Prozesskoordination &amp; Kommunikation"
+                                    >
+                                        <li>Stakeholder Management</li>
+                                        <li>Stakeholderkommunikation</li>
+                                        <li>Cross-functional Collaboration</li>
+                                        <li>Business Operations</li>
+                                        <li>Geschäftsprozesskoordination</li>
+                                    </ul>
+                                </div>
+                            </details>
+                            <details>
+                                <summary>
+                                    <span
+                                        >Schulungen &amp; Organisation<small
+                                            >Wissenstransfer · Eventplanung · Microsoft 365</small
+                                        ></span
+                                    >
+                                </summary>
+                                <div class="skill-content">
+                                    <p>
+                                        Für Schulungen und Veranstaltungen erstelle ich Unterlagen und
+                                        organisiere die Zusammenarbeit über Teams und SharePoint.
+                                    </p>
+                                    <ul class="skill-terms" aria-label="Schulungen &amp; Organisation">
+                                        <li>Eventmanagement</li>
+                                        <li>Interne Schulungen</li>
+                                        <li>Wissensvermittlung</li>
+                                        <li>Microsoft 365</li>
+                                        <li>PowerPoint</li>
+                                        <li>Teams</li>
+                                        <li>SharePoint</li>
+                                        <li>Microsoft Copilot</li>
+                                    </ul>
+                                </div>
+                            </details>
+                        </div>
                     </div>
                     <div>
                         <h3 class="skill-head"><span aria-hidden="true">02</span>Studium &amp; Projekte</h3>
@@ -430,195 +510,208 @@
                             Akademische &amp; technische Kompetenzen aus dem Bachelorstudium
                             Wirtschaftsinformatik und eigener Projektarbeit.
                         </p>
-                        <details>
-                            <summary>
-                                <span
-                                    >Business Analysis &amp; Process Management<small
-                                        >Requirements Engineering · BPMN · Projektmanagement</small
-                                    ></span
-                                >
-                            </summary>
-                            <div class="skill-content">
-                                <p>
-                                    Bei SafeSteps habe ich mit dem Team die Bedürfnisse von Eltern in
-                                    Anforderungen an den Routenvergleich übersetzt. Mit BPMN modelliere ich, wie
-                                    Aufgaben zwischen Fachbereichen übergehen.
-                                </p>
-                                <ul class="skill-terms" aria-label="Business Analysis &amp; Process Management">
-                                    <li>Business Analysis</li>
-                                    <li>Requirements Engineering</li>
-                                    <li>BPMN</li>
-                                    <li>Business Process Modelling</li>
-                                    <li>Process Management</li>
-                                    <li>Process Improvement</li>
-                                    <li>Project Management</li>
-                                    <li>Business-IT-Alignment</li>
-                                </ul>
-                                <button
-                                    type="button"
-                                    class="example"
-                                    data-tab="safesteps-tab-role"
-                                    data-dialog-open="safesteps-dialog"
-                                    aria-haspopup="dialog"
-                                    hidden
-                                >
-                                    Mein Beitrag zu SafeSteps<svg class="icon" aria-hidden="true">
-                                        <use href="#i-external" />
-                                    </svg>
-                                </button>
-                            </div>
-                        </details>
-                        <details>
-                            <summary>
-                                <span>Data &amp; Analytics<small>SQL · R · Datenvisualisierung</small></span>
-                            </summary>
-                            <div class="skill-content">
-                                <p>
-                                    Im Studium analysiere ich Geschäftsdaten mit SQL und R. Ich visualisiere die
-                                    Ergebnisse und prüfe, welche Schlüsse sich daraus für eine geschäftliche
-                                    Entscheidung ziehen lassen.
-                                </p>
-                                <ul class="skill-terms" aria-label="Data &amp; Analytics">
-                                    <li>Data Analytics</li>
-                                    <li>Data Visualisation</li>
-                                    <li>Interpretation von Geschäftsdaten</li>
-                                    <li>SQL</li>
-                                    <li>R</li>
-                                </ul>
-                            </div>
-                        </details>
-                        <details>
-                            <summary>
-                                <span
-                                    >Programmierung &amp; Software Engineering<small
-                                        >Python · HTML · CSS · JavaScript</small
-                                    ></span
-                                >
-                            </summary>
-                            <div class="skill-content">
-                                <p>
-                                    Bei SafeSteps habe ich an der Softwarearchitektur mitgearbeitet. Für dieses
-                                    Portfolio habe ich eine GitHub-Schnittstelle eingebunden, die den Codeumfang
-                                    pro Sprache abruft.
-                                </p>
-                                <ul class="skill-terms" aria-label="Programmierung &amp; Software Engineering">
-                                    <li>Python</li>
-                                    <li>HTML</li>
-                                    <li>CSS</li>
-                                    <li>JavaScript</li>
-                                    <li>Software Engineering</li>
-                                    <li>Web Engineering</li>
-                                    <li>Software Architecture</li>
-                                    <li>Solution Design</li>
-                                    <li>REST APIs</li>
-                                </ul>
-                                <a class="example" href="#languages"
-                                    >Sprachanteile vergleichen<svg class="icon" aria-hidden="true">
-                                        <use href="#i-up" /></svg
-                                ></a>
-                            </div>
-                        </details>
-                        <details>
-                            <summary>
-                                <span
-                                    >Entwicklungswerkzeuge &amp; Projektarbeit<small
-                                        >VSCodium · Git &amp; GitHub · Bash / Shell</small
-                                    ></span
-                                >
-                            </summary>
-                            <div class="skill-content">
-                                <p>
-                                    Ich nutze VSCodium für die Programmierung, die Projektorganisation und die
-                                    KI-gestützte Entwicklung. Mit Git dokumentiere ich Änderungen und prüfe
-                                    meinen Code mit automatisierten Tests.
-                                </p>
-                                <ul class="skill-terms" aria-label="Entwicklungswerkzeuge &amp; Projektarbeit">
-                                    <li>VSCodium</li>
-                                    <li>Git &amp; GitHub (Versionsverwaltung)</li>
-                                    <li>Bash / Shell</li>
-                                    <li>Terminal</li>
-                                    <li>Entwicklungsworkflows</li>
-                                    <li>Technische Projektorganisation</li>
-                                    <li>Playwright</li>
-                                </ul>
-                                <button
-                                    type="button"
-                                    class="example"
-                                    data-tab="portfolio-tab-build"
-                                    data-dialog-open="portfolio-dialog"
-                                    aria-haspopup="dialog"
-                                    hidden
-                                >
-                                    Zur technischen Umsetzung<svg class="icon" aria-hidden="true">
-                                        <use href="#i-external" />
-                                    </svg>
-                                </button>
-                            </div>
-                        </details>
-                        <details>
-                            <summary>
-                                <span
-                                    >UI/UX &amp; Prototyping<small
-                                        >Figma · Interface Design · Interaktive Prototypen</small
-                                    ></span
-                                >
-                            </summary>
-                            <div class="skill-content">
-                                <p>
-                                    Bei AareBuddies habe ich das Konzept und die Oberfläche mitgestaltet. Für
-                                    die Social Cooking App habe ich in Figma daran gearbeitet, wie man Rezepte
-                                    entdeckt und sich darüber austauscht.
-                                </p>
-                                <ul class="skill-terms" aria-label="UI/UX &amp; Prototyping">
-                                    <li>Figma</li>
-                                    <li>UI/UX Design</li>
-                                    <li>Interface Design</li>
-                                    <li>Interaktives Prototyping</li>
-                                    <li>User-Centred Design</li>
-                                </ul>
-                                <button
-                                    type="button"
-                                    class="example"
-                                    data-dialog-open="aarebuddies-dialog"
-                                    aria-haspopup="dialog"
-                                    hidden
-                                >
-                                    AareBuddies entdecken<svg class="icon" aria-hidden="true">
-                                        <use href="#i-external" />
-                                    </svg>
-                                </button>
-                            </div>
-                        </details>
-                        <details>
-                            <summary>
-                                <span
-                                    >Künstliche Intelligenz &amp; KI-gestützte Entwicklung<small
-                                        >Machine Learning · LLMs · Applied AI</small
-                                    ></span
-                                >
-                            </summary>
-                            <div class="skill-content">
-                                <p>
-                                    Im Studium entwickle ich KI-gestützte Anwendungen. In meiner Projektarbeit
-                                    setze ich Sprachmodelle ein, um Ideen zu vergleichen, Lösungsansätze zu
-                                    prüfen und Code weiterzuentwickeln.
-                                </p>
-                                <ul
-                                    class="skill-terms"
-                                    aria-label="Künstliche Intelligenz &amp; KI-gestützte Entwicklung"
-                                >
-                                    <li>Machine Learning</li>
-                                    <li>Deep Learning</li>
-                                    <li>Large Language Models (LLMs)</li>
-                                    <li>Applied AI</li>
-                                    <li>ChatGPT (OpenAI)</li>
-                                    <li>Claude Code</li>
-                                    <li>Google Gemini</li>
-                                    <li>KI-gestützte Softwareentwicklung</li>
-                                    <li>KI-gestützte Projektarbeit</li>
-                                </ul>
-                            </div>
-                        </details>
+                        <div class="skill-list">
+                            <details>
+                                <summary>
+                                    <span
+                                        >Business Analysis &amp; Process Management<small
+                                            >Requirements Engineering · BPMN · Projektmanagement</small
+                                        ></span
+                                    >
+                                </summary>
+                                <div class="skill-content">
+                                    <p>
+                                        Bei SafeSteps habe ich mit dem Team die Bedürfnisse von Eltern in
+                                        Anforderungen an den Routenvergleich übersetzt. Mit BPMN modelliere ich,
+                                        wie Aufgaben zwischen Fachbereichen übergehen.
+                                    </p>
+                                    <ul
+                                        class="skill-terms"
+                                        aria-label="Business Analysis &amp; Process Management"
+                                    >
+                                        <li>Business Analysis</li>
+                                        <li>Requirements Engineering</li>
+                                        <li>BPMN</li>
+                                        <li>Business Process Modelling</li>
+                                        <li>Process Management</li>
+                                        <li>Process Improvement</li>
+                                        <li>Project Management</li>
+                                        <li>Business-IT-Alignment</li>
+                                    </ul>
+                                    <button
+                                        type="button"
+                                        class="example"
+                                        data-tab="safesteps-tab-role"
+                                        data-dialog-open="safesteps-dialog"
+                                        aria-haspopup="dialog"
+                                        hidden
+                                    >
+                                        Mein Beitrag zu SafeSteps<svg class="icon" aria-hidden="true">
+                                            <use href="#i-external" />
+                                        </svg>
+                                    </button>
+                                </div>
+                            </details>
+                            <details>
+                                <summary>
+                                    <span
+                                        >Data &amp; Analytics<small>SQL · R · Datenvisualisierung</small></span
+                                    >
+                                </summary>
+                                <div class="skill-content">
+                                    <p>
+                                        Im Studium analysiere ich Geschäftsdaten mit SQL und R. Ich visualisiere
+                                        die Ergebnisse und prüfe, welche Schlüsse sich daraus für eine
+                                        geschäftliche Entscheidung ziehen lassen.
+                                    </p>
+                                    <ul class="skill-terms" aria-label="Data &amp; Analytics">
+                                        <li>Data Analytics</li>
+                                        <li>Data Visualisation</li>
+                                        <li>Interpretation von Geschäftsdaten</li>
+                                        <li>SQL</li>
+                                        <li>R</li>
+                                    </ul>
+                                </div>
+                            </details>
+                            <details>
+                                <summary>
+                                    <span
+                                        >Programmierung &amp; Software Engineering<small
+                                            >Python · HTML · CSS · JavaScript</small
+                                        ></span
+                                    >
+                                </summary>
+                                <div class="skill-content">
+                                    <p>
+                                        Bei SafeSteps habe ich an der Softwarearchitektur mitgearbeitet. Für
+                                        dieses Portfolio habe ich eine GitHub-Schnittstelle eingebunden, die den
+                                        Codeumfang pro Sprache abruft.
+                                    </p>
+                                    <ul
+                                        class="skill-terms"
+                                        aria-label="Programmierung &amp; Software Engineering"
+                                    >
+                                        <li>Python</li>
+                                        <li>HTML</li>
+                                        <li>CSS</li>
+                                        <li>JavaScript</li>
+                                        <li>Software Engineering</li>
+                                        <li>Web Engineering</li>
+                                        <li>Software Architecture</li>
+                                        <li>Solution Design</li>
+                                        <li>REST APIs</li>
+                                    </ul>
+                                    <a class="example" href="#languages"
+                                        >Sprachanteile vergleichen<svg class="icon" aria-hidden="true">
+                                            <use href="#i-up" /></svg
+                                    ></a>
+                                </div>
+                            </details>
+                            <details>
+                                <summary>
+                                    <span
+                                        >Entwicklungswerkzeuge &amp; Projektarbeit<small
+                                            >VSCodium · Git &amp; GitHub · Bash / Shell</small
+                                        ></span
+                                    >
+                                </summary>
+                                <div class="skill-content">
+                                    <p>
+                                        Ich nutze VSCodium für die Programmierung, die Projektorganisation und
+                                        die KI-gestützte Entwicklung. Mit Git dokumentiere ich Änderungen und
+                                        prüfe meinen Code mit automatisierten Tests.
+                                    </p>
+                                    <ul
+                                        class="skill-terms"
+                                        aria-label="Entwicklungswerkzeuge &amp; Projektarbeit"
+                                    >
+                                        <li>VSCodium</li>
+                                        <li>Git &amp; GitHub (Versionsverwaltung)</li>
+                                        <li>Bash / Shell</li>
+                                        <li>Terminal</li>
+                                        <li>Entwicklungsworkflows</li>
+                                        <li>Technische Projektorganisation</li>
+                                        <li>Playwright</li>
+                                    </ul>
+                                    <button
+                                        type="button"
+                                        class="example"
+                                        data-tab="portfolio-tab-build"
+                                        data-dialog-open="portfolio-dialog"
+                                        aria-haspopup="dialog"
+                                        hidden
+                                    >
+                                        Zur technischen Umsetzung<svg class="icon" aria-hidden="true">
+                                            <use href="#i-external" />
+                                        </svg>
+                                    </button>
+                                </div>
+                            </details>
+                            <details>
+                                <summary>
+                                    <span
+                                        >UI/UX &amp; Prototyping<small
+                                            >Figma · Interface Design · Interaktive Prototypen</small
+                                        ></span
+                                    >
+                                </summary>
+                                <div class="skill-content">
+                                    <p>
+                                        Bei AareBuddies habe ich das Konzept und die Oberfläche mitgestaltet.
+                                        Für die Social Cooking App habe ich in Figma daran gearbeitet, wie man
+                                        Rezepte entdeckt und sich darüber austauscht.
+                                    </p>
+                                    <ul class="skill-terms" aria-label="UI/UX &amp; Prototyping">
+                                        <li>Figma</li>
+                                        <li>UI/UX Design</li>
+                                        <li>Interface Design</li>
+                                        <li>Interaktives Prototyping</li>
+                                        <li>User-Centred Design</li>
+                                    </ul>
+                                    <button
+                                        type="button"
+                                        class="example"
+                                        data-dialog-open="aarebuddies-dialog"
+                                        aria-haspopup="dialog"
+                                        hidden
+                                    >
+                                        AareBuddies entdecken<svg class="icon" aria-hidden="true">
+                                            <use href="#i-external" />
+                                        </svg>
+                                    </button>
+                                </div>
+                            </details>
+                            <details>
+                                <summary>
+                                    <span
+                                        >Künstliche Intelligenz &amp; KI-gestützte Entwicklung<small
+                                            >Machine Learning · LLMs · Applied AI</small
+                                        ></span
+                                    >
+                                </summary>
+                                <div class="skill-content">
+                                    <p>
+                                        Im Studium entwickle ich KI-gestützte Anwendungen. In meiner
+                                        Projektarbeit setze ich Sprachmodelle ein, um Ideen zu vergleichen,
+                                        Lösungsansätze zu prüfen und Code weiterzuentwickeln.
+                                    </p>
+                                    <ul
+                                        class="skill-terms"
+                                        aria-label="Künstliche Intelligenz &amp; KI-gestützte Entwicklung"
+                                    >
+                                        <li>Machine Learning</li>
+                                        <li>Deep Learning</li>
+                                        <li>Large Language Models (LLMs)</li>
+                                        <li>Applied AI</li>
+                                        <li>ChatGPT (OpenAI)</li>
+                                        <li>Claude Code</li>
+                                        <li>Google Gemini</li>
+                                        <li>KI-gestützte Softwareentwicklung</li>
+                                        <li>KI-gestützte Projektarbeit</li>
+                                    </ul>
+                                </div>
+                            </details>
+                        </div>
                     </div>
                 </div>
             </section>
@@ -628,11 +721,8 @@
                     <sup aria-hidden="true">04</sup>
                     <div class="rule"></div>
                     <a href="#karte" class="note" hidden
-                        >Karte ausprobieren
-                        <svg aria-hidden="true" viewBox="0 0 75 54">
-                            <path d="M2 4Q57 -1 60 46M47 34Q58 43 60 49L71 31" />
-                        </svg>
-                    </a>
+                        >Karte ausprobieren<svg class="icon" aria-hidden="true"><use href="#i-up" /></svg
+                    ></a>
                 </div>
                 <article class="feature project-card" aria-labelledby="safe-title">
                     <div class="intro">
@@ -1509,6 +1599,6 @@
             <div id="bigview"></div>
             <div class="stations" role="group" aria-label="Stationen auf dem Schulweg"></div>
         </dialog>
-        <script type="module" src="js/main.js?v=85586d30"></script>
+        <script type="module" src="js/main.js?v=0b46e372"></script>
     </body>
 </html>

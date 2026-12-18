@@ -1,24 +1,33 @@
 .note {
-    font:
-        550 25px/1.35 Caveat,
-        cursive;
-    transform: rotate(-4deg);
-    margin-right: 95px;
-    position: relative;
-    white-space: nowrap;
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    min-height: 40px;
+    font-size: 15px;
+    font-weight: 600;
+}
+.note .icon {
+    width: 17px;
+    height: 17px;
+    color: var(--deep);
+    transform: rotate(180deg);
+}
+.note:hover {
     color: var(--deep);
 }
-.note svg {
-    position: absolute;
-    top: 50%;
-    left: 105%;
-    width: 67px;
-    fill: none;
-    stroke: var(--red);
-    stroke-width: 2.25;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    transform: rotate(6deg);
+@media (max-width: 540px) {
+    .note {
+        font-size: 14px;
+        gap: 4px;
+    }
+}
+@media (max-width: 370px) {
+    .note {
+        font-size: 13px;
+    }
+    .note .icon {
+        display: none;
+    }
 }
 .feature {
     display: grid;
@@ -76,9 +85,9 @@
     gap: 12px;
     border-radius: 9px;
     padding: 0 15px;
-    height: 50px;
+    min-height: 50px;
     letter-spacing: -0.02em;
-    background: #fffefa;
+    background: var(--paper);
     text-align: left;
     font-size: 15px;
     font-weight: 650;
@@ -106,7 +115,7 @@
 }
 .option[aria-pressed="true"] {
     border-color: var(--red);
-    background: #fff3ed;
+    background: var(--soft);
     box-shadow: inset 0 0 0 0.25px var(--red);
 }
 .option[aria-pressed="true"] .sample {
@@ -343,7 +352,6 @@
 }
 .map-controls,
 .player,
-.map-info,
 .credits {
     position: absolute;
     z-index: 3;
@@ -441,24 +449,27 @@
     border-radius: 4px 0 0 0;
 }
 .map-info {
-    width: 244px;
-    max-width: calc(100% - 76px);
-    padding: 15px 16px;
-    border-radius: 13px;
-    font-size: 14px;
-    cursor: auto;
-    z-index: 4;
+    position: relative;
+    flex: none;
+    width: 100%;
+    border: 1px solid var(--line);
+    box-shadow: none;
+    margin-top: 12px;
+    padding: 16px 18px 10px;
+    font-size: 0.95rem;
+    border-radius: 12px;
+    scroll-margin-block: 14px;
 }
 .map-info strong {
     display: block;
-    margin-right: 17px;
+    margin-right: 31px;
     letter-spacing: -0.02em;
     font-size: 16px;
     line-height: 1.2;
 }
 .map-info p {
-    margin: 7px 0 11px;
-    line-height: 1.43;
+    margin: 7px 0 4px;
+    line-height: 1.5;
     color: #494945;
 }
 .dismiss,
@@ -508,10 +519,10 @@ figcaption {
 #bigview {
     flex: 1;
     display: flex;
-    min-height: 270px;
+    min-height: min-content;
 }
 #bigview .map {
-    min-height: 0;
+    min-height: 300px;
 }
 .big-head {
     justify-content: space-between;
@@ -599,9 +610,6 @@ figcaption {
     #bigmap .map {
         height: auto;
     }
-    .note {
-        display: none;
-    }
 }
 @media (max-width: 740px) {
     .feature {
@@ -665,15 +673,6 @@ figcaption {
     }
 }
 @media (max-width: 540px) {
-    .note {
-        display: block;
-        font-size: 19px;
-        margin-right: 0;
-        transform: rotate(-4deg);
-    }
-    .note svg {
-        display: none;
-    }
     .meta {
         font-size: 11px;
     }
@@ -733,9 +732,8 @@ figcaption {
         padding-right: 11px;
     }
     .map-info {
-        font-size: 13px;
-        padding: 12px;
-        max-width: calc(100% - 61px);
+        font-size: 14px;
+        padding: 15px 14px 8px;
     }
     .map-info strong {
         font-size: 15px;
@@ -767,9 +765,6 @@ figcaption {
     }
     .map {
         height: 306px;
-    }
-    .note {
-        font-size: 17px;
     }
     .pin.school span {
         right: -2px;
@@ -805,31 +800,6 @@ figcaption {
     text-underline-offset: 4px;
 }
 @media (max-width: 740px) {
-    .map-info {
-        position: relative;
-        top: auto !important;
-        left: auto !important;
-        width: 100%;
-        max-width: 100%;
-        box-shadow: none;
-        border: 1px solid var(--line);
-        margin-top: 10px;
-        flex-shrink: 0;
-        padding: 15px;
-    }
-    .map-info p {
-        margin: 6px 0;
-    }
-    .map-info .next {
-        min-height: 30px;
-    }
-    .map-info strong {
-        margin-right: 31px;
-    }
-    .map-info .dismiss {
-        height: 36px;
-        width: 36px;
-    }
     .stations {
         gap: 4px 17px;
     }
@@ -907,6 +877,7 @@ figcaption {
         transform: translateX(-18%);
     }
     .pin.clock span {
+        top: -10px;
         left: 50%;
         transform: translate(-38%, -50%);
     }
@@ -916,7 +887,44 @@ figcaption {
     scroll-margin-top: 1rem;
 }
 .map-info button {
-    min-height: 28px;
+    min-height: 36px;
+}
+.map-info .dismiss {
+    width: 36px;
+}
+.map-info .next {
+    font-size: 0.91rem;
+}
+@media (min-width: 741px) {
+    #bigmap .big-head {
+        position: sticky;
+        top: -20px;
+        z-index: 9;
+        background: var(--paper);
+        flex: none;
+    }
+    #bigmap[open] {
+        overflow-y: auto;
+    }
+    #bigmap .map-info {
+        display: grid;
+        column-gap: 24px;
+        align-items: center;
+        grid-template-columns: minmax(0, 1fr) auto;
+        padding-right: 56px;
+    }
+    #bigmap .map-info p {
+        grid-column: 1;
+    }
+    #bigmap .next {
+        grid-column: 2;
+        grid-row: 1/3;
+    }
+}
+@media (min-width: 741px) and (max-height: 540px) {
+    #bigmap .big-head {
+        top: -12px;
+    }
 }
 @media (max-width: 400px) {
     #projects .project-heading {

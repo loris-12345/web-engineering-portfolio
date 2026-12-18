@@ -1,0 +1,510 @@
+/* Introduction and Bern skyline */
+.hero {
+    display: grid;
+    grid-template-columns: minmax(0, 51.5fr) minmax(0, 48.5fr);
+    align-items: center;
+    padding-block: clamp(45px, 4.35vw, 72px);
+    border-bottom: 1px solid var(--line);
+}
+.role {
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+    font-weight: 700;
+    font-size: clamp(11px, 0.86vw, 13px);
+    line-height: 1.45;
+    text-transform: uppercase;
+    letter-spacing: 0.095em;
+    color: var(--deep);
+    margin-bottom: 20px;
+}
+.role::before {
+    content: "";
+    width: 2.4em;
+    height: 2px;
+    background: var(--red);
+}
+.hero h1 {
+    font-size: min(4.52vw, 63px);
+    font-weight: 740;
+    letter-spacing: -0.063em;
+    line-height: 1.045;
+}
+.hero h1 span {
+    color: var(--red);
+}
+.hero-copy {
+    margin-block: 24px 28px;
+    max-width: min(93%, 34rem);
+}
+.hero-copy p + p {
+    margin-top: 0.8em;
+}
+.hero p {
+    color: #494d52;
+    font-size: clamp(16px, 1.27vw, 18px);
+    letter-spacing: -0.012em;
+    line-height: 1.6;
+
+    text-wrap: pretty;
+}
+.hero-bottom,
+.skill-jump,
+.work-jump {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.hero-bottom {
+    flex-wrap: wrap;
+    gap: 14px clamp(22px, 2.1vw, 32px);
+}
+.skill-jump,
+.work-jump {
+    min-height: 48px;
+    font-size: 0.965rem;
+    letter-spacing: -0.012em;
+    line-height: 1.35;
+    font-weight: 620;
+    transition:
+        color 0.18s,
+        background-color 0.18s;
+}
+.skill-jump {
+    padding: 12px 20px;
+    border-radius: 9px;
+    background: var(--ink);
+    color: var(--paper);
+}
+.skill-jump .icon,
+.work-jump .icon {
+    width: 18px;
+    height: 18px;
+    transition: transform 0.18s;
+}
+.skill-jump .icon {
+    transform: rotate(180deg);
+}
+.work-jump .icon {
+    color: var(--deep);
+}
+@media (hover: hover) {
+    .skill-jump:hover {
+        background: var(--deep);
+    }
+    .skill-jump:hover .icon {
+        transform: translateY(2px) rotate(180deg);
+    }
+    .work-jump:hover {
+        color: var(--deep);
+    }
+    .work-jump:hover .icon {
+        transform: translate(2px, 2px);
+    }
+}
+.skyline {
+    min-width: 0;
+    padding-top: 4%;
+    width: 100%;
+}
+.cityscape {
+    position: relative;
+    isolation: isolate;
+    background: var(--paper);
+    width: 100%;
+}
+.cityscape::before {
+    content: "";
+    position: absolute;
+    inset: -30% 0 -5%;
+    background: radial-gradient(var(--muted) 0.7px, transparent 0.95px) center/15px 15px;
+    opacity: 0.32;
+    mask-image: radial-gradient(ellipse 63% 63% at 52% 47%, black 30%, transparent 83%);
+}
+.sky {
+    --sun-high: #ff5236;
+    --sun-low: #ffb597;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    color: var(--muted);
+}
+.stars {
+    display: none;
+}
+[data-theme="dark"] .sky {
+    --sun-high: #ff8261;
+    --sun-low: #b73a2a;
+}
+[data-theme="dark"] .stars {
+    display: block;
+}
+.city {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: auto;
+    mix-blend-mode: multiply;
+    filter: contrast(1.025);
+}
+.skyline .location {
+    color: var(--muted);
+    gap: 7px;
+    line-height: 1.5;
+    font-size: clamp(12px, 0.95vw, 14px);
+    letter-spacing: 0.01em;
+    font-weight: 520;
+    margin: 12px auto 0;
+    justify-content: center;
+}
+.location .icon {
+    width: 16px;
+    height: 16px;
+    color: var(--deep);
+}
+.location time {
+    font-variant-numeric: tabular-nums;
+}
+.location time:not(:empty)::before {
+    content: "/";
+    margin-inline: 3px 10px;
+    opacity: 0.65;
+}
+.location::before,
+.location::after {
+    content: "";
+    height: 1px;
+    width: 9%;
+    background: var(--line);
+    margin-inline: 8px;
+}
+
+/* Professional background and studies */
+.about {
+    padding-block: clamp(48px, 5vw, 76px);
+    border-bottom: 1px solid var(--line);
+}
+.profile-lead {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.5fr);
+    column-gap: var(--column-gap);
+    align-items: baseline;
+    margin-bottom: clamp(38px, 3.9vw, 58px);
+}
+.profile-lead p {
+    font-size: clamp(18px, 1.53vw, 23px);
+    letter-spacing: -0.022em;
+    line-height: 1.55;
+    text-wrap: pretty;
+}
+.profile-lead p + p {
+    font-size: clamp(16px, 1.18vw, 18px);
+    line-height: 1.62;
+    color: var(--muted);
+    letter-spacing: -0.008em;
+    margin-top: 1em;
+}
+.timeline-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--column-gap);
+}
+.timeline-pair h3 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 19px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--line);
+    font-size: clamp(21px, 1.72vw, 26px);
+    line-height: 1.22;
+    letter-spacing: -0.035em;
+    font-weight: 660;
+}
+.timeline-pair h3 .icon {
+    width: 1.08em;
+    height: 1.08em;
+    color: var(--deep);
+    stroke-width: 1.65;
+}
+#education,
+.work-details {
+    scroll-margin-top: 2rem;
+}
+.education-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.education-list li,
+.timeline-pair dl > div {
+    position: relative;
+    padding: 0 0 25px 25px;
+}
+.timeline-pair dl > div:last-child,
+.education-list li:last-child {
+    padding-bottom: 0;
+}
+.education-list li::before,
+.timeline-pair dl > div::before {
+    content: "";
+    position: absolute;
+    top: 0.45rem;
+    left: 0;
+    width: 9px;
+    height: 9px;
+    border: 2px solid var(--deep);
+    border-radius: 50%;
+    background: var(--paper);
+    box-sizing: border-box;
+    z-index: 1;
+}
+.education-list li:first-child::before,
+.timeline-pair dl > div:first-child::before {
+    background: var(--deep);
+    box-shadow: 0 0 0 5px var(--soft);
+}
+.education-list li:not(:last-child)::after,
+.timeline-pair dl > div:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 11px;
+    left: 4px;
+    width: 1px;
+    bottom: -11px;
+    background: var(--line);
+}
+.timeline-pair dt,
+.timeline-pair h4 {
+    font-size: 1.15rem;
+    font-weight: 680;
+    letter-spacing: -0.024em;
+    line-height: 1.35;
+    margin: 0;
+}
+.timeline-pair dt small,
+.school-name,
+.study-stage {
+    display: block;
+    font-size: 0.93rem;
+    line-height: 1.5;
+    font-weight: 560;
+    letter-spacing: 0;
+    margin-top: 4px;
+}
+.timeline-pair dt small,
+.study-stage {
+    color: var(--deep);
+}
+.study-stage {
+    margin: 0 0 4px;
+}
+.timeline-pair dd,
+.timeline-pair p {
+    margin-top: 7px;
+    font-size: 1rem;
+    line-height: 1.63;
+    color: var(--muted);
+    text-wrap: pretty;
+}
+.about .work-details {
+    border: 0;
+}
+.work-details summary {
+    display: inline-flex;
+    min-height: 42px;
+    font-size: 0.94rem;
+    color: var(--deep);
+    padding-block: 12px 6px;
+    gap: 11px;
+    letter-spacing: -0.015em;
+}
+.work-details summary::after {
+    width: 14px;
+    height: 14px;
+    border: 0;
+    background-color: transparent;
+}
+.work-list {
+    display: grid;
+    gap: 18px;
+    padding: 20px;
+    margin: 8px 0;
+    background: color-mix(in srgb, var(--ink) 3.5%, var(--paper));
+    border-radius: 10px;
+}
+.work-list h4,
+.work-list p {
+    font-size: 0.95rem;
+}
+.work-list p {
+    padding: 0;
+    margin-top: 4px;
+    color: var(--muted);
+}
+.work-list h4 {
+    color: var(--ink);
+}
+@media (max-width: 1050px) {
+    .hero-copy {
+        margin-block: 20px 23px;
+    }
+    .role {
+        gap: 0.45em;
+        font-size: 10px;
+        letter-spacing: 0.06em;
+    }
+    .skill-jump,
+    .work-jump {
+        font-size: 14px;
+        gap: 8px;
+    }
+    .skill-jump {
+        padding: 10px 14px;
+    }
+    .hero-bottom {
+        gap: 16px;
+    }
+    .profile-lead {
+        grid-template-columns: 1fr 2.8fr;
+    }
+}
+@media (max-width: 850px) and (min-width: 741px) {
+    .role::before {
+        width: 15px;
+    }
+    .hero-bottom {
+        gap: 13px;
+    }
+    .skill-jump,
+    .work-jump {
+        font-size: 13.5px;
+        gap: 6px;
+    }
+    .hero-copy {
+        max-width: 96%;
+    }
+}
+@media (max-width: 740px) {
+    .hero {
+        grid-template-columns: 1fr;
+        padding-block: clamp(32px, 9vw, 54px) 32px;
+        gap: clamp(30px, 7vw, 44px);
+    }
+    .hero h1 {
+        font-size: min(9.08vw, 54px);
+    }
+    .role {
+        font-size: clamp(10px, 2.4vw, 12px);
+        letter-spacing: 0.055em;
+        margin-bottom: 15px;
+    }
+    .role::before {
+        width: 1.5em;
+    }
+    .hero-copy {
+        max-width: 37em;
+    }
+    .hero p {
+        line-height: 1.55;
+    }
+    .skill-jump {
+        padding-inline: 16px;
+    }
+    .hero-bottom {
+        gap: 12px 20px;
+    }
+    .skyline {
+        max-width: 500px;
+        justify-self: center;
+    }
+    .skyline .location {
+        margin-top: 4px;
+    }
+    .profile-lead,
+    .timeline-pair {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .profile-lead {
+        gap: 21px;
+        margin-bottom: 32px;
+    }
+    .timeline-pair {
+        gap: 35px;
+    }
+    .timeline-pair h3 {
+        padding-bottom: 14px;
+        margin-bottom: 18px;
+    }
+    .about {
+        padding-block: 44px;
+    }
+    .education-list li,
+    .timeline-pair dl > div {
+        padding-left: 21px;
+    }
+    .work-list {
+        padding: 16px;
+    }
+}
+@media (max-width: 408px) {
+    .hero-bottom {
+        gap: 14px;
+    }
+    .skill-jump,
+    .work-jump {
+        gap: 6px;
+        font-size: 13.5px;
+        min-height: 45px;
+    }
+    .skill-jump {
+        padding-inline: 13px;
+    }
+    .hero p {
+        font-size: 16px;
+    }
+}
+@media (max-width: 366px) {
+    .hero-bottom {
+        gap: 14px;
+    }
+    .skill-jump,
+    .work-jump {
+        font-size: 13px;
+    }
+    .skill-jump {
+        padding-inline: 11px;
+    }
+
+    .role::before {
+        display: none;
+    }
+    .role {
+        font-size: 9.6px;
+        letter-spacing: 0.025em;
+    }
+    .hero h1 {
+        font-size: 9.12vw;
+    }
+}
+
+@media (max-width: 470px), (min-width: 741px) and (max-width: 895px) {
+    .work-jump .wide-label {
+        display: none;
+    }
+    .hero-bottom {
+        column-gap: clamp(12px, 6vw, 24px);
+    }
+}
+@media (max-width: 345px) {
+    .hero-bottom {
+        column-gap: 12px;
+    }
+}
+@media (min-width: 741px) and (max-width: 765px) {
+    .hero h1 {
+        font-size: 4.45vw;
+    }
+}

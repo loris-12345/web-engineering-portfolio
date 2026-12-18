@@ -237,6 +237,38 @@ export function initSafeSteps() {
         el.style.left = px + "px";
         el.style.top = py + "px";
     };
+    /* Labels are secondary to the two pins, route stops and playback controls.
+       Measure once per map update, then hide only captions that lack room. */
+    function fitCaptions() {
+        const frame = viewport.getBoundingClientRect();
+        const obstacles = [
+            ...pins.querySelectorAll(".point, .pin span"),
+            $(".map-controls"),
+            $(".player"),
+            $(".credits"),
+        ].map((item) => item.getBoundingClientRect());
+        const gap = 5;
+        const visible = labels.filter(({ el }) => !el.hidden);
+        const positions = visible.map(({ el }) => el.getBoundingClientRect());
+        visible.forEach(({ el }, index) => {
+            const box = positions[index];
+            const overlaps = obstacles.some(
+                (other) =>
+                    box.left < other.right + gap &&
+                    box.right > other.left - gap &&
+                    box.top < other.bottom + gap &&
+                    box.bottom > other.top - gap,
+            );
+            el.hidden =
+                overlaps ||
+                box.left < frame.left + gap ||
+                box.right > frame.right - gap ||
+                box.top < frame.top + gap ||
+                box.bottom > frame.bottom - gap;
+            if (!el.hidden) obstacles.push(box);
+        });
+    }
+
     function updateView() {
         scale = base * zoom;
         cx = clamp(cx, -1540 + width / (2 * scale), 3060 - width / (2 * scale));
@@ -263,23 +295,19 @@ export function initSafeSteps() {
             if (!l.el.hidden) place(l.el, l.x, l.y);
         }
         markers.forEach(({ el, point }) => place(el, point[0], point[1]));
+        fitCaptions();
         $("#minus").disabled = zoom <= 1.001;
         $("#plus").disabled = zoom >= 3.999;
-        if (selected >= 0) positionNotice();
         if (!dot.hidden) drawProgress();
     }
     function centre() {
         width = viewport.clientWidth;
         height = viewport.clientHeight;
         if (!width || !height) return;
-        cx = width < 365 ? 917 : width < 540 ? 895 : 820;
+        cx = width < 330 ? 930 : width < 540 ? 895 : 820;
         cy = width < 550 ? 680 : 682;
         zoom = 1;
-        base = Math.max(
-            width / 4600,
-            height / 3600,
-            Math.min(width / (width < 365 ? 3080 : 3000), height / 1660),
-        );
+        base = Math.max(width / 4600, height / 3600, Math.min(Math.max(width / 3000, 0.107), height / 1660));
         updateView();
     }
     function zoomTo(value, x = width / 2, y = height / 2) {
@@ -398,16 +426,6 @@ export function initSafeSteps() {
         notice.hidden = true;
         if (returnFocus) el.focus({ preventScroll: true });
     }
-    function positionNotice() {
-        if (notice.hidden || getComputedStyle(notice).position === "relative") return;
-        const [x, y] = screen(...markers[selected].point);
-        const w = notice.offsetWidth,
-            h = notice.offsetHeight;
-        const gap = selected === 0 || selected === markers.length - 1 ? 57 : 25;
-        const top = y - gap - h > 6 ? y - gap - h : y + 26;
-        notice.style.left = clamp(x - w / 2, 8, width - w - 56) + "px";
-        notice.style.top = clamp(top, 8, height - h - 9) + "px";
-    }
     function showPoint(index, keyboard = false) {
         stop();
         dismiss();
@@ -426,17 +444,14 @@ export function initSafeSteps() {
         $(".next").innerHTML = (index === markers.length - 1 ? "Zum Start" : "Nächster Punkt") + icon("right");
         el.setAttribute("aria-expanded", "true");
         notice.hidden = false;
-        positionNotice();
-        if (getComputedStyle(notice).position === "relative")
-            notice.scrollIntoView({ block: "nearest", behavior: "instant" });
+        notice.scrollIntoView({ block: "nearest", behavior: "instant" });
         statusLine.textContent = title + ". " + copy;
         if (keyboard || el.matches(":focus-visible")) $(".dismiss").focus({ preventScroll: true });
     }
     $(".next").onclick = () => showPoint((selected + 1) % markers.length, true);
     $(".dismiss").onclick = () => dismiss(true);
-    document.addEventListener("pointerdown", (e) => {
-        if (selected >= 0 && !notice.contains(e.target) && !e.target.closest(".point,.stations,.player"))
-            dismiss();
+    viewport.addEventListener("pointerdown", (event) => {
+        if (!event.target.closest(".point")) dismiss();
     });
     document.addEventListener("keydown", (event) => {
         if (!document.querySelector(".project-dialog[open]") && event.key === "Escape" && selected >= 0) {

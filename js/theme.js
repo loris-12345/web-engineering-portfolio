@@ -15,7 +15,7 @@
     function apply() {
         const dark = preference === "dark" || (preference !== "light" && system.matches);
         root.dataset.theme = dark ? "dark" : "light";
-        meta.content = dark ? "#191a19" : "#fbfaf7";
+        meta.content = dark ? "#16181b" : "#fdfcf9";
         if (toggle) {
             toggle.title = dark ? "Hellmodus aktivieren" : "Dunkelmodus aktivieren";
             toggle.setAttribute("aria-label", toggle.title);

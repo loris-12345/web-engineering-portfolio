@@ -35,13 +35,13 @@
 
 :root[data-theme="dark"] {
     color-scheme: dark;
-    --paper: #191a19;
+    --paper: #16181b;
     --ink: #f6f4ee;
-    --line: #42433f;
-    --muted: #bdbdb6;
+    --line: #383e43;
+    --muted: #bec1c6;
     --red: #ff6950;
     --deep: #ff826d;
-    --panel: #282927;
+    --panel: #23272c;
     --shadow-sm: 0 1px 4px #0006;
     --shadow-md: 0 3px 12px #0008;
 }
@@ -92,7 +92,7 @@
     color: #b2b2a9;
 }
 [data-theme="dark"] :is(.tool:enabled, .close-dialog, .dismiss):hover {
-    background: #42433f;
+    background: #383e43;
 }
 [data-theme="dark"] .pair button:first-child:after {
     background: var(--line);

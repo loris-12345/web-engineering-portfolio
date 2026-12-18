@@ -4,14 +4,10 @@
     font-weight: 100 1000;
     font-display: swap;
 }
-@font-face {
-    font-family: Caveat;
-    src: url(../assets/caveat.woff2) format("woff2");
-    font-weight: 400 700;
-    font-display: swap;
-}
 :root {
-    --nav-height: 88px;
+    --nav-height: 82px;
+    --column-gap: clamp(38px, 5.35vw, 74px);
+    --soft: color-mix(in srgb, var(--red) 7%, var(--paper));
     --color-text: var(--ink);
     --color-surface: var(--paper);
     --color-text-muted: var(--muted);
@@ -31,12 +27,12 @@
     --space-3: 0.75rem;
     --space-4: 1rem;
     --space-6: 1.5rem;
-    --ink: #20201e;
-    --paper: #fbfaf7;
-    --muted: #62625e;
-    --line: #d7d6d0;
-    --red: #e23924;
-    --deep: #c72b19;
+    --ink: #191b1e;
+    --paper: #fdfcf9;
+    --muted: #555a60;
+    --line: #dcdcd7;
+    --red: #e43a24;
+    --deep: #c92c19;
     --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
 }
 * {
@@ -106,7 +102,7 @@ h3 {
     letter-spacing: -0.054em;
 }
 h2 {
-    font-size: clamp(32px, 2.65vw, 40px);
+    font-size: clamp(32px, 2.9vw, 42px);
 }
 .icon {
     width: 1.25em;
