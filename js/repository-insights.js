@@ -2,9 +2,10 @@
  * Repository Insights: live data from the GitHub API in the "Technologien"
  * tab of the project dialogs listed below.
  *
- * Data is requested only when a dialog is opened, never during page load.
+ * Data loads on demand for a visible chart or an open project dialog.
  * All external text is written with textContent, never as HTML.
  */
+import { initLanguageUnits, languageChart, languageColour } from "./language-chart.js?v=f8b43c56";
 import { getRepositoryInsights } from "./github-api.js?v=5196ea27";
 
 /**
@@ -14,8 +15,8 @@ import { getRepositoryInsights } from "./github-api.js?v=5196ea27";
  * panelId: the "Technologien" tab panel; label: shown to visitors.
  */
 const PROJECT_REPOSITORIES = [
-    { panelId: "safesteps-panel-tech", owner: "Gideon-py", repo: "safe-steps", label: "Team-Repository" },
-    { panelId: "portfolio-panel-tech", owner: "loris-12345", repo: "web-engineering-portfolio", label: "Repository" },
+    { chartId: "safesteps-languages", panelId: "safesteps-panel-tech", owner: "Gideon-py", repo: "safe-steps", label: "Team-Repository" },
+    { chartId: "portfolio-languages", panelId: "portfolio-panel-tech", owner: "loris-12345", repo: "web-engineering-portfolio", label: "Repository" },
 ];
 
 // Up to this many languages get their own bar segment; with more, the
@@ -36,7 +37,7 @@ const timeFormat = new Intl.DateTimeFormat("de-CH", { timeStyle: "short" });
  * size, sorted from largest to smallest.
  * Example: { JavaScript: 300, CSS: 100 } -> JavaScript 0.75, CSS 0.25
  */
-function calculateLanguageShares(languages) {
+function calculateLanguageShares(languages, maxSegments = MAX_SEGMENTS) {
     const entries = Object.entries(languages).filter(([, bytes]) => bytes > 0);
     const total = entries.reduce((sum, [, bytes]) => sum + bytes, 0);
 
@@ -48,12 +49,12 @@ function calculateLanguageShares(languages) {
         .map(([name, bytes]) => ({ name, bytes, share: bytes / total }))
         .sort((a, b) => b.bytes - a.bytes);
 
-    if (shares.length <= MAX_SEGMENTS) {
+    if (shares.length <= maxSegments) {
         return shares;
     }
 
-    const visible = shares.slice(0, MAX_SEGMENTS - 1);
-    const rest = shares.slice(MAX_SEGMENTS - 1);
+    const visible = shares.slice(0, maxSegments - 1);
+    const rest = shares.slice(maxSegments - 1);
     const restBytes = rest.reduce((sum, item) => sum + item.bytes, 0);
     return [...visible, { name: "Weitere", bytes: restBytes, share: restBytes / total }];
 }
@@ -149,14 +150,16 @@ function renderLanguages(languages) {
     list.setAttribute("aria-label", "Programmiersprachen nach Codeumfang");
 
     shares.forEach(({ name, share }, index) => {
-        const colour = `repo-insights__colour--${index + 1}`;
+        const colour = languageColour(name, index);
 
-        const segment = createElement("span", `repo-insights__segment ${colour}`);
+        const segment = createElement("span", "repo-insights__segment");
+        segment.style.backgroundColor = colour;
         segment.style.flexGrow = String(share);
         bar.append(segment);
 
         const item = createElement("li", "repo-insights__language");
-        const swatch = createElement("span", `repo-insights__swatch ${colour}`);
+        const swatch = createElement("span", "repo-insights__swatch");
+        swatch.style.backgroundColor = colour;
         swatch.setAttribute("aria-hidden", "true");
         item.append(swatch, createElement("span", "repo-insights__name", name), createElement("span", "repo-insights__share", formatShare(share)));
         list.append(item);
@@ -221,14 +224,16 @@ function setUpRepository(config) {
     view.source.textContent = "Datenquelle: GitHub REST API";
     panel.append(view.section);
 
+    let chart;
     let hasData = false;
     let isLoading = false;
 
-    const load = async ({ fromRetry = false } = {}) => {
+    const load = async ({ fromRetry = false, fromChart = false } = {}) => {
         if (isLoading) {
             return;
         }
         isLoading = true;
+        chart.pending();
         view.section.setAttribute("aria-busy", "true");
 
         if (!hasData) {
@@ -239,11 +244,13 @@ function setUpRepository(config) {
         try {
             const result = await getRepositoryInsights(config.owner, config.repo);
             renderData(view, result);
+            chart.update(result, result.error, fromChart);
             hasData = true;
             if (fromRetry && view.retry.hidden) {
                 view.title.focus();
             }
         } catch (error) {
+            chart.update(null, error, fromChart);
             if (!hasData) {
                 renderError(view, error);
             }
@@ -253,6 +260,7 @@ function setUpRepository(config) {
         }
     };
 
+    chart = languageChart(config, load, calculateLanguageShares, formatShare, dateTimeFormat, describeError);
     view.retry.addEventListener("click", () => load({ fromRetry: true }));
 
     // Load when the dialog opens, however it was opened. The service answers
@@ -265,5 +273,6 @@ function setUpRepository(config) {
 }
 
 export function initRepositoryInsights() {
+    initLanguageUnits();
     PROJECT_REPOSITORIES.forEach(setUpRepository);
 }

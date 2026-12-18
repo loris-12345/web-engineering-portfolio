@@ -43,7 +43,7 @@ test.beforeEach(async ({ page }) => {
 
 /* --- Requests and display ------------------------------------------------------ */
 
-test("requests only when a dialog with repository opens: two GETs without token or personal data", async ({ page, github }) => {
+test("before scrolling to the comparison, only dialogs with repositories request public data", async ({ page, github }) => {
     const requests = [];
     page.on("request", (request) => requests.push(request));
     await page.goto("/");
@@ -344,4 +344,38 @@ test("cache: damaged entries are ignored and replaced", async ({ page, github })
     await page.keyboard.press("Escape");
     await expect(items(await openInsights(page, "Portfolio Website"))).toHaveCount(3);
     expect(github.requests).toHaveLength(4);
+});
+
+test("language comparison uses the full byte totals and shares its cache with project dialogs", async ({ page, github }) => {
+    github.use(languagesAnswer({ Java: 105, HTML: 60, CSS: 35, Empty: 0 }));
+    await page.goto("/#languages");
+    const chart = page.locator("#portfolio-languages");
+    await expect(chart.locator(".language-rows li span")).toHaveText(["Java", "HTML", "CSS"]);
+    await expect(chart.locator(".share-percent")).toHaveText([/^52[.,]5\s?%$/, /^30[.,]0\s?%$/, /^17[.,]5\s?%$/]);
+    await expect(page.locator("#safesteps-languages .language-rows")).toBeVisible();
+    await expect(chart.locator(".share-bytes").first()).toBeHidden();
+    const bytes = page.locator("#languages [data-unit=bytes]");
+    await bytes.click();
+    await expect(bytes).toHaveAttribute("aria-pressed", "true");
+    for (const id of ["portfolio", "safesteps"]) {
+        const project = page.locator("#" + id + "-languages");
+        await expect(project.locator(".share-percent").first()).toBeHidden();
+        await expect(project.locator(".share-bytes")).toHaveText(["105", "60", "35"]);
+        await expect(project.locator(".share-bytes").first()).toBeVisible();
+    }
+    await expect(items(await openInsights(page, "Portfolio Website"))).toHaveCount(3);
+    expect(github.requests).toHaveLength(4);
+});
+
+test("language comparison offers a keyboard retry for a failed request", async ({ page, github }) => {
+    github.use(() => ({ abort: true }));
+    await page.goto("/#languages");
+    const chart = page.locator("#portfolio-languages");
+    await expect(status(chart)).toContainText("Keine Verbindung");
+    await expect(retry(chart)).toBeVisible();
+    github.use(() => undefined);
+    await retry(chart).press("Enter");
+    await expect(chart.locator(".language-rows li")).toHaveCount(3);
+    await expect(chart.getByRole("link")).toBeFocused();
+    await expect(retry(chart)).toBeHidden();
 });

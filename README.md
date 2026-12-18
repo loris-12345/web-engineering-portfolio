@@ -13,7 +13,8 @@ projects on one responsive page.
 - Interactive SafeSteps route comparison with markers, zoom, playback and keyboard controls
 - AareBuddies activity filter with illustrative meetups in the overview tab
 - Project dialogs with tabs (native `<dialog>`, keyboard accessible)
-- Live repository insights from the GitHub REST API (languages, last update)
+- Language breakdowns by percentage or bytes for Portfolio and SafeSteps,
+  plus the last code update in each project dialog
 - Expandable examples of professional and academic skills, with links
   to the corresponding project dialogs
 - Light and dark themes follow the OS until a manual choice is made.
@@ -55,8 +56,14 @@ under the Open Database License (ODbL).
 
 ## GitHub API
 
-Opening a dialog with a public repository requests `/repos/{owner}/{repo}`
-and its `/languages`, without a token (60 requests per hour and IP). Answers
+The comparison under Projects and the project dialogs share public data
+from `/repos/{owner}/{repo}` and `/repos/{owner}/{repo}/languages`. Each chart
+loads when it becomes visible or its dialog opens. The percentage is the
+number of bytes GitHub reports for a language divided by the total reported
+for that repository. The unit switch uses the same data. The SafeSteps chart
+covers the whole team repository. These values describe code, not proficiency.
+
+Both requests run without a token (60 requests per hour and IP). Answers
 are validated, shown with `textContent` only and cached in `localStorage`
 for 15 minutes. Requests time out after 8 seconds; on errors the page shows
 older cached data or explains the problem and offers a retry where it helps.

@@ -10,7 +10,7 @@ import { initMobileNav, initActiveNavHighlighting } from "./navigation.js?v=1b00
 import { initProjectDialogs } from "./project-dialogs.js?v=7567bc0c";
 import { initTabs } from "./tabs.js?v=0842e990";
 import { initProfile } from "./profile.js?v=c2f41d3e";
-import { initRepositoryInsights } from "./repository-insights.js?v=41595e03";
+import { initRepositoryInsights } from "./repository-insights.js?v=8fce84cc";
 
 import { initSafeSteps } from "./safesteps.js?v=7a2d24d9";
 import { initAareBuddies } from "./aarebuddies.js?v=d6e286ac";

@@ -301,19 +301,11 @@
 /* ==========================================================================
    Repository Insights
    Live GitHub data in the project dialogs (built by
-   js/modules/repository-insights.js): language bar, language list,
+   js/repository-insights.js): language bar, language list,
    last code update, data source and status messages.
    ========================================================================== */
 
 .repo-insights {
-    /* Language colours, with grey for "Weitere".
-       Names and percentages are always shown as text as well. */
-    --lang-1: var(--color-primary);
-    --lang-2: var(--color-primary-dark);
-    --lang-3: #ca884d;
-    --lang-4: #88978e;
-    --lang-5: #c3c7cf;
-
     /* A flat section separated by a rule, like the tab bar above it;
        no card inside the dialog card */
     display: grid;
@@ -396,22 +388,6 @@
 
 .repo-insights__name {
     color: var(--color-text);
-}
-
-.repo-insights__colour--1 {
-    background-color: var(--lang-1);
-}
-.repo-insights__colour--2 {
-    background-color: var(--lang-2);
-}
-.repo-insights__colour--3 {
-    background-color: var(--lang-3);
-}
-.repo-insights__colour--4 {
-    background-color: var(--lang-4);
-}
-.repo-insights__colour--5 {
-    background-color: var(--lang-5);
 }
 
 /* --- Meta, status, source --- */

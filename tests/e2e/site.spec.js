@@ -290,3 +290,25 @@ test("Repository Insights render the repository's languages", async ({ page }) =
     await expect(insights.locator(".repo-insights__share").first()).toHaveText(/^67[.,]1\s?%$/);
     await expect(insights.locator(".repo-insights__segment")).toHaveCount(names.length);
 });
+
+test("education, Medtronic responsibilities and study skills lead to the language comparison", async ({ page }) => {
+    const education = page.getByRole("list", { name: "Ausbildung" });
+    await expect(education).toContainText("Digital Business & AI");
+    await expect(education).toContainText("Kaufmännische Grundausbildung EFZ");
+    await page.locator(".work-details summary").click();
+    await expect(page.locator(".work-list h4")).toHaveCount(5);
+    await expect(page.locator(".work-list")).toBeVisible();
+    await page.locator(".work-details summary").click();
+    const skills = page.locator("#skills");
+    await skills.getByRole("button", { name: "Alle öffnen" }).click();
+    await expect(skills.getByText("VSCodium", { exact: true })).toBeVisible();
+    await expect(skills.getByText("KI-gestützte Projektarbeit", { exact: true })).toBeVisible();
+    await skills.getByRole("link", { name: "Sprachanteile vergleichen" }).click();
+    await expect(page).toHaveURL(/#languages$/);
+    const stats = page.locator("#languages");
+    await expect(stats.locator(".language-rows")).toHaveCount(2);
+    await stats.getByRole("button", { name: "Bytes" }).click();
+    await expect(stats.locator(".share-bytes").first()).toBeVisible();
+    await stats.getByRole("button", { name: "Prozent" }).click();
+    await expect(stats.locator(".share-percent").first()).toBeVisible();
+});

@@ -171,3 +171,12 @@ test.describe("theme preference", () => {
         await expectNoViolations(page, "#aarebuddies-dialog");
     });
 });
+
+test("axe-core checks the language comparison in both themes", async ({ page }) => {
+    await page.locator("#languages").scrollIntoViewIfNeeded();
+    await expect(page.locator("#languages .language-rows")).toHaveCount(2);
+    await expectNoViolations(page, "#languages");
+    await page.locator("#theme-toggle").click();
+    await page.locator("#languages [data-unit=bytes]").click();
+    await expectNoViolations(page, "#languages");
+});
