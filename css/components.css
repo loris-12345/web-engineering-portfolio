@@ -245,17 +245,23 @@
         padding-inline: var(--space-4);
     }
 
-    /* A smaller gap lets three tabs fit from 360px */
+    /* Reserve each label's longest word before sharing the remaining space.
+       If larger text needs more room, wrap whole tabs onto the next row. */
     .project-dialog__tabs {
-        gap: var(--space-3);
+        overflow: visible;
+        flex-wrap: wrap;
+        gap: var(--space-1) var(--space-2);
         padding-inline: var(--space-4);
     }
-}
 
-/* Very narrow phones: a long tab title may wrap instead of being cut off */
-@media (max-width: 359px) {
     .project-dialog__tab {
+        flex: 1 1 min-content;
+        max-width: 100%;
+        min-height: 44px;
+        padding-block: var(--space-2);
         white-space: normal;
+        overflow-wrap: break-word;
+        text-wrap: balance;
     }
 }
 

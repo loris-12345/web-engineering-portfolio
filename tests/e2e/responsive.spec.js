@@ -5,7 +5,10 @@ import { test, expect, PROJECTS, openProject, isMobileLayout, insideViewport, di
 
 const VIEWPORTS = [
     { width: 320, height: 640 },
+    { width: 360, height: 740 },
     { width: 375, height: 812 },
+    { width: 390, height: 844 },
+    { width: 430, height: 932 },
     { width: 768, height: 1024 },
     { width: 1024, height: 768 },
     { width: 1280, height: 800 },
@@ -68,6 +71,18 @@ for (const viewport of VIEWPORTS) {
                 const close = dialog.getByRole("button", { name: "Projektfenster schliessen" });
                 await expect.poll(() => insideViewport(dialog), { message: `${project.name} inside the viewport` }).toBe(true);
                 await expect(close).toBeInViewport({ ratio: 1 });
+
+                // Check before clicking. Playwright can scroll an off-screen tab into view.
+                const tablist = dialog.getByRole("tablist");
+                await expect(tablist.getByRole("tab")).toHaveCount(3);
+                const fits = await tablist.evaluate((list) => {
+                    const bounds = list.getBoundingClientRect();
+                    return list.scrollWidth === list.clientWidth && [...list.children].every((tab) => {
+                        const rect = tab.getBoundingClientRect();
+                        return rect.left >= bounds.left && rect.right <= bounds.right && tab.scrollWidth <= tab.clientWidth;
+                    });
+                });
+                expect(fits, `${project.name}: all three tabs fit without horizontal scrolling`).toBe(true);
 
                 for (const name of project.tabs) {
                     await dialog.getByRole("tab", { name, exact: true }).click();
