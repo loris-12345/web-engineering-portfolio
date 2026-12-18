@@ -335,6 +335,20 @@ test("cache: without localStorage the data still loads and is kept for the page 
     expect(github.requestsFor(SAFESTEPS)).toHaveLength(2);
 });
 
+test("cache: a full but readable store does not trigger duplicate GitHub requests", async ({ page, github }) => {
+    await page.goto("/");
+    await page.evaluate(() => {
+        Storage.prototype.setItem = () => {
+            throw new DOMException("Storage quota exceeded", "QuotaExceededError");
+        };
+    });
+    await expect(items(await openInsights(page))).toHaveCount(5);
+    await page.keyboard.press("Escape");
+    const insights = await openInsights(page);
+    await expect(insights).not.toHaveAttribute("aria-busy", "true");
+    expect(github.requestsFor(SAFESTEPS)).toHaveLength(2);
+});
+
 test("cache: damaged entries are ignored and replaced", async ({ page, github }) => {
     await seedCache(page, SAFESTEPS, { raw: "{not json" });
     await seedCache(page, PORTFOLIO, { raw: { data: { fullName: 42, languages: "many" }, fetchedAt: Date.now() } });

@@ -6,7 +6,7 @@
  * All external text is written with textContent, never as HTML.
  */
 import { initLanguageUnits, languageChart, languageColour } from "./language-chart.js?v=f8b43c56";
-import { getRepositoryInsights } from "./github-api.js?v=5196ea27";
+import { getRepositoryInsights } from "./github-api.js?v=298316f2";
 
 /**
  * Projects with a public repository (verified 12.12.2026). SafeSteps uses

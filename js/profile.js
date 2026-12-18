@@ -8,12 +8,15 @@ export function initProfile() {
         minute: "2-digit",
         hourCycle: "h23",
     });
+    const time = document.createElement("time");
+    time.id = "zeit";
     function showTime() {
         const value = clock.format(new Date());
-        $("#zeit").dateTime = value;
-        $("#zeit").textContent = value + " Uhr";
+        time.dateTime = value;
+        time.textContent = value + " Uhr";
     }
     showTime();
+    $(".skyline .location").append(time);
     setInterval(showTime, 15000);
     // Die einzelnen Kompetenzbereiche lassen sich auch ohne JavaScript öffnen.
     const areas = $$("#skill-groups details");

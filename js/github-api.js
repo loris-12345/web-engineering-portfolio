@@ -43,20 +43,22 @@ class GitHubApiError extends Error {
 const memoryStore = new Map();
 
 function readStore(key) {
+    // A failed write can leave an older, still readable value in storage.
+    if (memoryStore.has(key)) return memoryStore.get(key);
     try {
         const raw = localStorage.getItem(key);
         return raw === null ? null : JSON.parse(raw);
     } catch {
-        return memoryStore.get(key) ?? null;
+        return null;
     }
 }
 
 function writeStore(key, value) {
-    memoryStore.set(key, value);
     try {
         localStorage.setItem(key, JSON.stringify(value));
+        memoryStore.delete(key);
     } catch {
-        // Quota exceeded or storage blocked: the in-memory copy is enough.
+        memoryStore.set(key, value);
     }
 }
 
